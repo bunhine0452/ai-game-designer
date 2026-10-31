@@ -4,6 +4,45 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- **Not looking AI-generated** (playable-prototype): `references/anti-slop.md` diagnoses why all
+  eight showcase games read as "AI slop" although their art and tests were fine. The tells were
+  web defaults: a landing-page title (kicker, gradient headline, tagline, two buttons, credit
+  footer), app chrome (a row of icon buttons, glass panels, phone toggles), designer notes on
+  screen ("No ads, no paid speed-ups", formulas, "Demo speed"), middle-dot chains, tricolon
+  slogans, bilingual labels, stock fonts, system emoji beside drawn art and one face for every
+  creature. Each tell is paired with the replacement used in the rebuilt games.
+- **`slop_audit.py`** (playable-prototype): a static check for those tells, with a fix per
+  flag and a `selftest`. Standard library only.
+- Source D37 (diegetic and non-diegetic UI).
+
+### Changed
+- `playable-prototype`: the output contract asks for a title screen with the logo in the world
+  and a menu, one menu button plus Esc for a pause menu, provenance on a Credits screen instead
+  of a header line, and on-screen copy that passes `slop_audit.py`. Odds transparency is now "one
+  tap away, and the pity counter where the player decides" rather than "always on screen".
+- `template.html` is now stage-first (16:9 stage, title menu, pause menu, credits) instead of a
+  header and a stat sidebar, and its `?shot=` state draws without waiting for
+  `requestAnimationFrame`.
+- All eight games: new title screens and menus, a single menu button, provenance moved to
+  Credits, middle dots and designer notes removed, fonts chosen from each setting, drawn icons
+  instead of emoji (Monster Farm), varied creature faces (Hoshiyobi Island), a crisp pixel
+  title (Dot Gardener).
+- `art-direction.md` and `design-review` point to the anti-slop checklist.
+- Second pass, informed by research on the generated look (sources F1–F11: measured frequencies
+  of model phrasing, design-pattern catalogues, why models converge on the median, how players
+  use "slop"). `anti-slop.md` gained a research section and four more tells: card grids (the
+  first Garden Guardians fix made one), web motion and arrow calls to action, the HUD behind
+  the title, and model phrasing in flavour text. `slop_audit.py` gained `ai-phrasing`,
+  `cta-arrow`, `card-grid`, `side-stripe`, `one-radius`, `glow-everywhere` and `bouncy-easing`.
+- Games: manuals as two-column pages, summaries as ledgers, Stardust Mine's migration dialog as a
+  cargo manifest, Kite Post's results as an album page, Garden Guardians' menu as plant markers
+  with the HUD hidden on the title, no arrow buttons, no side-stripe callout in Low Tide.
+- The arcade page is a shelf of game boxes: each cover sets the title in its own game's face and
+  colour, with no eyebrow labels, monospace meta, numbered columns or emoji ticks.
+
 ## [1.10.0] - 2026-10-31
 
 ### Added

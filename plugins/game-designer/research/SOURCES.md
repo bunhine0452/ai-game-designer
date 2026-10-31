@@ -202,6 +202,23 @@ members-only, and many are mirrored free on the official GDC YouTube channel.
 | D34 | P | Vasseur, T. (2018). *Art Design Deep Dive: Using a 3D pipeline for 2D animation in Dead Cells*. Gamasutra. Case study: https://80.lv/articles/case-study-dead-cells-character-art-pipeline/ |
 | D35 | L | Reported internal resolutions (Celeste 320×180, Hyper Light Drifter 480×270); developer posts and forum comments, not official documentation. https://shweep.itch.io/the-machine-that-breathes/devlog/114161/resolving-resolutions ; https://gamingbolt.com/our-game-is-480p-yeah-its-low-resolution-and-very-intentionally-so |
 | D36 | P | GrafxKid. *Sweetie 16* palette. Lospec. https://lospec.com/palette-list/sweetie-16 |
+| D37 | P | Fagerholt, E., Lorentzon, M. (2009). *Beyond the HUD: User Interfaces for Increased Player Immersion in FPS Games*. Master's thesis, Chalmers University of Technology. Introduces the diegetic, meta, spatial and non-diegetic UI categories. |
+
+## F. The generated look ("AI slop")
+
+| ID | Trust | Citation |
+|---|---|---|
+| F1 | S | Pangram Labs. *9 Signs of AI Writing, Backed by Data* (rates per 10,000 words, human vs. model text: markdown 12×, stock phrases 12×, em dashes 10×, triads 4×, "not just X but Y" 3×). https://www.pangram.com/signs-of-ai-writing |
+| F2 | L | Wikipedia editors. *Wikipedia:Signs of AI writing* (puffery, "serves as", significance inflation, negative parallelism, rule of three, title case, curly quotes). https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing |
+| F3 | S | Anthropic. *frontend-design* skill: models drift to "on-distribution" output; avoid overused fonts, purple gradients, cookie-cutter layouts, emoji as icons (mirror). https://skills.sh/anthropics/claude-code/frontend-design |
+| F4 | L | pixelslop. *AI Slop Pattern Catalog* (checkable CSS and copy patterns; tells count in combination). https://cdn.jsdelivr.net/npm/pixelslop@0.3.8/dist/skill/resources/ai-slop-patterns.md |
+| F5 | L | prg.sh. *Why Your AI Keeps Building the Same Purple Gradient Website* (median of the training data; framework demo defaults copied into tutorials). https://prg.sh/ramblings/Why-Your-AI-Keeps-Building-the-Same-Purple-Gradient-Website |
+| F6 | L | impeccable. *The visible tells of AI design* (icon tiles above headings, cards in cards, hero metrics, glow on dark, overshooting dialogs). https://impeccable.style/slop |
+| F7 | L | 925 Studios. *AI Slop Fonts and Gradients: The Tells That Give Away AI Design*. https://www.925studios.co/blog/ai-slop-design-tells |
+| F8 | L | tropes.fyi. *AI writing tropes directory* ("Not X. Not Y. Just Z.", punchy fragments, magic adverbs). https://tropes.fyi/directory |
+| F9 | L | Wikipedia. *Corporate Memphis* (flat vector style criticised as generic because it is cheap to mass-produce). https://en.wikipedia.org/wiki/Corporate_Memphis |
+| F10 | S | Creative Bloq. *"AI slop" has become a harmful insult hurled around with no evidence, game developers claim*. https://creativebloq.com/ai/ai-slop-has-become-a-harmful-insult-hurled-around-with-no-evidence-game-developers-claim |
+| F11 | L | StraySpark. *The gameslop problem: AI and Steam discovery* (textures that don't tile, inconsistent lighting, UI that looks unplayed). https://www.strayspark.studio/blog/gameslop-problem-ai-steam-discovery-2026 |
 
 ## E. Competitive scan (existing agent skills / plugins)
 

@@ -74,6 +74,10 @@ Checks:
 - **Text:** readable at the target distance (TV vs. handheld). Contrast at least 4.5:1 for
   body text (the WCAG floor) and scalable font size.
 - **Feedback states:** hover, pressed, disabled, selected, error, all distinct without color.
+- **Not the web's defaults:** UI that borrows a landing page or a settings app (gradient
+  headlines, pill chips, phone toggles, frosted glass, stock web fonts, system emoji) reads as
+  generated. Draw menus, panels and type from the world's materials and era. The tells and
+  their replacements: `../playable-prototype/references/anti-slop.md` [D37].
 
 ## Style guide contents
 
@@ -87,4 +91,5 @@ rules, VFX rules, UI rules, animation principles, technical constraints, and do/
 - [D6] Nava (2013), *The Art of Journey* (GDC).
 - [D12] W3C (2023), WCAG 2.2: contrast minimum.
 - [D7] Game Accessibility Guidelines; [D8] Xbox Accessibility Guidelines.
+- [D37] Fagerholt & Lorentzon (2009), *Beyond the HUD* (diegetic and non-diegetic UI), Chalmers.
 - Full bibliography: `research/SOURCES.md` in the repository.

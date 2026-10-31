@@ -54,7 +54,7 @@ includes an ethics pass.
 |---|---|---|
 | Concept / pitch | Fantasy clarity, aesthetics ↔ pillars ↔ loops, differentiation, scope, ethics | 5–8 issues, 3 strengths, the riskiest assumption plus the cheapest test |
 | GDD / feature spec | Internal consistency, edge cases, pillar alignment, missing systems (save, accessibility, localization) | Issue table plus a missing-section list |
-| Prototype / build notes | Core verb feel, readability, onboarding, pacing, balance hot spots | Issues ranked by player impact |
+| Prototype / build notes | Core verb feel, readability, onboarding, pacing, balance hot spots, and whether it looks generated (web-page title, app chrome, designer notes on screen: `../playable-prototype/references/anti-slop.md`) | Issues ranked by player impact |
 | Playtest notes | Observed vs. intended experience, frequency, severity | Clustered findings (n of N), fixes, next test plan (`references/playtest-analysis.md`); with an event log, run `scripts/playtest_report.py` first |
 | Planning a playtest | The question, players, tasks, what to collect | A one-page plan and kit (`references/playtest-kit.md`) |
 | "Is it fun?" / "Why isn't it fun?" | Each fun driver scored separately: challenge, outcome uncertainty, curiosity, feedback, autonomy, competence, relatedness, meaning | Driver table with evidence, the bottleneck driver, fixes as predictions (`references/fun-diagnosis.md`) |

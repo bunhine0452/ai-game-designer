@@ -227,6 +227,7 @@ It also understands Japanese, Chinese and Spanish (e.g. 「ホラーの緩急を
 | `plugins/game-designer/skills/gdd-art-direction/scripts/pixel_audit.py` | sprite, screenshot or AI image (PNG; JPEG with Pillow) | grid and scale, mixels, off-palette and near-duplicate colours, stray pixels, value range, flags with fixes; `fix` writes a clean native-size PNG snapped to the grid and palette |
 | `plugins/game-designer/skills/gdd-art-direction/scripts/palette_ramp.py` | a base colour, or a palette (hex list, .hex/.gpl, PNG) | hue-shifted ramps with even OKLab steps (hex, .gpl, swatch PNG); palette check for straight ramps, uneven steps, near-duplicates and eye-burning colours |
 | `plugins/game-designer/skills/playable-prototype/scripts/check.py` | prototype folders or HTML files | self-test results per game, screenshots (headless Chrome) |
+| `plugins/game-designer/skills/playable-prototype/scripts/slop_audit.py` | prototype folders or HTML files | the tells that make a prototype look AI-generated (landing-page title, designer notes on screen, middle-dot chains, model phrasing, stock fonts, gradient text, glass panels, card grids, arrow CTAs, glow and bounce everywhere, system emoji), each with a fix |
 
 All scripts use only the Python 3 standard library. When matplotlib isn't installed they
 write text and CSV outputs instead of charts. Pillow, when present, speeds up `pixel_audit.py` and lets it read JPEG.

@@ -18,9 +18,13 @@ rebuild passed this list:
 - [ ] **Feedback for every event.** Damage numbers, hit flash, shake, particles, banners for
       big moments, and sound for each.
 - [ ] **A loop of screens.** Title, map or route, play, reward, end, plus a "How to play" modal
-      and 2–3 coach tips on the first run.
+      and 2–3 coach tips on the first run. The title is a logo in the world and a menu, not a
+      landing page (`anti-slop.md`).
 - [ ] **Typography with character.** One display face for names and titles, one UI face, no
-      browser defaults (Google Fonts with system fallbacks).
+      browser defaults (Google Fonts with system fallbacks). Choose them from the setting,
+      not from the usual web picks, and check that the numerals read clearly.
+- [ ] **No generated look.** `scripts/slop_audit.py` reports no FAIL, and the screenshots show
+      no app chrome, designer notes or system emoji (`anti-slop.md`).
 - [ ] **Playtested by mouse in a real browser**, from the title screen to the end screen.
 
 ## Procedural art that follows the style guide

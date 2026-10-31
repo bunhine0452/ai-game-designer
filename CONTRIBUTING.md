@@ -37,6 +37,7 @@ agy plugin validate plugins/game-designer      # other agents, if installed
 python3 plugins/game-designer/skills/fun-curve/scripts/fun_curve.py plugins/game-designer/skills/fun-curve/examples/roguelite-20min-run.csv --out /tmp/fc
 python3 plugins/game-designer/skills/balance-economy/scripts/economy_sim.py plugins/game-designer/skills/balance-economy/examples/f2p-economy.json --out /tmp/eco
 python3 plugins/game-designer/skills/playable-prototype/scripts/check.py games/   # game self-tests + screenshots
+python3 plugins/game-designer/skills/playable-prototype/scripts/slop_audit.py games/   # no AI-look FAILs
 python3 tools/package.py                     # builds dist/ (plugin + per-skill zips)
 claude plugin eval plugins/game-designer --runs 1   # optional: multilingual trigger evals
 ```

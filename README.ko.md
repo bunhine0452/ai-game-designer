@@ -221,6 +221,7 @@ Claude Code에서는 질문 내용에 맞춰 스킬이 자동으로 실행되고
 | `plugins/game-designer/skills/gdd-art-direction/scripts/pixel_audit.py` | 스프라이트, 스크린샷 또는 AI 이미지 (PNG, Pillow가 있으면 JPEG) | 격자와 배율, 믹셀, 팔레트 밖 색과 거의 같은 색, 고립 픽셀, 명도 범위, 수정 방법이 붙은 경고; `fix`는 격자와 팔레트에 맞춘 원본 크기 PNG를 만듦 |
 | `plugins/game-designer/skills/gdd-art-direction/scripts/palette_ramp.py` | 기준 색, 또는 팔레트 (hex 목록, .hex/.gpl, PNG) | OKLab 명도를 고르게 나누고 색조를 옮긴 램프 (hex, .gpl, 견본 PNG); 직선 램프·고르지 않은 단계·거의 같은 색·눈부신 색 점검 |
 | `plugins/game-designer/skills/playable-prototype/scripts/check.py` | 프로토타입 폴더 또는 HTML 파일 | 게임별 자체 테스트 결과, 스크린샷 (헤드리스 Chrome) |
+| `plugins/game-designer/skills/playable-prototype/scripts/slop_audit.py` | 프로토타입 폴더 또는 HTML 파일 | 프로토타입을 AI가 만든 것처럼 보이게 하는 흔적(랜딩 페이지형 타이틀, 화면에 찍힌 기획 메모, 가운뎃점 나열, AI 상투어, 흔한 웹 폰트, 그라데이션 글자, 반투명 유리 패널, 카드 그리드, 화살표 버튼, 과한 글로우·바운스, 시스템 이모지)과 고치는 방법 |
 
 모든 스크립트는 Python 3 표준 라이브러리만 사용합니다. matplotlib이 없으면 차트 대신 텍스트와
 CSV를 만듭니다. Pillow가 있으면 `pixel_audit.py`가 더 빨라지고 JPEG도 읽습니다.

@@ -42,8 +42,9 @@ riskiest assumption**, built so the numbers can be trusted and the result can be
    single state object, a seeded RNG, logic separate from UI, change-only DOM updates, and the
    `?test=1` / `?shot=1` hooks. Structure rules: `references/prototype-structure.md`.
 5. **Make the pillars visible.** Every pillar becomes a mechanic or UI element you can point
-   to (e.g. "no failure, only detours": crops pause instead of dying; "transparent odds": the
-   odds table is always on screen). Run the `design-review` ethics checks on any monetization
+   to (e.g. "no failure, only detours": crops pause instead of dying; "transparent odds": a
+   Rates plaque one tap away, and the pity counter where the player decides). Show the pillar
+   in play; never print the design's claims about itself ("no ads, no paid speed-ups"). Run the `design-review` ethics checks on any monetization
    in the prototype. Use free currency only, and don't simulate real-money purchases.
 6. **Write the self-tests with the game,** not after it:
    - *fidelity*: formulas and tables equal the design numbers (e.g. "chapter 1 = 41.4 min");
@@ -51,19 +52,25 @@ riskiest assumption**, built so the numbers can be trusted and the result can be
    - *bots*: a simple policy plays the whole session to an end state, many seeds, no errors;
    - *balance probes*: report the bot's outcome (win rate, resources left) as information.
    Details and pitfalls: `references/testing-and-bots.md`.
-7. **Make it look and feel like a game, not a dashboard.** Clear the presentation bar in
-   `references/assets-and-feel.md` before you call it done. Then add art and sound that respect the art direction: Procedural SVG/canvas
-   shapes following the style guide's shape language and palette; WebAudio tones for key
-   events; captions for every sound cue. See `references/assets-and-feel.md`. For production
+7. **Make it look and feel like a game, not a dashboard or a web page.** Clear the
+   presentation bar in `references/assets-and-feel.md` and the anti-slop checklist in
+   `references/anti-slop.md` before you call it done. The usual failures are web defaults:
+   a landing-page title (kicker, gradient headline, tagline, two buttons, footer), a top bar
+   of icon buttons, designer notes on screen, middle-dot chains, stock fonts, system emoji.
+   Replace each with a choice only this game would make. Then add art and sound that respect
+   the art direction: procedural SVG/canvas shapes following the style guide's shape language
+   and palette; WebAudio tones for key events; captions for every sound cue. For production
    art, hand off to asset tools (e.g. an image or canvas-design skill, an engine plugin).
 8. **Verify, screenshot, share.**
    ```bash
    python3 scripts/check.py path/to/games/        # every game: self-tests + screenshot
    python3 scripts/check.py my-game/index.html --no-shot
+   python3 scripts/slop_audit.py path/to/games/   # AI-look tells: no FAIL allowed
    ```
    It runs headless Chrome with a throwaway profile, reads `<pre id="selftest">`, and saves
    `screenshots/<name>.png` from the `?shot=1` state. Look at every screenshot before
-   reporting. If the user wants a link, GitHub Pages serves the files as-is (add `.nojekyll`).
+   reporting, and screenshot the title screen too (`?shot=title`): that is where the
+   generated look shows first. If the user wants a link, GitHub Pages serves the files as-is (add `.nojekyll`).
 9. **Report:** what was built and the assumption it tests, the source of each number,
    placeholders, test results (with the bot outcomes), the screenshot, how to play, and the
    next playtest question with a pass criterion.
@@ -71,7 +78,10 @@ riskiest assumption**, built so the numbers can be trusted and the result can be
 ## Output contract (every prototype)
 
 - One `index.html`, no build step, no external scripts (fonts optional). Works at phone width.
-- Header line linking the design document it implements.
+- An HTML comment at the top and a Credits screen naming the design document it implements.
+  No header, footer or provenance line on the title or play screens.
+- A title screen that is a game screen: the logo drawn into the world and a menu of verbs
+  (start, how to play, settings or language, credits, leave), keyboard-focusable.
 - `?test=1` writes JSON `{game, pass, results:[{name, pass, info}]}` into `<pre id="selftest">`
   and sets `document.title` to `SELFTEST PASS|FAIL`.
 - `?test=1` includes the **anti-fun screen** that applies (`references/testing-and-bots.md`):
@@ -84,6 +94,10 @@ riskiest assumption**, built so the numbers can be trusted and the result can be
 - Optional storage wrapped in try/catch; the game works without it.
 - Screen-first layout: a fixed 16:9 stage scaled to fit the window, with the play space as the
   hero. No sidebar of stat text. Numbers live on the units, cards and diegetic gauges.
+- One menu button plus Esc opens a pause menu (sound, language, speed, help, quit). No row of
+  icon buttons, no game name in the HUD, no frosted-glass panels.
+- On-screen copy passes `scripts/slop_audit.py`: no designer notes, formulas or pacing
+  numbers, no middle-dot chains, one language at a time, no system emoji beside drawn art.
 - Accessibility: keyboard and pointer input, captions for audio cues, a reduce-flashing option
   when anything flashes, readable text sizes, no color-only signals.
 
@@ -99,6 +113,8 @@ riskiest assumption**, built so the numbers can be trusted and the result can be
   as assets, names or layouts to copy.
 - **Fidelity is the floor, not the bar.** Correct numbers in a stat-dump UI still read as
   "terrible" to players. Ship one polished loop rather than six greyboxes.
+- **Decide, don't default.** Every web default (hero section, pill, toggle, gradient text,
+  stock font) reads as "nobody chose this". Pick type, materials and menus from the setting.
 - **Playtest in a real browser.** Click through every screen with the mouse before you report.
   Headless tests and screenshots miss hover, timing and end-of-fight bugs.
 - **Small and finished beats big and broken.** End the session cleanly (a win, a summary,
@@ -110,9 +126,11 @@ riskiest assumption**, built so the numbers can be trusted and the result can be
 - `references/prototype-structure.md`: single-file architecture, state, rendering, input.
 - `references/testing-and-bots.md`: self-test categories, bot design, real pitfalls found.
 - `references/assets-and-feel.md`: procedural art, WebAudio, juice, captions, hand-off.
+- `references/anti-slop.md`: why prototypes read as AI-generated, and what replaced each tell.
 - `assets/template.html`: starter file with the full contract. `template-pixel.html` (integer-scaled
   pixel pipeline, native-size palette sprites, 3×5 bitmap font, pixel-contract test, BFS bot) and `template-3d.html` (pinned three.js, fixed-step
   simulation separate from rendering, draw-call budget test).
 - `references/3d-and-pixel-prototypes.md`: pixel rendering pipeline and feel; three.js setup, physics, camera and headless WebGL tests.
 - `scripts/check.py`: headless self-test runner and screenshotter.
+- `scripts/slop_audit.py`: static check for AI-look tells (copy, chrome, fonts, emoji).
 - `examples/README.md`: eight live prototypes built with this workflow (including a three.js game and a pixel-art puzzle), and what each demonstrates.
