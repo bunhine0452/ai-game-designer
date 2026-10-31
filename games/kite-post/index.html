@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kite Post · 종이연 우편부</title>
+<title>Kite Post</title>
 <meta name="description" content="A 3D gliding delivery game: ride a paper kite between sky islands, read the wind, deliver eight letters. Original prototype designed with ai-game-designer.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
@@ -84,20 +84,23 @@
   #screen, #modal { position:absolute; inset:0; display:none; z-index:10; }
   #screen.show, #modal.show { display:block; animation:fade .5s; } @keyframes fade { from { opacity:0; } }
   #modal { z-index:11; background:rgba(16,20,32,.45); }
-  .title { position:absolute; left:0; top:0; bottom:0; width:640px; padding:84px 0 0 86px; background:linear-gradient(90deg, rgba(251,246,236,.94) 0%, rgba(251,246,236,.82) 62%, rgba(251,246,236,0) 100%); }
-  .title .k { font:700 13px var(--sans); letter-spacing:.42em; color:var(--red); }
-  .title h1 { margin:14px 0 0; font:700 92px/1.02 var(--serif); letter-spacing:-.01em; color:var(--ink); }
-  .title h1 span { color:var(--red); }
-  .title p { margin:20px 0 26px; max-width:430px; font:400 17.5px/1.6 var(--serif); color:var(--ink2); }
+  /* Title: an airmail postcard pinned over the sky. The menu is written on it like an address. */
+  .title { position:absolute; left:84px; top:86px; width:500px; padding:40px 44px 34px; background:#fbf6ec; transform:rotate(-2deg); box-shadow:0 24px 60px rgba(40,30,30,.28);
+    border:10px solid transparent; border-image:repeating-linear-gradient(45deg,#d9483b 0 14px,#fbf6ec 14px 24px,#2d5fa8 24px 38px,#fbf6ec 38px 48px) 10; }
+  .title .stamp2 { position:absolute; right:26px; top:24px; width:70px; height:84px; background:#d9483b; outline:3px dashed #fbf6ec; outline-offset:-6px; display:grid; place-items:center; transform:rotate(4deg); }
+  .title .stamp2 svg { width:44px; height:44px; }
+  .title .pm { position:absolute; right:74px; top:72px; width:96px; height:96px; border:2px solid rgba(39,48,61,.35); border-radius:50%; display:grid; place-items:center; text-align:center; font:700 11px/1.3 var(--sans); color:rgba(39,48,61,.45); transform:rotate(-14deg); padding:10px; }
+  .title h1 { margin:0; font:700 66px/1.08 var(--serif); color:var(--ink); word-break:keep-all; }
+  .menu { display:flex; flex-direction:column; align-items:flex-start; gap:2px; margin-top:26px; border-top:1px solid var(--line); padding-top:14px; }
+  .menu button, .menu a { font:400 22px/1.5 var(--serif); color:var(--ink2); background:none; border:0; padding:0 0 0 24px; cursor:pointer; text-decoration:none; position:relative; }
+  .menu button::before, .menu a::before { content:""; position:absolute; left:2px; top:50%; width:10px; height:10px; margin-top:-5px; background:var(--red); transform:rotate(45deg) scale(0); transition:transform .15s; }
+  .menu button:hover, .menu a:hover, .menu button:focus-visible, .menu a:focus-visible { color:var(--ink); outline:none; }
+  .menu button:hover::before, .menu a:hover::before, .menu button:focus-visible::before, .menu a:focus-visible::before { transform:rotate(45deg) scale(1); }
+  .menu .first { color:var(--red); font-weight:700; }
+  .title .credit { margin-top:22px; font:400 15px/1.6 var(--serif); color:var(--ink2); } .title .credit a { color:var(--red); }
   .btn { display:inline-flex; align-items:center; gap:10px; padding:13px 26px; border-radius:10px; border:0; cursor:pointer; font:700 17px var(--sans); color:#fff; background:var(--red); box-shadow:0 8px 20px rgba(217,72,59,.3); text-decoration:none; }
   .btn.alt { background:rgba(39,48,61,.08); color:var(--ink); box-shadow:none; }
   .btns { display:flex; gap:12px; flex-wrap:wrap; }
-  .keys { margin-top:28px; display:grid; grid-template-columns:auto 1fr; gap:7px 14px; max-width:430px; font:400 14px var(--sans); color:var(--ink2); }
-  .keys kbd { display:inline-block; min-width:24px; padding:1px 7px; margin-right:3px; border-radius:5px; background:#fff; border:1px solid var(--line); color:var(--ink); font:700 12.5px var(--sans); text-align:center; }
-  .lang { position:absolute; right:26px; top:22px; display:flex; gap:4px; padding:4px; border-radius:10px; background:rgba(251,246,236,.9); }
-  .lang button { border:0; padding:6px 12px; border-radius:7px; background:none; cursor:pointer; font:700 13px var(--sans); color:var(--ink2); }
-  .lang button.on { background:var(--ink); color:#fff; }
-  .foot { position:absolute; left:86px; bottom:22px; font:400 12.5px var(--sans); color:var(--ink3); } .foot a { color:var(--ink2); }
   .sheet { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:560px; padding:28px 32px; }
   .sheet h2 { margin:6px 0 14px; font:700 30px var(--serif); }
   .opts { display:grid; gap:8px; }
@@ -107,12 +110,16 @@
   .end { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:760px; padding:30px 38px 26px; }
   .end h2 { margin:6px 0 4px; font:700 38px var(--serif); }
   .end .sub { font:400 16px/1.6 var(--serif); color:var(--ink2); }
-  .tbl { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:18px 0; }
-  .tbl div { padding:9px 10px; border-radius:8px; background:rgba(39,48,61,.05); font:400 12.5px var(--sans); color:var(--ink2); display:flex; gap:8px; align-items:center; }
+  /* Delivered letters are stamps pasted into an album page, not a grid of grey tiles. */
+  .tbl { display:grid; grid-template-columns:repeat(4,1fr); gap:4px 18px; margin:18px 0; }
+  .tbl div { padding:6px 0; border-bottom:1px dashed var(--line); font:400 12.5px var(--sans); color:var(--ink2); display:flex; gap:8px; align-items:center; }
   .tbl svg { width:30px; height:30px; flex:none; }
   .tbl b { display:block; color:var(--ink); font:700 13.5px var(--serif); }
-  .stats { display:flex; gap:12px; margin-bottom:20px; } .stats div { flex:1; padding:12px; border-radius:10px; background:rgba(39,48,61,.05); text-align:center; }
-  .stats b { display:block; font:700 26px var(--serif); } .stats span { font:700 10.5px var(--sans); letter-spacing:.16em; color:var(--ink3); text-transform:uppercase; }
+  /* Totals are written on the card like a postal receipt: label, dotted leader, figure. */
+  .stats { display:grid; grid-template-columns:1fr; gap:4px; margin-bottom:20px; max-width:340px; }
+  .stats div { display:flex; align-items:baseline; gap:8px; }
+  .stats span { order:1; font:400 16px var(--serif); color:var(--ink3); } .stats div::before { content:""; order:2; flex:1; border-bottom:2px dotted var(--line); }
+  .stats b { order:3; font:700 20px var(--serif); }
   #rotate { position:fixed; left:12px; right:12px; top:12px; z-index:30; padding:12px 14px; border-radius:12px; background:var(--paper); font:400 14px var(--sans); display:none; } #rotate.show { display:block; }
   #rotate button { float:right; background:none; border:0; font-size:18px; cursor:pointer; }
   .shot #toast div, .shot #result.show, .shot #screen.show { animation:none; }
@@ -536,55 +543,53 @@ function steerTo(P, x, z, inp, pitch) {
 const D_TX = {
   ko: [
     ["등대지기의 안부", "등대지기 할아버지", "흰 등대", "동쪽", "아들 녀석 편지구나! 바람이 좋았나 보군."],
-    ["빵집 섬 주문서", "빵집 주인", "빵집 섬", "남동쪽 · 굴뚝 연기", "밀가루 스무 포대라니, 오늘 밤은 바쁘겠어. 빵 하나 가져가요!"],
+    ["빵집 섬 주문서", "빵집 주인", "빵집 섬", "남동쪽, 굴뚝 연기", "밀가루 스무 포대라니, 오늘 밤은 바쁘겠어. 빵 하나 가져가요!"],
     ["종탑의 악보", "종지기", "종탑 섬", "남쪽", "종이 울리기 전에 왔네! 정오는 새 노래로 알려야지."],
-    ["풍차 군도 초대장", "풍차 할머니", "큰 풍차", "서쪽 · 작은 섬 셋 너머", "손주 결혼식 초대장이라니… 날개를 새로 칠해야겠다."],
+    ["풍차 군도 초대장", "풍차 할머니", "큰 풍차", "서쪽, 작은 섬 셋 너머", "손주 결혼식 초대장이라니… 날개를 새로 칠해야겠다."],
     ["폭포섬 연애편지", "폭포섬 청년", "폭포섬", "남서쪽", "…답장은 제가 직접 전할게요. 아니, 부탁해도 될까요?"],
     ["구름 다리 택배", "구름 다리 천문학자", "구름 다리 천문대", "북동쪽", "망원경 렌즈다! 이제 폭풍 너머가 보일지도 몰라."],
-    ["폭풍 전선 너머", "피난처 지기", "피난처 섬", "북쪽 · 폭풍 속", "이 날씨에 여기까지? 잠시 쉬어 가요. 북쪽 바람길이 열렸어요."],
+    ["폭풍 전선 너머", "피난처 지기", "피난처 섬", "북쪽, 폭풍 속", "이 날씨에 여기까지? 잠시 쉬어 가요. 북쪽 바람길이 열렸어요."],
     ["하늘 우체국의 마지막 편지", "하늘 우체국장", "하늘 우체국", "폭풍의 눈", "받는 사람: 바람을 읽는 우편부. 보낸 사람: 오늘 편지를 받은 모두."],
   ],
   en: [
     ["Regards for the Lighthouse", "the old lighthouse keeper", "White Lighthouse", "east", "A letter from my son! The wind was kind to you."],
-    ["The Bakery's Order Form", "the baker", "Bakery Isle", "southeast · chimney smoke", "Twenty sacks of flour? Busy night ahead. Take a roll for the road!"],
+    ["The Bakery's Order Form", "the baker", "Bakery Isle", "southeast, chimney smoke", "Twenty sacks of flour? Busy night ahead. Take a roll for the road!"],
     ["Sheet Music for the Bells", "the bell ringer", "Bell Tower Isle", "south", "Before the bell! Noon gets a new song today."],
-    ["An Invitation to the Mill", "grandma at the windmill", "The Great Windmill", "west · past three islets", "My grandson's wedding! I must repaint the sails."],
+    ["An Invitation to the Mill", "grandma at the windmill", "The Great Windmill", "west, past three islets", "My grandson's wedding! I must repaint the sails."],
     ["A Love Letter to the Falls", "the youth on Waterfall Isle", "Waterfall Isle", "southwest", "…I'll deliver my reply myself. Actually — could you?"],
     ["A Parcel for the Cloud Bridge", "the astronomer", "Cloud Bridge Observatory", "northeast", "My telescope lens! Maybe now I can see past the storm."],
-    ["Beyond the Storm Front", "the shelter keeper", "Shelter Isle", "north · inside the storm", "All this way in this weather? Rest a while — the north wind lane is open."],
+    ["Beyond the Storm Front", "the shelter keeper", "Shelter Isle", "north, inside the storm", "All this way in this weather? Rest a while — the north wind lane is open."],
     ["The Sky Post Office's Last Letter", "the Sky Postmaster", "Sky Post Office", "the eye of the storm", "To: the courier who reads the wind. From: everyone who got a letter today."],
   ],
 };
 const TX = {
-  ko: { kicker: "KITE POST · 종이연 우편부", t1: "종이연", t2: "우편부", tag: "바람을 읽는 작은 우편부가 되어, 하늘섬 사이로 편지 여덟 통을 전하세요. 연료는 없어요. 고도가 숨이고, 바람은 눈에 보여요.",
-    start: "비행 시작", cont: "이어서", settings: "설정", arcade: "← 아케이드", kSteer: "선회", kPitch: "기수 올리기 / 내리기", kAct: "이륙 · 편지 투하", kMouse: "마우스로도 조종 · 클릭", kPause: "일시정지 · 설정",
-    letter: "편지", of: "/", to: "받는 사람 · ", gold: "금", silver: "은", alt: "고도", stall: "실속!", perch: "착지", reach: "도착 예상", need: "기류 필요", over: "섬 위",
-    pLaunch: "<kbd>Space</kbd> · 클릭 — 이륙 (+40 m)", pDive: "<kbd>Space</kbd> · 클릭 — 탑에서 뛰어내리기", pDrop: "<kbd>E</kbd> · <kbd>Space</kbd> · 클릭 — 편지 투하",
-    tChase: "바람에 날린 편지를 쫓아가세요 · <b>A/D</b> 선회, <b>W/S</b> 기수", tCaught: "잡았다! 이제 <b>우편탑 섬</b>에 내려앉으세요", tPostmaster: "우체국장: “편지를 잡아 줬구나! 오늘부터 네가 우편부다.”",
-    tLetter: "새 편지", tFirst: "착지하면 <b>Space</b>로 이륙 · 연이 40 m 솟아올라요", tLow: "고도가 모자라요 · 흰 종이 조각이 오르는 <b>상승기류</b>에서 원을 그리며 도세요",
-    tUp: "상승기류! <b>한쪽으로 계속 돌며</b> 기수를 살짝 들면 오래 머물러요", tNear: "가까워요 · <b>E</b>로 편지를 떨어뜨리거나 섬에 내려앉으세요", tStall: "실속 · 기수를 내려 속도를 붙이세요",
-    fall: "구름바다에 빠졌어요", fallS: "편지는 무사해요 · 3초 뒤 다시", rest: "우편탑으로 돌아왔어요", restS: "오후 편지를 챙기고, 새 꼬리 리본을 달았어요",
-    tGold: "<b>금색 기류</b>는 좁지만 아주 강해요 · 천천히, 작게 도세요", tStorm: "폭풍 전선 · 보라색 소용돌이는 <b>하강기류</b>, 맞바람이 불어요", tLane: "<b>바람길</b>을 타세요 · 흰 바람줄기가 폭풍 벽을 뚫는 길이에요",
-    tBell: "종이 울렸어요 · 늦어도 배달은 돼요", tHelper: "종이새가 길을 알려 줄게요", tEye: "폭풍의 눈 · 하늘 우체국이 보여요", tUnlock: "새 꼬리 리본", tFree: "자유 비행 · 하늘섬을 마음껏 날아 보세요",
-    medal: ["", "동우표", "은우표", "금우표"], airmail: "항공 투하", time: "시간", stamps: "우표", endK: "THE LAST LETTER", endH: "모든 편지를 전했어요", endS: "마지막 편지의 받는 사람은 당신이었어요. 오늘 편지를 받은 모두가 한 줄씩 적어 보냈어요.",
-    total: "총 시간", golds: "금우표", drops: "추락", freeFly: "자유 비행", again: "처음부터", setK: "SETTINGS", setH: "설정", ok: "계속", toTitle: "타이틀로",
-    oMouse: "마우스로 조종 (화면 가운데 기준)", oInvert: "기수 조작 반전 (↑ = 다이브)", oRoll: "카메라 기울임 (뱅크의 30%)", oMotion: "움직임 줄이기 (FOV·번개·흔들림)", oNav: "방향 화살표 항상 표시", oRelax: "여유 모드 (기류 +30%, 시간 숨김)", oVol: "음량",
-    rot: "가로 화면으로 돌리면 더 잘 보여요.", foot: "오리지널 게임 · <a href=\"https://github.com/bunhine0452/ai-game-designer\">ai-game-designer</a>로 기획 (<a href=\"../../showcase/07-claude-ko-3d-kite-post/\">쇼케이스 세션 07</a>) · 수치는 기획서 그대로 · <a href=\"../\">← 아케이드</a>",
+  ko: { title: "종이연<br>우편부", post: "하늘섬 우편국", start: "비행 시작", cont: "이어서", settings: "설정", arcade: "아케이드로", credits: "만든 사람들", back: "돌아가기", langOther: "English",
+    letter: "편지", of: "/", to: "받는 사람: ", gold: "금", silver: "은", alt: "고도", stall: "실속!", perch: "착지", reach: "도착 예상", need: "기류 필요", over: "섬 위",
+    pLaunch: "<kbd>Space</kbd> 또는 클릭: 이륙 (+40 m)", pDive: "<kbd>Space</kbd> 또는 클릭: 탑에서 뛰어내리기", pDrop: "<kbd>E</kbd>, <kbd>Space</kbd> 또는 클릭: 편지 투하",
+    tChase: "바람에 날린 편지를 쫓아가세요. <b>A/D</b> 선회, <b>W/S</b> 기수", tCaught: "잡았다! 이제 <b>우편탑 섬</b>에 내려앉으세요", tPostmaster: "우체국장: “편지를 잡아 줬구나! 오늘부터 네가 우편부다.”",
+    tLetter: "새 편지", tFirst: "착지하면 <b>Space</b>로 이륙. 연이 40 m 솟아올라요", tLow: "고도가 모자라요. 흰 종이 조각이 오르는 <b>상승기류</b>에서 원을 그리며 도세요",
+    tUp: "상승기류! <b>한쪽으로 계속 돌며</b> 기수를 살짝 들면 오래 머물러요", tNear: "가까워요. <b>E</b>로 편지를 떨어뜨리거나 섬에 내려앉으세요", tStall: "실속. 기수를 내려 속도를 붙이세요",
+    fall: "구름바다에 빠졌어요", fallS: "편지는 무사해요. 3초 뒤 다시", rest: "우편탑으로 돌아왔어요", restS: "오후 편지를 챙기고, 새 꼬리 리본을 달았어요",
+    tGold: "<b>금색 기류</b>는 좁지만 아주 강해요. 천천히, 작게 도세요", tStorm: "폭풍 전선. 보라색 소용돌이는 <b>하강기류</b>, 맞바람이 불어요", tLane: "<b>바람길</b>을 타세요. 흰 바람줄기가 폭풍 벽을 뚫는 길이에요",
+    tBell: "종이 울렸어요. 늦어도 배달은 돼요", tHelper: "종이새가 길을 알려 줄게요", tEye: "폭풍의 눈. 하늘 우체국이 보여요", tUnlock: "새 꼬리 리본", tFree: "자유 비행. 하늘섬을 마음껏 날아 보세요",
+    medal: ["", "동우표", "은우표", "금우표"], airmail: "항공 투하", time: "시간", stamps: "우표", endK: "마지막 편지", endH: "모든 편지를 전했어요", endS: "마지막 편지의 받는 사람은 당신이었어요. 오늘 편지를 받은 모두가 한 줄씩 적어 보냈어요.",
+    total: "총 시간", golds: "금우표", drops: "추락", freeFly: "자유 비행", again: "처음부터", setK: "잠깐 쉬어요", setH: "설정", ok: "계속", toTitle: "타이틀로",
+    oMouse: "마우스로 조종 (화면 가운데 기준)", oInvert: "기수 조작 반전 (↑ = 다이브)", oRoll: "카메라 기울임 (뱅크의 30%)", oMotion: "움직임 줄이기 (FOV, 번개, 흔들림)", oNav: "방향 화살표 항상 표시", oRelax: "여유 모드 (기류 +30%, 시간 숨김)", oVol: "음량",
+    rot: "가로 화면으로 돌리면 더 잘 보여요.", foot: "<a href=\"https://github.com/bunhine0452/ai-game-designer\">ai-game-designer</a>로 기획한 오리지널 게임이에요 (<a href=\"../../showcase/07-claude-ko-3d-kite-post/\">쇼케이스 세션 07</a>). 비행 수치는 기획서 그대로예요.",
     free: "자유 비행", relaxed: "여유 모드", unlocks: ["구름 리본", "노을 리본", "번개 리본"] },
-  en: { kicker: "KITE POST · 종이연 우편부", t1: "Kite", t2: "Post", tag: "Become a small courier who reads the wind and carry eight letters across the sky islands. No fuel: height is your breath, and the wind is always visible.",
-    start: "Take off", cont: "Continue", settings: "Settings", arcade: "← Arcade", kSteer: "turn", kPitch: "nose up / down", kAct: "launch · drop letter", kMouse: "steer with the mouse · click", kPause: "pause · settings",
-    letter: "Letter", of: "/", to: "To · ", gold: "gold", silver: "silver", alt: "ALT", stall: "STALL!", perch: "landed", reach: "Arrive at", need: "needs an updraft", over: "over the isle",
-    pLaunch: "<kbd>Space</kbd> · click — launch (+40 m)", pDive: "<kbd>Space</kbd> · click — dive off the tower", pDrop: "<kbd>E</kbd> · <kbd>Space</kbd> · click — drop the letter",
-    tChase: "Chase the runaway letter · <b>A/D</b> turn, <b>W/S</b> nose", tCaught: "Got it! Now land on the <b>Post Tower isle</b>", tPostmaster: "Postmaster: “You caught it! From today, you're our courier.”",
-    tLetter: "New letter", tFirst: "When landed, <b>Space</b> launches you 40 m up", tLow: "Too low · circle inside an <b>updraft</b> where white paper bits rise",
-    tUp: "Updraft! Keep <b>turning one way</b> with the nose slightly up to stay inside", tNear: "Close · press <b>E</b> to drop the letter, or land on the isle", tStall: "Stall · lower the nose to gain speed",
-    fall: "Into the cloud sea", fallS: "The letter is safe · back in 3 s", rest: "Back at the Post Tower", restS: "You picked up the afternoon letters and a new tail ribbon",
-    tGold: "<b>Gold updrafts</b> are narrow but strong · fly slow, turn tight", tStorm: "Storm front · purple swirls are <b>sinking air</b>, and there's a headwind", tLane: "Ride the <b>wind lane</b> · the white streaks cut through the storm wall",
-    tBell: "The bell rang · you can still deliver", tHelper: "A paper bird will show you the way", tEye: "The eye of the storm · the Sky Post Office", tUnlock: "New tail ribbon", tFree: "Free flight · roam the islands",
-    medal: ["", "Bronze stamp", "Silver stamp", "Gold stamp"], airmail: "air drop", time: "time", stamps: "stamps", endK: "THE LAST LETTER", endH: "Every letter delivered", endS: "The last letter was addressed to you. Everyone who got a letter today wrote one line.",
-    total: "Total time", golds: "Gold stamps", drops: "Falls", freeFly: "Free flight", again: "Start over", setK: "SETTINGS", setH: "Settings", ok: "Continue", toTitle: "Title screen",
+  en: { title: "Kite<br>Post", post: "Sky Isles Post Office", start: "Take off", cont: "Continue", settings: "Settings", arcade: "Leave for the arcade", credits: "Credits", back: "Back", langOther: "한국어",
+    letter: "Letter", of: "/", to: "To: ", gold: "gold", silver: "silver", alt: "ALT", stall: "STALL!", perch: "landed", reach: "Arrive at", need: "needs an updraft", over: "over the isle",
+    pLaunch: "<kbd>Space</kbd> or click: launch (+40 m)", pDive: "<kbd>Space</kbd> or click: dive off the tower", pDrop: "<kbd>E</kbd>, <kbd>Space</kbd> or click: drop the letter",
+    tChase: "Chase the runaway letter. <b>A/D</b> turn, <b>W/S</b> nose", tCaught: "Got it! Now land on the <b>Post Tower isle</b>", tPostmaster: "Postmaster: “You caught it! From today, you're our courier.”",
+    tLetter: "New letter", tFirst: "When landed, <b>Space</b> launches you 40 m up", tLow: "Too low. Circle inside an <b>updraft</b> where white paper bits rise",
+    tUp: "Updraft! Keep <b>turning one way</b> with the nose slightly up to stay inside", tNear: "Close. Press <b>E</b> to drop the letter, or land on the isle", tStall: "Stall. Lower the nose to gain speed",
+    fall: "Into the cloud sea", fallS: "The letter is safe. Back in 3 s", rest: "Back at the Post Tower", restS: "You picked up the afternoon letters and a new tail ribbon",
+    tGold: "<b>Gold updrafts</b> are narrow but strong. Fly slow, turn tight", tStorm: "Storm front. Purple swirls are <b>sinking air</b>, and there's a headwind", tLane: "Ride the <b>wind lane</b>. The white streaks cut through the storm wall",
+    tBell: "The bell rang. You can still deliver", tHelper: "A paper bird will show you the way", tEye: "The eye of the storm. The Sky Post Office", tUnlock: "New tail ribbon", tFree: "Free flight. Roam the islands",
+    medal: ["", "Bronze stamp", "Silver stamp", "Gold stamp"], airmail: "air drop", time: "time", stamps: "stamps", endK: "The last letter", endH: "Every letter delivered", endS: "The last letter was addressed to you. Everyone who got a letter today wrote one line.",
+    total: "Total time", golds: "Gold stamps", drops: "Falls", freeFly: "Free flight", again: "Start over", setK: "Paused", setH: "Settings", ok: "Continue", toTitle: "Title screen",
     oMouse: "Steer with the mouse (from screen centre)", oInvert: "Invert pitch (↑ = dive)", oRoll: "Camera roll (30% of bank)", oMotion: "Reduce motion (FOV, lightning, shake)", oNav: "Always show the direction arrow", oRelax: "Relaxed mode (updrafts +30%, no timer)", oVol: "Volume",
-    rot: "Turn your phone sideways for the best view.", foot: "Original game · designed with <a href=\"https://github.com/bunhine0452/ai-game-designer\">ai-game-designer</a> (<a href=\"../../showcase/07-claude-ko-3d-kite-post/\">showcase session 07</a>) · numbers straight from the design · <a href=\"../\">← Arcade</a>",
+    rot: "Turn your phone sideways for the best view.", foot: "An original game, designed with <a href=\"https://github.com/bunhine0452/ai-game-designer\">ai-game-designer</a> in <a href=\"../../showcase/07-claude-ko-3d-kite-post/\">showcase session 07</a>. The flight numbers come straight from the design.",
     free: "Free flight", relaxed: "Relaxed", unlocks: ["Cloud ribbon", "Sunset ribbon", "Lightning ribbon"] },
 };
 let LANG = (navigator.language || "").startsWith("ko") ? "ko" : "en";
@@ -1229,10 +1234,10 @@ function hud(g) {
       $("cIcon").innerHTML = ICON[D.to]; $("cA").textContent = dtx(g.di, 2); $("cD").textContent = dtx(g.di, 3);
       $("cMeds").innerHTML = UI.relax ? `<span>${tr("relaxed")}</span>` : `<span><i style="background:#d9a62e"></i>${fmt(D.target * GOLD)}</span><span><i style="background:#8e9aa8"></i>${fmt(D.target)}</span>`;
     } else if (g.phase === "intro") {
-      $("cK").textContent = "KITE POST"; $("cT").textContent = LANG === "ko" ? "바람에 날린 편지" : "The runaway letter"; $("cTo").textContent = g.caught ? tr("tCaught").replace(/<[^>]+>/g, "") : tr("tChase").replace(/<[^>]+>/g, "").split("·")[0];
+      $("cK").textContent = "KITE POST"; $("cT").textContent = LANG === "ko" ? "바람에 날린 편지" : "The runaway letter"; $("cTo").textContent = g.caught ? tr("tCaught").replace(/<[^>]+>/g, "") : tr("tChase").replace(/<[^>]+>/g, "").split(". ")[0];
       $("cIcon").innerHTML = ICON.H; $("cA").textContent = LANG === "ko" ? "우편탑 섬" : "Post Tower isle"; $("cD").textContent = LANG === "ko" ? "출발점" : "home"; $("cMeds").innerHTML = "";
     } else {
-      $("cK").textContent = "KITE POST"; $("cT").textContent = tr("free"); $("cTo").textContent = `${tr("stamps")} ${g.stamps}`; $("cIcon").innerHTML = ICON.P; $("cA").textContent = tr("tFree").replace(/<[^>]+>/g, "").split("·")[0]; $("cD").textContent = ""; $("cMeds").innerHTML = "";
+      $("cK").textContent = "KITE POST"; $("cT").textContent = tr("free"); $("cTo").textContent = `${tr("stamps")} ${g.stamps}`; $("cIcon").innerHTML = ICON.P; $("cA").textContent = tr("tFree").replace(/<[^>]+>/g, "").split(". ")[0]; $("cD").textContent = ""; $("cMeds").innerHTML = "";
     }
     $("altLab").textContent = tr("alt");
   }
@@ -1253,7 +1258,7 @@ function hud(g) {
   if (T && P.mode === "fly" && (g.phase === "deliver" || g.phase === "intro")) {
     const dist = Math.hypot(T.x - P.x, T.z - P.z), est = P.y - Math.max(0, dist - T.r - 6) / 6 - T.top, ok = est >= 2;
     r.style.opacity = 1; r.className = "paper " + (ok ? "ok" : "no");
-    $("reachL").textContent = `${tr("reach")} · ${g.phase === "intro" ? (LANG === "ko" ? "우편탑 섬" : "Post Tower isle") : dtx(g.di, 2)}`; $("reachV").textContent = (dist < T.r + 6 ? tr("over") + " " : "") + `${est >= 0 ? "+" : "−"}${Math.abs(Math.round(est))} m${ok ? "" : " · " + tr("need")}`;
+    $("reachL").textContent = `${tr("reach")}: ${g.phase === "intro" ? (LANG === "ko" ? "우편탑 섬" : "Post Tower isle") : dtx(g.di, 2)}`; $("reachV").textContent = (dist < T.r + 6 ? tr("over") + " " : "") + `${est >= 0 ? "+" : "−"}${Math.abs(Math.round(est))} m${ok ? "" : ", " + tr("need")}`;
   } else r.style.opacity = 0;
   // prompt
   const pr = $("prompt"); let ptxt = "";
@@ -1279,7 +1284,7 @@ const house = (T) => T.house || { x: T.x, y: T.top + 4, z: T.z };
 // ---- events → sound, toasts, cards ----
 function showResult(e, g) {
   const D = DELIVERIES[e.di], el = $("result");
-  el.innerHTML = `<div class="stamp">${STAMP(e.medal, D.env)}</div><div class="kicker" style="justify-content:center">${tr("medal")[e.medal]}${e.air ? " · " + tr("airmail") : ""}</div>
+  el.innerHTML = `<div class="stamp">${STAMP(e.medal, D.env)}</div><div class="kicker" style="justify-content:center">${tr("medal")[e.medal]}${e.air ? ", " + tr("airmail") : ""}</div>
     <h4>${dtx(e.di, 0)}</h4><p>“${dtx(e.di, 4)}”<br><small>— ${dtx(e.di, 1)}</small></p>
     <div class="row"><span>${tr("time")} <b>${UI.relax ? "—" : fmt(e.t)}</b>${UI.relax ? "" : " / " + fmt(D.target)}</span><span>${tr("stamps")} <b>+${e.stamps}</b></span></div>`;
   el.classList.remove("show"); void el.offsetWidth; el.classList.add("show");
@@ -1298,7 +1303,7 @@ function handleEvents(g) {
       case "letter": {
         SFX.ui(); const D = DELIVERIES[e.di];
         if (e.di === 0) { toast(tr("tPostmaster"), 5200); setTimeout(() => toast(tr("tFirst"), 5200), 1600); }
-        else toast(`${tr("tLetter")} · <b>${dtx(e.di, 0)}</b> → ${dtx(e.di, 2)}`);
+        else toast(`${tr("tLetter")}: <b>${dtx(e.di, 0)}</b> → ${dtx(e.di, 2)}`);
         if (D.id === 6) setTimeout(() => toast(tr("tGold"), 5200), 1800);
         if (D.id === 7) setTimeout(() => toast(tr("tStorm"), 5200), 1800);
         if (D.id === 8) setTimeout(() => toast(tr("tLane"), 5200), 1800);
@@ -1319,7 +1324,7 @@ function handleEvents(g) {
     }
   }
 }
-function unlock(k) { pattern = k; KITE.setPattern(k); SFX.unlock(); toast(`${tr("tUnlock")} · <b>${tr("unlocks")[k - 1]}</b>`); }
+function unlock(k) { pattern = k; KITE.setPattern(k); SFX.unlock(); toast(`${tr("tUnlock")}: <b>${tr("unlocks")[k - 1]}</b>`); }
 function tutorial(g, dt) {   // one-time hints driven by what the pilot is doing
   const P = g.P, T = target(g);
   if (g.phase !== "deliver" || P.mode !== "fly") return;
@@ -1339,16 +1344,16 @@ function tutorial(g, dt) {   // one-time hints driven by what the pilot is doing
 function titleScreen() {
   mode = "title"; $("modal").classList.remove("show");
   const s = $("screen");
-  s.innerHTML = `<div class="title"><div class="k">${tr("kicker")}</div><h1>${tr("t1")}<br><span>${tr("t2")}</span></h1><p>${tr("tag")}</p>
-    <div class="btns"><button class="btn" id="bStart"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M9 1l7 8-7 8-7-8z" fill="#fff"/></svg>${tr("start")}</button><button class="btn alt" id="bSet2">${tr("settings")}</button></div>
-    <div class="keys"><span><kbd>A</kbd><kbd>D</kbd></span><span>${tr("kSteer")}</span><span><kbd>W</kbd><kbd>S</kbd></span><span>${tr("kPitch")}</span>
-      <span><kbd>Space</kbd><kbd>E</kbd></span><span>${tr("kAct")}</span><span><kbd>${LANG === "ko" ? "마우스" : "Mouse"}</kbd></span><span>${tr("kMouse")}</span><span><kbd>Esc</kbd></span><span>${tr("kPause")}</span></div>
-    <div class="foot">${tr("foot")}</div></div>
-    <div class="lang"><button data-l="ko" class="${LANG === "ko" ? "on" : ""}">한국어</button><button data-l="en" class="${LANG === "en" ? "on" : ""}">English</button></div>`;
+  s.innerHTML = `<div class="title"><div class="stamp2"><svg viewBox="0 0 44 44"><path d="M22 4l14 18-14 18L8 22z" fill="#fbf6ec"/><path d="M22 4v36" stroke="#d9483b" stroke-width="2"/></svg></div>
+    <div class="pm">${tr("post")}</div><h1>${tr("title")}</h1>
+    <nav class="menu" id="tMenu"><button class="first" id="bStart">${tr("start")}</button><button id="bSet2">${tr("settings")}</button><button id="bLang">${tr("langOther")}</button>
+      <button id="bCred">${tr("credits")}</button><a href="../">${tr("arcade")}</a></nav></div>`;
   s.classList.add("show");
   $("bStart").onclick = () => { audioInit(); startGame(); };
   $("bSet2").onclick = () => { audioInit(); openSettings(); };
-  s.querySelectorAll(".lang button").forEach((b) => (b.onclick = () => { LANG = b.dataset.l; saveUI(); hudKey = ""; applyText(); titleScreen(); }));
+  $("bLang").onclick = () => { LANG = LANG === "ko" ? "en" : "ko"; saveUI(); hudKey = ""; applyText(); titleScreen(); };
+  $("bCred").onclick = () => { $("tMenu").outerHTML = `<div class="credit">${tr("foot")}</div><nav class="menu"><button class="first" id="bBack">${tr("back")}</button></nav>`; $("bBack").onclick = titleScreen; };
+  setTimeout(() => $("bStart") && $("bStart").focus({ preventScroll: true }), 50);
 }
 function startGame() {
   G = newGame({ assist: UI.relax }); BOT = {}; flags = {}; pattern = 0; KITE.setPattern(0); KITE.inited = false; VIEW.init = false; hudKey = "";
@@ -1360,7 +1365,7 @@ function endScreen(g) {
   const golds = g.results.filter((r) => r.medal === 3).length, total = g.results.reduce((a, r) => a + r.t, 0);
   const s = $("screen");
   s.innerHTML = `<div class="end paper"><div class="kicker">${tr("endK")}</div><h2>${tr("endH")}</h2><div class="sub">${tr("endS")}</div>
-    <div class="tbl">${g.results.map((r) => `<div>${STAMP(r.medal, DELIVERIES[r.id - 1].env)}<span><b>${dtx(r.id - 1, 0)}</b>${UI.relax ? "" : fmt(r.t) + " · "}${tr("medal")[r.medal]}</span></div>`).join("")}</div>
+    <div class="tbl">${g.results.map((r) => `<div>${STAMP(r.medal, DELIVERIES[r.id - 1].env)}<span><b>${dtx(r.id - 1, 0)}</b>${UI.relax ? "" : fmt(r.t) + ", "}${tr("medal")[r.medal]}</span></div>`).join("")}</div>
     <div class="stats"><div><b>${fmt(total)}</b><span>${tr("total")}</span></div><div><b>${g.stamps}</b><span>${tr("stamps")}</span></div><div><b>${golds}/8</b><span>${tr("golds")}</span></div><div><b>${g.drops}</b><span>${tr("drops")}</span></div></div>
     <div class="btns"><button class="btn" id="bFree">${tr("freeFly")}</button><button class="btn alt" id="bAgain">${tr("again")}</button><a class="btn alt" href="../">${tr("arcade")}</a></div></div>`;
   s.classList.add("show");
@@ -1500,7 +1505,7 @@ for (let i = 0; i < 120 * 14; i++) { gameStep(ATTRACT, botInput(ATTRACT, ABOT), 
 if (TEST) selftest();
 if (SHOT) {
   document.body.classList.add("shot"); setShot(+params.get("shot")); flags.allowToast = 1;
-  toast(`${tr("tLetter")} · <b>${dtx(G.di, 0)}</b> → ${dtx(G.di, 2)}`, 60000); hud(G);
+  toast(`${tr("tLetter")}: <b>${dtx(G.di, 0)}</b> → ${dtx(G.di, 2)}`, 60000); hud(G);
   (function still() { renderer.render(scene, camera); requestAnimationFrame(still); })();
 } else {
   if (AUTO) startGame(); else titleScreen();   // ?autopilot=1 is a watch mode: the autopilot flies the real journey

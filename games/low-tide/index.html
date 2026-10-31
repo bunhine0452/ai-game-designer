@@ -6,19 +6,19 @@
 <title>Low Tide</title>
 <meta name="description" content="A short horror chapter in a flooding lighthouse. Original prototype designed with ai-game-designer.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root { --ink:#e7eef5; --ink2:#9fb0c0; --ink3:#5f7080; --gold:#e8c46a; --red:#ff5a5a; --line:rgba(160,180,200,.18);
-    --serif:"Cormorant Garamond",Georgia,serif; --sans:"IBM Plex Sans",system-ui,-apple-system,sans-serif; }
+    --serif:"Special Elite","Courier New",monospace; --sans:"Atkinson Hyperlegible",system-ui,-apple-system,sans-serif; }
   * { box-sizing:border-box; }
   html,body { margin:0; height:100%; overflow:hidden; background:#010203; color:var(--ink); font:15px/1.45 var(--sans); -webkit-user-select:none; user-select:none; }
   #stage { position:absolute; left:0; top:0; width:1280px; height:720px; transform-origin:0 0; overflow:hidden; background:#020406; }
   #cv { position:absolute; inset:0; width:1280px; height:720px; }
   .hud { position:absolute; z-index:5; }
-  #obj { left:22px; top:20px; width:430px; padding:14px 18px 14px 16px; border-left:3px solid var(--gold); background:linear-gradient(90deg,rgba(2,6,10,.85),rgba(2,6,10,0)); }
-  #obj .k { font:600 11px var(--sans); letter-spacing:.22em; text-transform:uppercase; color:var(--gold); display:flex; gap:10px; align-items:center; }
+  #obj { left:22px; top:20px; width:430px; padding:14px 18px 14px 16px; background:radial-gradient(ellipse at 20% 40%,rgba(2,6,10,.85),rgba(2,6,10,0) 70%); }
+  #obj .k { font:15px var(--serif); color:var(--gold); display:flex; gap:10px; align-items:center; }
   #obj .k svg { width:16px; height:16px; transition:transform .2s; }
-  #obj .t { font:600 22px/1.2 var(--serif); margin-top:4px; } #obj .w { font:500 12.5px var(--sans); color:var(--ink2); margin-top:6px; } #obj .w b { color:#9fe0b5; font-weight:600; }
+  #obj .t { font:21px/1.25 var(--serif); margin-top:4px; } #obj .w { font:500 12.5px var(--sans); color:var(--ink2); margin-top:6px; } #obj .w b { color:#9fe0b5; font-weight:600; }
   #lamp { left:22px; bottom:22px; display:flex; align-items:center; gap:12px; padding:10px 16px 10px 12px; border-radius:14px; background:rgba(2,6,10,.75); border:1px solid var(--line); }
   #lamp svg { width:28px; height:28px; } #lamp .bar { width:150px; height:8px; border-radius:4px; background:rgba(255,255,255,.1); overflow:hidden; } #lamp .bar i { display:block; height:100%; background:linear-gradient(90deg,#c9a227,#ffe8a3); }
   #lamp small { display:block; font:500 11.5px var(--sans); color:var(--ink2); margin-top:3px; } #lamp.off svg { opacity:.45; }
@@ -39,8 +39,8 @@
   #screen { background:radial-gradient(ellipse at 50% 40%,rgba(2,4,8,.2),rgba(1,2,4,.85)); } #modal { z-index:9; background:rgba(1,2,4,.8); }
   #screen.show, #modal.show { display:flex; animation:fade .5s; } @keyframes fade { from { opacity:0; } }
   .card { width:min(760px,90%); padding:30px 36px; border-radius:18px; background:rgba(6,12,18,.95); border:1px solid var(--line); text-align:center; box-shadow:0 30px 80px rgba(0,0,0,.6); }
-  .kicker { font:600 11.5px var(--sans); letter-spacing:.3em; text-transform:uppercase; color:var(--gold); }
-  .card h2 { margin:10px 0; font:700 46px/1.05 var(--serif); }
+  .kicker { font:17px var(--serif); color:var(--gold); }
+  .card h2 { margin:10px 0; font:40px/1.1 var(--serif); }
   .muted { color:var(--ink2); }
   .btn { display:inline-block; text-decoration:none; padding:13px 28px; border-radius:10px; border:1px solid var(--gold); cursor:pointer; font:600 16px var(--sans); color:#140f00; background:var(--gold); }
   .btn.alt { background:transparent; color:var(--ink); border-color:var(--line); }
@@ -48,27 +48,37 @@
   .opts { display:grid; gap:10px; text-align:left; margin:20px auto 0; max-width:440px; }
   .opts label { display:flex; gap:12px; align-items:center; padding:10px 14px; border-radius:10px; background:rgba(255,255,255,.04); border:1px solid var(--line); cursor:pointer; font:500 14.5px var(--sans); }
   .opts input[type=checkbox] { width:18px; height:18px; accent-color:var(--gold); } .opts input[type=range] { flex:1; accent-color:var(--gold); }
-  .title-wrap { position:absolute; left:90px; top:150px; width:560px; }
-  .title-wrap h1 { margin:0; font:700 116px/0.95 var(--serif); letter-spacing:.01em; color:#eef3f7; text-shadow:0 0 40px rgba(232,196,106,.25); }
-  .title-wrap h1 i { color:var(--gold); }
-  .title-wrap p { font:500 18px/1.55 var(--sans); color:var(--ink2); margin:18px 0 26px; max-width:470px; }
-  .title-wrap .row { justify-content:flex-start; }
-  .warn { margin-top:20px; font:500 12.5px var(--sans); color:var(--ink3); max-width:470px; }
+  /* Title: the last page of the keeper's log, typed and water-stained. Menu items are log entries. */
+  .title-wrap { position:absolute; left:90px; top:120px; width:520px; }
+  .title-wrap h1 { margin:0; font:108px/0.95 var(--serif); color:#d9dcd6; text-shadow:0 0 1px #d9dcd6,2px 2px 0 rgba(0,0,0,.6); filter:url(#ink); }
+  .title-wrap .log { margin:14px 0 30px; font:17px/1.5 var(--serif); color:var(--ink3); }
+  .menu { display:flex; flex-direction:column; align-items:flex-start; gap:6px; }
+  .menu button, .menu a { font:24px/1.3 var(--serif); color:var(--ink2); background:none; border:0; padding:2px 0; cursor:pointer; text-decoration:none; }
+  .menu button::before, .menu a::before { content:"  "; white-space:pre; color:var(--gold); }
+  .menu button:hover, .menu a:hover, .menu button:focus-visible, .menu a:focus-visible { color:#fff; outline:none; }
+  .menu button:hover::before, .menu a:hover::before, .menu button:focus-visible::before, .menu a:focus-visible::before { content:"> "; }
+  .menu .first { color:var(--gold); }
+  .warn { margin-top:34px; font:13.5px/1.5 var(--sans); color:var(--ink3); max-width:470px; }
   .keys { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:18px 0 6px; font:500 13.5px var(--sans); color:var(--ink2); text-align:left; }
   .keys b { display:inline-block; min-width:26px; padding:2px 6px; margin-right:6px; border-radius:5px; background:rgba(255,255,255,.1); color:var(--ink); text-align:center; font-weight:600; }
-  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:20px; } .stat { padding:14px; border-radius:12px; background:rgba(255,255,255,.04); border:1px solid var(--line); } .stat b { display:block; font:700 30px var(--serif); } .stat span { font:600 11px var(--sans); color:var(--ink3); letter-spacing:.14em; text-transform:uppercase; }
-  .foot { position:absolute; left:0; right:0; bottom:18px; text-align:center; font:500 12px var(--sans); color:var(--ink3); } .foot a { color:var(--ink2); }
+  /* Summaries read like a ledger in the world, not a row of stat cards. */
+  .stats { display:grid; grid-template-columns:repeat(2,minmax(0,250px)); gap:6px 40px; justify-content:center; margin:22px 0 12px; text-align:left; }
+  .stat { display:flex; align-items:baseline; gap:8px; padding:0; background:none; border:0; border-radius:0; }
+  .stat span { order:1; font:14px var(--serif); color:var(--ink3); } .stat::before { content:""; order:2; flex:1; border-bottom:2px dotted rgba(160,180,200,.25); }
+  .stat b { order:3; display:inline; font:700 20px var(--sans); }
+  .credit { color:var(--ink2); max-width:520px; margin:0 auto; } .credit a { color:var(--gold); }
   #rotate { position:fixed; left:12px; right:12px; top:12px; z-index:20; padding:12px 14px; border-radius:12px; background:#0b141c; font:500 14px var(--sans); display:none; } #rotate.show { display:block; } #rotate button { float:right; background:none; border:0; color:var(--ink2); font-size:18px; cursor:pointer; }
   .shot #screen.show, .shot #modal.show, .shot #caps div { animation:none; }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></svg>
 <div id="stage">
   <canvas id="cv" aria-label="Top-down view of the flooded lighthouse"></canvas>
   <div class="hud" id="obj"><div class="k"><svg viewBox="0 0 16 16" id="arrow"><path d="M8 1l5 10H3z" fill="currentColor"/></svg><span>Objective</span></div><div class="t" id="objT"></div><div class="w" id="where"></div></div>
   <div class="hud" id="lamp"><svg viewBox="0 0 28 28"><path d="M10 4h8M14 4v3" stroke="#c9a227" stroke-width="2" stroke-linecap="round"/><rect x="8" y="7" width="12" height="15" rx="3" fill="rgba(255,232,163,.25)" stroke="#c9a227" stroke-width="2"/><circle cx="14" cy="14.5" r="3.4" fill="#ffe8a3"/><path d="M9 24h10" stroke="#c9a227" stroke-width="2" stroke-linecap="round"/></svg><div><div class="bar"><i id="bat"></i></div><small id="lampTxt"></small></div></div>
   <canvas class="hud" id="mini" width="416" height="284"></canvas>
-  <div class="hud" id="tools"><button class="ib" id="bSet" title="Accessibility and audio settings"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 1.5v3M10 15.5v3M1.5 10h3M15.5 10h3M4 4l2 2M14 14l2 2M4 16l2-2M14 6l2-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button class="ib" id="bHelp">?</button></div>
+  <div class="hud" id="tools"><button class="ib" id="bSet" title="Accessibility and audio settings"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 1.5v3M10 15.5v3M1.5 10h3M15.5 10h3M4 4l2 2M14 14l2 2M4 16l2-2M14 6l2-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
   <div class="hud" id="caps" aria-live="polite"></div>
   <div id="prompt"></div>
   <div id="touch"><button id="tU" style="left:110px;bottom:170px">▲</button><button id="tD" style="left:110px;bottom:20px">▼</button><button id="tL" style="left:30px;bottom:95px">◀</button><button id="tR" style="left:190px;bottom:95px">▶</button>
@@ -80,7 +90,7 @@
         <label><input type="checkbox" id="optFlash"> Reduce flashing (lighthouse beam)</label>
         <label><input type="checkbox" id="optToggleRun"> Toggle run instead of hold</label>
         <label>Volume <input type="range" id="optVol" min="0" max="1" step="0.05" value="0.6"></label></div>
-      <div class="row"><button class="btn" id="setOk">Done</button></div></div>
+      <div class="row"><button class="btn" id="setOk">Done</button><button class="btn alt" id="bHelp">How to play</button></div></div>
   </div>
 </div>
 <div id="rotate"><button id="rotX" aria-label="Dismiss">×</button>Turn your phone sideways for the best view.</div>
@@ -193,7 +203,7 @@ function tryInteract() {
   if (o === "model" && near("model")) { S.flags.model = true; S.step++; caption("Valve clicks — you learn the bypass"); tone(660, .15, "triangle", .15); return o; }
   if (o === "chart" && near("chart")) { S.flags.chart = true; S.step++; caption("The chart shows the beacon pulled the drowned crew in. A hatch above unlocks"); tone(330, .4, "triangle", .15); return o; }
   if (o === "lens" && near("lens")) { S.lens.active = true; return "lens-start"; }
-  if (o === "beacon" && near("beacon")) { S.flags.beacon = true; S.step++; S.keeper = { ...S.keeper, x: 21.5, y: 6.5, mode: "chase", zone: "roof", on: true }; caption(`Beacon turns offshore · you send ${S.callsign || "a guess"}`); caption("The keeper breaches the roof"); tone(110, 1.2, "sawtooth", .25); return o; }
+  if (o === "beacon" && near("beacon")) { S.flags.beacon = true; S.step++; S.keeper = { ...S.keeper, x: 21.5, y: 6.5, mode: "chase", zone: "roof", on: true }; caption(`Beacon turns offshore. You send ${S.callsign || "a guess"}`); caption("The keeper breaches the roof"); tone(110, 1.2, "sawtooth", .25); return o; }
   if (o === "boat" && near("boat")) { S.step++; S.ended = true; caption("The boat's radio answers in a living voice"); return o; }
   return null;
 }
@@ -234,7 +244,7 @@ function update(dt, input) {
   if (room === "gallery" && S.step >= 2 && S.checkpoint[1] > 15) S.checkpoint = [S.px, S.py];
   if (input.interactHeld && objective() === "pump" && Math.hypot(S.px - SPOTS.pump[0] - .5, S.py - SPOTS.pump[1] - .5) < 1.6) {
     S.hold += dt; if (Math.floor(S.hold * 2) !== Math.floor((S.hold - dt) * 2)) { tone(140, .25, "sawtooth", .15); noise(S.px, S.py, 12, "Pump grinding"); }
-    if (S.hold >= 3) { S.hold = 0; S.flags.pump = true; S.intakeDrained = true; S.step++; caption("Water drains · a door to the gallery opens"); S.keeper.zone = "gallery"; S.keeper.mode = "patrol"; S.keeper.wp = 0; }
+    if (S.hold >= 3) { S.hold = 0; S.flags.pump = true; S.intakeDrained = true; S.step++; caption("Water drains. A door to the gallery opens"); S.keeper.zone = "gallery"; S.keeper.mode = "patrol"; S.keeper.wp = 0; }
   } else S.hold = 0;
   if (S.lens.active) S.lens.a += dt * 140;
   S.nextSurge -= dt; if (S.nextSurge <= 0) { S.surge = 6; S.nextSurge = 45 + rng() * 15; tone(45, 2.5, "sine", .3); caption("Surge rumbles", 16, 23); }
@@ -438,10 +448,10 @@ function hud() {
   if (!play) { $("prompt").style.display = "none"; return; }
   $("objT").textContent = STEPS[S.step].text;
   const r = roomAt(Math.floor(S.px), Math.floor(S.py));
-  setHTML($("where"), r ? `${ROOMS[r].name}${ROOMS[r].checkpoint ? " · <b>safe room</b>: checkpoint, lantern recharges" : ""}` : "");
+  setHTML($("where"), r ? `${ROOMS[r].name}${ROOMS[r].checkpoint ? ". <b>Safe room</b>: checkpoint, lantern recharges" : ""}` : "");
   const ob = SPOTS[objective()]; if (ob) $("arrow").style.transform = `rotate(${Math.atan2(ob[1] + .5 - S.py, ob[0] + .5 - S.px) * 180 / Math.PI + 90}deg)`;
   $("bat").style.width = `${S.battery}%`; $("lamp").classList.toggle("off", !S.lantern);
-  $("lampTxt").textContent = `${S.lantern ? "Lantern on · you're seen from further" : "Lantern off · F to light"}${S.toggleRun && S.running ? " · running" : ""}`;
+  $("lampTxt").textContent = `${S.lantern ? "Lantern on. You're seen from further." : "Lantern off. F to light."}${S.toggleRun && S.running ? " Running." : ""}`;
   setHTML($("caps"), $("optCaptions").checked ? S.captions.filter((c) => S.t - c.t < 3.5).map((c) => { const m = c.text.match(/— (\w+)\]$/), d = m ? DIR[m[1]] : "♪", danger = /keeper|RUN|heartbeat|CLANG/i.test(c.text);
     return `<div class="${danger ? "danger" : ""}"><i>${d}</i>${c.text.replace(/^\[|\]$/g, "").replace(/ — \w+$/, "")}</div>`; }).join("") : "");
   // interaction prompt over the nearest relevant object
@@ -467,12 +477,13 @@ function showScreen(html) { const s = $("screen"); s.innerHTML = html; s.classLi
 function hideScreen() { $("screen").classList.remove("show"); $("screen").innerHTML = ""; }
 function titleScreen() {
   UI.screen = "title"; S = fresh(); S.keeper.on = false;
-  showScreen(`<div class="title-wrap"><div class="kicker">A short horror chapter</div><h1>Low <i>Tide</i></h1>
-    <p>Restore the pump, work the great lens, signal the rescue boat — and get out before the keeper drags you under. It hunts by sound.</p>
-    <div class="row"><button class="btn" id="go">Begin · about 6–8 min</button><button class="btn alt" id="opts">Accessibility</button></div>
-    <div class="keys"><span><b>WASD</b>move</span><span><b>Shift</b>run (loud)</span><span><b>F</b>lantern</span><span><b>E</b>interact</span><span><b>Esc</b>settings</span><span><b>M</b>pause</span></div>
-    <div class="warn">Contains darkness, a pursuing creature, heartbeat sounds and a flashing lighthouse beam (reduce it in Accessibility). Captions describe every sound and where it comes from.</div></div>
-    <div class="foot">Original game · designed with <a href="https://github.com/bunhine0452/ai-game-designer">ai-game-designer</a> (<a href="../../showcase/04-codex-en-horror-lighthouse/">showcase session 04</a>) · rooms follow the revised beat list · <a href="../">← Arcade</a></div>`);
+  showScreen(`<div class="title-wrap"><h1>Low Tide</h1><div class="log">Keeper's log, last entry. The light still turns.</div>
+    <nav class="menu"><button class="first" id="go">Go down to the tower</button><button id="opts">Accessibility</button><button id="cred">Credits</button><a href="../">Leave for the arcade</a></nav>
+    <div class="warn">Contains darkness, a pursuing creature, heartbeat sounds and a flashing lighthouse beam (reduce it in Accessibility). Captions describe every sound and where it comes from. About 6 to 8 minutes.</div>
+    <div class="warn" style="margin-top:10px">WASD moves, Shift runs (the keeper hears it), F lights the lantern, E interacts, Esc opens settings.</div></div>`);
+  const creditsCard = () => showScreen(`<div class="card"><div class="kicker">Credits</div><h2>Low Tide</h2><p class="credit">An original game, designed with <a href="https://github.com/bunhine0452/ai-game-designer">ai-game-designer</a> in <a href="../../showcase/04-codex-en-horror-lighthouse/">showcase session 04</a>. The rooms follow the revised beat list.</p><div class="row"><button class="btn" id="cBack">Back</button></div></div>`);
+  $("cred").onclick = () => { creditsCard(); $("cBack").onclick = titleScreen; };
+  setTimeout(() => $("go") && $("go").focus({ preventScroll: true }), 50);
   $("go").onclick = start; $("opts").onclick = () => $("modal").classList.add("show");
 }
 function start() {
@@ -505,7 +516,7 @@ $("optToggleRun").onchange = (e) => { S.toggleRun = e.target.checked; S.running 
 $("optVol").oninput = (e) => { volume = +e.target.value; if (master) master.gain.value = volume; };
 $("setOk").onclick = () => $("modal").classList.remove("show");
 $("bSet").onclick = () => $("modal").classList.add("show");
-$("bHelp").onclick = () => { UI.paused = true; showScreen(`<div class="card"><div class="kicker">How to play</div><h2>Stay quiet. Follow the light.</h2>
+$("bHelp").onclick = () => { $("modal").classList.remove("show"); UI.paused = true; showScreen(`<div class="card"><div class="kicker">How to play</div><h2>Stay quiet. Follow the light.</h2>
   <div class="keys" style="margin-top:20px"><span><b>WASD</b>move</span><span><b>Shift</b>run (loud)</span><span><b>F</b>lantern</span><span><b>E</b>interact</span><span><b>Esc</b>settings</span><span><b>M</b>pause</span></div>
   <p class="muted" style="text-align:left">The keeper hears running, splashing and the pump. A lit lantern lets it see you from further away. Safe rooms (green on the map) are checkpoints and recharge your lantern. Being caught sends you back to the last safe room — never further.</p>
   <div class="row"><button class="btn" id="hOk">Back to it</button></div></div>`); $("hOk").onclick = () => { hideScreen(); UI.paused = false; }; };

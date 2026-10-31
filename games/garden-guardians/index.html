@@ -6,12 +6,12 @@
 <title>Garden Guardians</title>
 <meta name="description" content="A tower defense where neighbouring plants pollinate each other. Original prototype designed with ai-game-designer.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;700;800&family=Mali:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --cream:#fff8e6; --paper:#fdf1d3; --ink:#2d2a1f; --ink2:#6b6449; --leaf:#4f9a3e; --leaf2:#2f6b2a; --honey:#f6b93b; --honey2:#c9831a;
     --wood:#8a5a34; --wood2:#5e3a1f; --red:#e4573d; --frost:#7fd0f5;
-    --disp:"Fredoka","Nunito",system-ui,sans-serif; --sans:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --disp:"Grandstander",system-ui,sans-serif; --sans:"Mali",system-ui,-apple-system,"Segoe UI",sans-serif;
   }
   * { box-sizing:border-box; }
   html,body { margin:0; height:100%; overflow:hidden; background:#24461d; color:var(--ink); font:15px/1.4 var(--sans); -webkit-user-select:none; user-select:none; }
@@ -22,15 +22,13 @@
   /* ---- top bar ---- */
   #top { position:absolute; left:0; right:0; top:0; height:80px; display:flex; align-items:center; gap:14px; padding:0 18px; z-index:5;
     background:linear-gradient(#2f5f24,#2a5520); border-bottom:4px solid #1f4318; box-shadow:0 4px 0 rgba(0,0,0,.12); color:var(--cream); }
-  .brand { font:700 25px/1 var(--disp); letter-spacing:.01em; text-shadow:0 2px 0 #1b3a14; white-space:nowrap; }
-  .brand small { display:block; font:700 11.5px var(--sans); letter-spacing:.14em; text-transform:uppercase; color:#cfe8b8; margin-top:4px; text-shadow:none; }
   .pill { display:flex; align-items:center; gap:7px; height:44px; padding:0 14px 0 8px; border-radius:22px; background:#fff8e6; color:var(--ink); font:800 20px var(--disp); box-shadow:inset 0 -3px 0 rgba(0,0,0,.12),0 2px 0 rgba(0,0,0,.2); }
   .pill img, .pill svg { width:30px; height:30px; }
   .pill.bump { animation:bump .3s; } @keyframes bump { 40% { transform:scale(1.12); } }
   .pill.hurt { animation:hurt .45s; } @keyframes hurt { 30% { background:#ffd2c8; transform:translateX(-4px); } 60% { transform:translateX(4px); } }
   .wave { flex-direction:column; justify-content:center; align-items:flex-start; gap:3px; padding:0 14px; font-size:15px; }
   .wave .dots { display:flex; gap:3px; } .wave .dots i { width:10px; height:6px; border-radius:3px; background:#d9cfb0; } .wave .dots i.on { background:var(--leaf); } .wave .dots i.boss { background:var(--red); }
-  #next { display:flex; align-items:center; gap:6px; margin-left:auto; font:800 12px var(--sans); letter-spacing:.12em; text-transform:uppercase; color:#cfe8b8; }
+  #next { display:flex; align-items:center; gap:6px; margin-left:auto; font:700 14px var(--sans); color:#cfe8b8; }
   #next .ch { display:flex; align-items:center; gap:3px; height:38px; padding:0 9px 0 4px; border-radius:19px; background:rgba(0,0,0,.22); color:#fff; font:800 15px var(--disp); letter-spacing:0; text-transform:none; }
   #next .ch img { width:30px; height:30px; } #next .ch.armor { box-shadow:inset 0 0 0 2px #b9c7d8; } #next .ch.boss { box-shadow:inset 0 0 0 2px #ff8a7a; }
   .ib { height:42px; min-width:42px; padding:0 10px; border-radius:12px; border:0; background:#fff8e6; color:var(--ink); font:800 15px var(--disp); cursor:pointer; box-shadow:inset 0 -3px 0 rgba(0,0,0,.12),0 2px 0 rgba(0,0,0,.25); display:grid; place-items:center; }
@@ -40,7 +38,7 @@
   #panel { position:absolute; left:1022px; top:88px; width:246px; height:620px; z-index:5; padding:12px 10px 10px; border-radius:16px;
     background:repeating-linear-gradient(0deg,#8a5a34 0 38px,#7d5130 38px 40px),#8a5a34; border:4px solid #5e3a1f; box-shadow:inset 0 0 0 2px rgba(255,255,255,.08),0 6px 0 rgba(0,0,0,.25); display:flex; flex-direction:column; gap:8px; }
   #panel h3 { margin:0 2px; font:700 17px var(--disp); color:var(--cream); text-shadow:0 2px 0 #4a2c14; display:flex; justify-content:space-between; align-items:baseline; }
-  #panel h3 small { font:800 10.5px var(--sans); letter-spacing:.14em; color:#f3d9b3; opacity:.85; }
+  #panel h3 small { font:700 12px var(--sans); color:#f3d9b3; opacity:.85; }
   #packets { display:grid; grid-template-columns:1fr 1fr; gap:7px; }
   .pk { position:relative; height:102px; border-radius:10px; border:0; padding:6px 4px 5px; background:var(--paper); cursor:pointer; display:flex; flex-direction:column; align-items:center; font:inherit; color:var(--ink);
     box-shadow:0 3px 0 rgba(0,0,0,.28); overflow:hidden; transition:transform .12s; }
@@ -84,7 +82,7 @@
   #modal { z-index:9; background:rgba(14,30,10,.78); }
   #screen.show, #modal.show { display:flex; animation:fade .35s; } @keyframes fade { from { opacity:0; } }
   .card { width:min(860px,90%); padding:30px 34px 28px; border-radius:26px; background:var(--cream); text-align:center; box-shadow:0 10px 0 rgba(0,0,0,.25),0 30px 60px rgba(0,0,0,.35); border:4px solid #e7d6a8; position:relative; }
-  .kicker { font:800 12px var(--sans); letter-spacing:.3em; text-transform:uppercase; color:var(--leaf); }
+  .kicker { font:20px var(--disp); color:var(--leaf); }
   .card h2 { margin:8px 0 8px; font:700 46px/1.05 var(--disp); }
   .muted { color:var(--ink2); font-weight:700; max-width:600px; margin:0 auto; }
   .row { display:flex; gap:12px; justify-content:center; align-items:center; margin-top:22px; }
@@ -92,20 +90,30 @@
   .btn:active { transform:translateY(2px); }
   .btn.alt { background:#efe3c2; color:var(--ink); text-shadow:none; box-shadow:inset 0 -5px 0 #d4c39a,0 4px 0 rgba(0,0,0,.2); }
   .title-wrap { text-align:center; margin-top:-30px; }
-  .title-wrap h1 { margin:0; font:700 112px/0.9 var(--disp); color:#fff; -webkit-text-stroke:6px #2f6b2a; paint-order:stroke fill; text-shadow:0 10px 0 rgba(0,0,0,.22); letter-spacing:.01em; }
+  .title-wrap h1 { margin:0; font:800 92px/0.95 var(--disp); color:#fff; -webkit-text-stroke:6px #2f6b2a; paint-order:stroke fill; text-shadow:0 10px 0 rgba(0,0,0,.22); letter-spacing:.01em; }
   .title-wrap h1 span { color:#ffe28a; -webkit-text-stroke-color:#8a5a00; }
-  .title-wrap .es { margin-top:12px; font:800 15px var(--sans); letter-spacing:.3em; text-transform:uppercase; color:#fff8e6; text-shadow:0 2px 6px rgba(0,0,0,.5); }
-  .title-wrap .tag { display:inline-block; margin:18px 0 6px; padding:8px 18px; border-radius:16px; background:rgba(255,248,230,.94); font:800 18px var(--sans); color:var(--ink); }
-  .foot { position:absolute; left:0; right:0; bottom:18px; text-align:center; font:700 12.5px var(--sans); color:#fff8e6; text-shadow:0 1px 4px rgba(0,0,0,.6); }
-  .foot a { color:#ffe28a; }
-  .how { display:grid; grid-template-columns:1fr 1fr; gap:12px; text-align:left; margin-top:18px; }
-  .how div { padding:12px 14px; border-radius:16px; background:#f6ebcd; font-weight:700; color:#4b4532; }
-  .how b { display:block; font:700 18px var(--disp); color:var(--ink); margin-bottom:2px; }
-  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:20px; }
-  .stat { padding:12px 8px; border-radius:16px; background:#f6ebcd; } .stat b { display:block; font:700 32px var(--disp); } .stat span { font:800 11px var(--sans); letter-spacing:.14em; text-transform:uppercase; color:var(--ink2); }
+  /* Title menu: wooden plant markers pushed into the soil at uneven heights. */
+  .seeds { display:flex; gap:26px; justify-content:center; align-items:flex-start; margin-top:34px; }
+  .seeds button, .seeds a { position:relative; padding:9px 16px 10px; border:3px solid #4a2f17; border-radius:3px; background:linear-gradient(#c58d55,#a8723f); color:#fff6e2;
+    font:700 21px/1.1 var(--disp); text-shadow:0 2px 0 #4a2f17; cursor:pointer; text-decoration:none; box-shadow:0 4px 0 rgba(40,25,10,.35); transition:transform .12s; }
+  .seeds button::after, .seeds a::after { content:""; position:absolute; left:50%; top:100%; width:10px; height:46px; margin-left:-5px; background:linear-gradient(90deg,#8a5a2e,#6b4220); border:2px solid #4a2f17; border-top:0; z-index:-1; }
+  .seeds > :nth-child(1) { transform:rotate(-3deg); } .seeds > :nth-child(2) { transform:translateY(18px) rotate(2deg); }
+  .seeds > :nth-child(3) { transform:translateY(6px) rotate(-1deg); } .seeds > :nth-child(4) { transform:translateY(22px) rotate(3deg); }
+  .seeds :is(button,a):is(:hover,:focus-visible) { filter:brightness(1.12); outline:3px solid #ffe28a; outline-offset:2px; }
+  .seeds .first { font-size:25px; background:linear-gradient(#e0a964,#c0843f); }
+  .seeds small { display:block; font:600 13px var(--sans); opacity:.85; margin-top:2px; text-shadow:none; }
+  /* How to play reads like a printed manual page, not a grid of cards. */
+  .how { columns:2; column-gap:44px; text-align:left; margin-top:18px; }
+  .how div { break-inside:avoid; padding:0 0 12px; margin-bottom:12px; border-bottom:1px solid rgba(90,61,34,.25); font:600 15px/1.5 var(--sans); color:#4b4532; }
+  .how b { display:block; font:700 19px var(--disp); color:var(--ink); margin-bottom:2px; }
+  /* Summaries read like a ledger in the world, not a row of stat cards. */
+  .stats { display:grid; grid-template-columns:repeat(2,minmax(0,250px)); gap:6px 40px; justify-content:center; margin:22px 0 12px; text-align:left; }
+  .stat { display:flex; align-items:baseline; gap:8px; padding:0; background:none; border:0; border-radius:0; }
+  .stat span { order:1; font:600 16px var(--sans); color:#6b5a40; } .stat::before { content:""; order:2; flex:1; border-bottom:2px dotted rgba(90,61,34,.35); }
+  .stat b { order:3; display:inline; font:800 24px var(--disp); }
   #coach { position:absolute; z-index:7; width:290px; padding:13px 15px; border-radius:16px; background:var(--cream); border:3px solid var(--honey); box-shadow:0 6px 0 rgba(0,0,0,.2); font:700 14px/1.4 var(--sans); display:none; }
   #coach.show { display:block; animation:fade .3s; } #coach b { color:var(--leaf2); }
-  #coach .step { font:800 10.5px var(--sans); letter-spacing:.2em; color:var(--honey2); margin-bottom:4px; }
+  #coach .step { font:15px var(--disp); color:var(--honey2); margin-bottom:4px; }
   #coach button { margin-top:8px; border:0; border-radius:10px; padding:5px 11px; font:800 12.5px var(--sans); background:#efe3c2; cursor:pointer; }
   #coach::after { content:""; position:absolute; width:16px; height:16px; background:var(--cream); border-right:3px solid var(--honey); border-top:3px solid var(--honey); transform:rotate(45deg); right:-10px; top:40px; }
   #coach.left::after { right:auto; left:-10px; transform:rotate(-135deg); }
@@ -121,15 +129,13 @@
 <div id="stage">
   <div id="world"><canvas id="cv"></canvas></div>
   <div id="top">
-    <div class="brand">Garden Guardians<small>Jardín de Guardianes</small></div>
     <div class="pill" id="pNectar" data-tip="<b>Nectar</b><br>Plant seeds and upgrade. Squashed pests drop nectar, and each cleared wave pays a bonus."></div>
     <div class="pill" id="pLives" data-tip="<b>Flowers</b><br>Each pest that reaches the flower bed takes one (the Locust Queen takes five)."></div>
     <div class="pill wave" id="pWave"></div>
     <div id="next"></div>
     <button class="ib" id="bSpeed" data-tip="Game speed">1×</button>
     <button class="ib" id="bPause" data-tip="Pause (Space)"></button>
-    <button class="ib" id="bSound" data-tip="Sound on/off"></button>
-    <button class="ib" id="bHelp" data-tip="How to play">?</button>
+    <button class="ib" id="bMenu" data-tip="Menu (Esc)" aria-label="Menu"><svg viewBox="0 0 16 16" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg></button>
   </div>
   <div id="panel">
     <h3>Seeds <small>1–6</small></h3>
@@ -431,7 +437,7 @@ function drawPest(g, key, x, y, a, t, o = {}) {
   g.rotate(a); if (o.hit) { g.filter = "brightness(2.2)"; }
   PEST[key](g, t);
   g.filter = "none"; g.restore();
-  if (o.slow) { g.save(); g.globalAlpha = .45; ell(g, x, y, r * 1.35, r * 1.1); g.fillStyle = "#bfeaff"; g.fill(); g.globalAlpha = 1; g.font = "700 12px Nunito"; g.fillStyle = "#2a6a9a"; g.textAlign = "center"; g.fillText("❄", x, y - r - 13); g.restore(); }
+  if (o.slow) { g.save(); g.globalAlpha = .45; ell(g, x, y, r * 1.35, r * 1.1); g.fillStyle = "#bfeaff"; g.fill(); g.globalAlpha = 1; g.font = "700 12px Mali"; g.fillStyle = "#2a6a9a"; g.textAlign = "center"; g.fillText("❄", x, y - r - 13); g.restore(); }
 }
 
 // ---- prerendered icons for the DOM --------------------------------------------------------------
@@ -556,7 +562,7 @@ function drainEvents() {
     else if (e.t === "fert") { const [x, y] = toStage((e.tower.x + .5) * TILE, (e.tower.y + .5) * TILE); burst(x, y, 18, ["#9be564", "#d9f5c4"], "leaf", 110); floatTxt(x, y - 50, "2× speed", "#d9f5c4", 18); sfx.fert(); }
     else if (e.t === "prune") { const [x, y] = toStage((e.x + .5) * TILE, (e.y + .5) * TILE); burst(x, y, 12, ["#62b85a", "#8a5c34"], "leaf", 100); floatTxt(x, y - 30, `+${e.back}`, "#ffe28a", 20); sfx.prune(); bump("pNectar"); }
     else if (e.t === "shot") sfx.shot(e.id);
-    else if (e.t === "wave") { const w = WAVES[e.n - 1]; banner(e.n === 10 ? "Final wave" : `Wave ${e.n}`, w.map(([k, n]) => `${n} ${PESTS[k].name}${n > 1 && k !== "queen" ? "s" : ""}`).join(" · "), e.n === 10 ? "red" : "", 1700); sfx.wave(); coachAdvance(2); }
+    else if (e.t === "wave") { const w = WAVES[e.n - 1]; banner(e.n === 10 ? "Final wave" : `Wave ${e.n}`, w.map(([k, n]) => `${n} ${PESTS[k].name}${n > 1 && k !== "queen" ? "s" : ""}`).join(", "), e.n === 10 ? "red" : "", 1700); sfx.wave(); coachAdvance(2); }
     else if (e.t === "queen") { banner("The Locust Queen", "Armored and huge. She takes five flowers if she gets through.", "red", 2400); sfx.queen(); UI.shake = .4; }
     else if (e.t === "cleared") { banner(`Wave ${e.n} cleared`, `+${e.bonus} nectar bonus`, "gold", 1600); sfx.clear(); bump("pNectar"); }
     else if (e.t === "end") setTimeout(() => endScreen(e.win), 1200);
@@ -596,8 +602,8 @@ function render(dt, now) {
       g.globalAlpha = .6; drawPlant(g, def.id, cx, cy, { t: clock }); g.globalAlpha = 1;
       const kinds = neighbourKinds(def.id, hv.x, hv.y);
       for (const [dx, dy] of NEIGH) { const n = towerAt(hv.x + dx, hv.y + dy); if (n && n.def.id !== def.id) { g.strokeStyle = "rgba(255,226,120,.95)"; g.lineWidth = 3; g.setLineDash([2, 6]); g.beginPath(); g.moveTo(cx, cy + 6); g.lineTo((n.x + .5) * TILE, (n.y + .5) * TILE + 6); g.stroke(); g.setLineDash([]); } }
-      if (kinds.size) { const txt = `+${Math.min(30, kinds.size * 10)}% pollination`; g.font = "800 13px Nunito"; const w = g.measureText(txt).width + 16; g.fillStyle = "#fff3a6"; g.beginPath(); g.roundRect(cx - w / 2, cy - 64, w, 22, 11); g.fill(); g.fillStyle = "#7a4a00"; g.textAlign = "center"; g.fillText(txt, cx, cy - 48); }
-      if (!afford) { g.font = "800 13px Nunito"; g.fillStyle = "#fff"; g.textAlign = "center"; g.fillText(`Need ${def.cost - Math.floor(S.nectar)} more nectar`, cx, cy + 46); }
+      if (kinds.size) { const txt = `+${Math.min(30, kinds.size * 10)}% pollination`; g.font = "800 13px Mali"; const w = g.measureText(txt).width + 16; g.fillStyle = "#fff3a6"; g.beginPath(); g.roundRect(cx - w / 2, cy - 64, w, 22, 11); g.fill(); g.fillStyle = "#7a4a00"; g.textAlign = "center"; g.fillText(txt, cx, cy - 48); }
+      if (!afford) { g.font = "800 13px Mali"; g.fillStyle = "#fff"; g.textAlign = "center"; g.fillText(`Need ${def.cost - Math.floor(S.nectar)} more nectar`, cx, cy + 46); }
     }
   }
   if (S.picked) { const t = S.picked, r = stat(t).range * TILE; g.fillStyle = "rgba(255,255,255,.12)"; g.strokeStyle = "rgba(255,255,255,.85)"; g.lineWidth = 2.4; ell(g, (t.x + .5) * TILE, (t.y + .5) * TILE, r, r); g.fill(); g.stroke(); }
@@ -629,10 +635,10 @@ function render(dt, now) {
     if (p.kind === "leaf") { g.save(); g.translate(p.x, p.y); g.rotate(p.rot); g.fillStyle = p.c; ell(g, 0, 0, p.r * 1.6, p.r * .8); g.fill(); g.restore(); } else { g.fillStyle = p.c; ell(g, p.x, p.y, p.r, p.r); g.fill(); } }
   g.globalAlpha = 1;
   UI.floats = UI.floats.filter((f) => (f.life += dt) < 1);
-  for (const f of UI.floats) { g.globalAlpha = Math.min(1, (1 - f.life) * 2); g.font = `700 ${f.size}px Fredoka, Nunito, sans-serif`; g.textAlign = "center"; g.lineWidth = 4; g.strokeStyle = "rgba(40,30,10,.8)";
+  for (const f of UI.floats) { g.globalAlpha = Math.min(1, (1 - f.life) * 2); g.font = `700 ${f.size}px Grandstander, sans-serif`; g.textAlign = "center"; g.lineWidth = 4; g.strokeStyle = "rgba(40,30,10,.8)";
     const y = f.y - f.life * 40; g.strokeText(f.txt, f.x, y); g.fillStyle = f.color; g.fillText(f.txt, f.x, y); }
   g.globalAlpha = 1;
-  if (UI.paused && UI.screen === "play") { g.fillStyle = "rgba(20,40,14,.45)"; g.fillRect(MAP.x, MAP.y, 992, 620); g.font = "700 54px Fredoka"; g.textAlign = "center"; g.lineWidth = 6; g.strokeStyle = "#2f6b2a"; g.strokeText("Paused", MAP.x + 496, MAP.y + 320); g.fillStyle = "#fff"; g.fillText("Paused", MAP.x + 496, MAP.y + 320); }
+  if (UI.paused && UI.screen === "play") { g.fillStyle = "rgba(20,40,14,.45)"; g.fillRect(MAP.x, MAP.y, 992, 620); g.font = "800 54px Grandstander"; g.textAlign = "center"; g.lineWidth = 6; g.strokeStyle = "#2f6b2a"; g.strokeText("Paused", MAP.x + 496, MAP.y + 320); g.fillStyle = "#fff"; g.fillText("Paused", MAP.x + 496, MAP.y + 320); }
   g.restore();
 }
 function drawTower(t, now) {
@@ -644,7 +650,7 @@ function drawTower(t, now) {
   for (let k = 1; k < t.lvl; k++) { const x = cx - 8 + (k - 1) * 16 - (t.lvl === 2 ? -8 : 0); g.fillStyle = "#ffd23f"; g.strokeStyle = "#7a4a0c"; g.lineWidth = 1.4; g.beginPath();
     for (let i = 0; i < 10; i++) { const r = i % 2 ? 2.6 : 6, a = -Math.PI / 2 + i * Math.PI / 5; g.lineTo(x + Math.cos(a) * r, cy + 27 + Math.sin(a) * r); } g.closePath(); g.fill(); g.stroke(); }
   const pb = neighbourBonus(t);
-  if (pb > 0) { g.font = "800 10.5px Nunito"; const txt = `+${Math.round(pb * 100)}%`, w = g.measureText(txt).width + 10; g.fillStyle = "#fff3a6"; g.beginPath(); g.roundRect(cx + 10, cy - 30, w, 15, 7.5); g.fill(); g.strokeStyle = "#c9831a"; g.lineWidth = 1.2; g.stroke(); g.fillStyle = "#7a4a00"; g.textAlign = "left"; g.fillText(txt, cx + 15, cy - 19); }
+  if (pb > 0) { g.font = "800 10.5px Mali"; const txt = `+${Math.round(pb * 100)}%`, w = g.measureText(txt).width + 10; g.fillStyle = "#fff3a6"; g.beginPath(); g.roundRect(cx + 10, cy - 30, w, 15, 7.5); g.fill(); g.strokeStyle = "#c9831a"; g.lineWidth = 1.2; g.stroke(); g.fillStyle = "#7a4a00"; g.textAlign = "left"; g.fillText(txt, cx + 15, cy - 19); }
 }
 
 // ---- HUD (DOM, rebuilt only when it changes) ---------------------------------------------------------------
@@ -654,11 +660,10 @@ function hud() {
   const shown = Math.min(S.wave + (S.running ? 1 : 0), 10);
   setHTML($("pWave"), `<span>Wave ${Math.max(1, shown)} / 10</span><span class="dots">${Array.from({ length: 10 }, (_, i) => `<i class="${i < S.wave ? "on" : ""} ${i === 9 ? "boss" : ""}"></i>`).join("")}</span>`);
   const nw = WAVES[S.wave];
-  setHTML($("next"), S.result || !nw ? "" : `${S.running ? "Now" : "Next"} ${nw.map(([k, n]) => `<span class="ch ${PESTS[k].armor ? "armor" : ""} ${k === "queen" ? "boss" : ""}" data-tip="<b>${PESTS[k].name}</b><br>${PESTS[k].hp} HP · speed ${PESTS[k].speed}${PESTS[k].armor ? `<br>Armored: takes ${100 - PESTS[k].armor * 100}% damage, except from Thorn Cactus` : ""}<br>Drops ${PESTS[k].bounty} nectar"><img src="${PEST_IMG[k]}" alt="">×${n}</span>`).join("")}`);
+  setHTML($("next"), S.result || !nw ? "" : `${S.running ? "Now" : "Next"} ${nw.map(([k, n]) => `<span class="ch ${PESTS[k].armor ? "armor" : ""} ${k === "queen" ? "boss" : ""}" data-tip="<b>${PESTS[k].name}</b><br>${PESTS[k].hp} HP, speed ${PESTS[k].speed}${PESTS[k].armor ? `<br>Armored: takes ${100 - PESTS[k].armor * 100}% damage, except from Thorn Cactus` : ""}<br>Drops ${PESTS[k].bounty} nectar"><img src="${PEST_IMG[k]}" alt="">×${n}</span>`).join("")}`);
   $("bSpeed").textContent = `${S.speed}×`; setHTML($("bPause"), UI.paused ? IC.play : IC.pause); $("bPause").classList.toggle("on", UI.paused);
-  setHTML($("bSound"), SET.sound ? IC.sound : IC.mute); $("bSound").classList.toggle("off", !SET.sound);
-  setHTML($("packets"), TOWERS.map((d, i) => `<button class="pk ${S.sel === d.id && !S.picked ? "sel" : ""} ${S.nectar < d.cost ? "poor" : ""}" data-id="${d.id}" style="--c:${d.color}" data-tip="<b>${d.en}</b> · ${d.name}<br>${BLURB[d.id]}<br>${d.dps} dps · range ${d.range}${d.aoe ? ` · area ${d.aoe}` : ""}${d.slow ? ` · slow ${d.slow}%` : ""}${d.pierce ? " · pierces armor" : ""}">
-    <span class="key">${i + 1}</span><span class="cost">${IC.honey}${d.cost}</span><img src="${PLANT_IMG[d.id]}" alt=""><b>${d.en}</b><i>${d.name}</i></button>`).join(""));
+  setHTML($("packets"), TOWERS.map((d, i) => `<button class="pk ${S.sel === d.id && !S.picked ? "sel" : ""} ${S.nectar < d.cost ? "poor" : ""}" data-id="${d.id}" style="--c:${d.color}" data-tip="<b>${d.en}</b><br>${BLURB[d.id]}<br>${d.dps} dps, range ${d.range}${d.aoe ? `, area ${d.aoe}` : ""}${d.slow ? `, slow ${d.slow}%` : ""}${d.pierce ? ", pierces armor" : ""}">
+    <span class="key">${i + 1}</span><span class="cost">${IC.honey}${d.cost}</span><img src="${PLANT_IMG[d.id]}" alt=""><b>${d.en}</b></button>`).join(""));
   const t = S.picked;
   if (t) {
     const st = stat(t), pb = neighbourBonus(t), maxed = t.lvl >= 3;
@@ -683,11 +688,13 @@ function showScreen(html, cls = "") { const s = $("screen"); s.className = `show
 function hideScreen() { $("screen").className = ""; $("screen").innerHTML = ""; }
 function showModal(html) { const m = $("modal"); m.innerHTML = html; m.classList.add("show"); const x = m.querySelector("[data-close]"); if (x) x.onclick = () => { m.classList.remove("show"); m.innerHTML = ""; }; }
 function titleScreen() {
-  UI.screen = "title"; S = fresh(); demoGarden();
-  showScreen(`<div class="title-wrap"><h1>Garden <span>Guardians</span></h1><div class="es">Jardín de Guardianes</div>
-    <div class="tag">A tower defense where neighbours make each other stronger.</div>
-    <div class="row"><button class="btn" id="begin">Start planting</button><button class="btn alt" id="how">How to play</button></div></div>
-    <div class="foot">Original game · designed with <a href="https://github.com/bunhine0452/ai-game-designer">ai-game-designer</a> (<a href="../../showcase/05-agy-es-garden-td/">showcase session 05</a>) · plant stats from the rebalanced cost table · <a href="../">← Arcade</a></div>`, "title");
+  UI.screen = "title"; S = fresh(); demoGarden(); for (const id of ["top", "panel"]) $(id).style.visibility = "hidden";
+  showScreen(`<div class="title-wrap"><h1>Garden <span>Guardians</span></h1>
+    <nav class="seeds"><button class="first" id="begin">Start planting</button>
+    <button id="how">How to play</button>
+    <button id="cred">Credits</button>
+    <a href="../">Leave the garden</a></nav></div>`, "title");
+  $("cred").onclick = () => showModal(`<div class="card"><div class="kicker">Credits</div><h2>Garden Guardians</h2><p>An original game, designed with <a href="https://github.com/bunhine0452/ai-game-designer">ai-game-designer</a> in <a href="../../showcase/05-agy-es-garden-td/">showcase session 05</a>. Plant stats come from the rebalanced cost table.</p><div class="row"><button class="btn" data-close>Back</button></div></div>`);
   $("begin").onclick = () => { audioInit(); sfx.ui(); startGame(); };
   $("how").onclick = () => { audioInit(); howTo(); };
 }
@@ -700,7 +707,7 @@ function howTo() {
     <div><b>Tend mid-wave</b>Fertilize a plant for 2× fire rate (5 s, 20 s cooldown), prune for 80% back, upgrade twice.</div>
   </div><div class="row"><button class="btn" data-close>Got it</button></div></div>`);
 }
-function startGame() { rng = Math.random; S = fresh(); UI.born.clear(); UI.paused = false; UI.screen = "play"; hideScreen(); banner("Defend the flower bed", "10 waves are coming down the path", "", 1800); coachStart(); }
+function startGame() { for (const id of ["top", "panel"]) $(id).style.visibility = ""; rng = Math.random; S = fresh(); UI.born.clear(); UI.paused = false; UI.screen = "play"; hideScreen(); banner("Defend the flower bed", "10 waves are coming down the path", "", 1800); coachStart(); }
 function endScreen(win) {
   UI.screen = "end"; const s = S.stats; (win ? sfx.win : sfx.lose)();
   showScreen(`<div class="card"><div class="kicker" style="color:${win ? "#4f9a3e" : "#e4573d"}">${win ? "Victory" : "Defeat"}</div><h2>${win ? "The garden blooms!" : "The pests got through"}</h2>
@@ -755,16 +762,25 @@ $("detail").addEventListener("click", (ev) => {
 $("go").onclick = () => { audioInit(); if (UI.screen === "play") startWave(); };
 $("bSpeed").onclick = () => { S.speed = S.speed === 1 ? 2 : S.speed === 2 ? 3 : 1; sfx.ui(); };
 $("bPause").onclick = () => { UI.paused = !UI.paused; sfx.ui(); };
-$("bSound").onclick = () => { SET.sound = !SET.sound; saveSet(); audioInit(); if (AU.out) AU.out.gain.value = SET.sound ? 0.5 : 0; };
-$("bHelp").onclick = howTo;
+function menu() {
+  showModal(`<div class="card"><div class="kicker">Paused</div><h2>The garden waits</h2><nav class="seeds">
+    <button id="mHow">How to play</button><button id="mSound">Sound<small>${SET.sound ? "on" : "off"}</small></button><button id="mQuit">Dig up<small>back to the title</small></button></nav>
+    <div class="row" style="margin-top:22px"><button class="btn" data-close>Resume</button></div></div>`);
+  const was = UI.paused; UI.paused = true; const m = $("modal");
+  m.querySelector("[data-close]").onclick = () => { m.classList.remove("show"); m.innerHTML = ""; UI.paused = was; };
+  $("mHow").onclick = howTo;
+  $("mSound").onclick = () => { SET.sound = !SET.sound; saveSet(); audioInit(); if (AU.out) AU.out.gain.value = SET.sound ? 0.5 : 0; UI.paused = was; menu(); };
+  $("mQuit").onclick = () => { m.classList.remove("show"); m.innerHTML = ""; UI.paused = false; titleScreen(); };
+}
+$("bMenu").onclick = () => { audioInit(); menu(); };
 $("rotX").onclick = () => { UI.rotX = true; $("rotate").classList.remove("show"); };
 addEventListener("keydown", (ev) => {
-  if ($("modal").classList.contains("show")) { if (ev.key === "Escape" || ev.key === "Enter") $("modal").classList.remove("show"); return; }
+  if ($("modal").classList.contains("show")) { if (ev.key === "Escape" || ev.key === "Enter") { const x = $("modal").querySelector("[data-close]"); if (x) x.click(); else $("modal").classList.remove("show"); } return; }
   if (UI.screen !== "play") return; const k = ev.key.toLowerCase();
   if (k >= "1" && k <= "6") { S.sel = TOWERS[+k - 1].id; S.picked = null; sfx.ui(); }
   else if (k === " ") { ev.preventDefault(); UI.paused = !UI.paused; }
   else if (k === "enter" || k === "w") startWave();
-  else if (k === "escape") { S.picked = null; S.sel = null; }
+  else if (k === "escape") { if (S.picked || S.sel) { S.picked = null; S.sel = null; } else menu(); }
   else if (S.picked && k === "u") upgrade(S.picked);
   else if (S.picked && k === "f") fertilize(S.picked);
   else if (S.picked && k === "x") { prune(S.picked); S.picked = null; }

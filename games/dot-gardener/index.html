@@ -364,7 +364,7 @@ function paintLedgeFace(g, P, X, Y) { px(g, P, "S", X, Y, 16, 5); px(g, P, "g", 
 
 // ==GAME== render at 320×180, integer upscale, input, sound, screens
 const VW = 320, VH = 180, TOP = 20, TS = 16;
-const buf = mk(VW, VH), b = buf.getContext("2d");
+const buf = mk(VW, VH), b = buf.getContext("2d"); b.imageSmoothingEnabled = false;   // scaled text stays crisp
 const screen = document.getElementById("screen"), sg = screen.getContext("2d");
 const params = new URLSearchParams(location.search), SHOT = params.has("shot"), TEST = params.has("test"), AUTO = params.has("autoplay");   // autoplay: playtest helper
 let LANG = (navigator.language || "").startsWith("ja") ? "ja" : "en";
@@ -719,8 +719,7 @@ function drawTitle() {
   const P = BLOOM; b.drawImage(LAYER.bloom, 0, TOP - 8);
   px(b, PAL, "k", 0, 0, VW, 74); for (let x = 0; x < VW; x += 2) px(b, PAL, "k", x + (x % 4 ? 1 : 0), 74, 1, 2);
   for (let x = 6; x < VW; x += 22) { px(b, PAL, "V", x, 66, 16, 2); px(b, PAL, "v", x + 4, 64, 2, 2); px(b, PAL, "v", x + 12, 68, 2, 2); }
-  const w = text(tr("title")).width * 2; say(tr("title"), 160 - w / 2, 12, PAL.L, "left", 2);
-  say(tr("sub"), 160, 46, PAL.y, "center");
+  const w = text(tr("title")).width * 2; say(tr("title"), 160 - w / 2, 18, PAL.L, "left", 2);
   b.drawImage(MUSH[0], 34, 124); b.drawImage(HERO.happy, 56, 122); b.drawImage(SPROUT, 18, 126);
   b.drawImage(SUN[Math.floor(G.t / 0.6) % 2], 262, 108); b.drawImage(SPROUT, 284, 126); b.drawImage(SEEDICON.v, 248, 132);
   const items = [[tr("start"), () => startGame(0)]];

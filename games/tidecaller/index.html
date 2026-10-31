@@ -6,15 +6,15 @@
 <title>Tidecaller</title>
 <meta name="description" content="A roguelike deckbuilder where every card moves the tide. Original prototype designed with ai-game-designer.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
     --night:#030914; --ink:#eef6f8; --ink2:#9fbccb; --ink3:#5f7f92; --line:rgba(159,188,203,.2);
     --surge:#3fe0cf; --ebb:#8f7dff; --gold:#ffcf6b; --hp:#ff6b6b; --block:#8fd3ff; --moon:#f4ecd8;
-    --serif:"Fraunces",Georgia,serif; --sans:"Outfit",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --serif:"IM Fell English SC",Georgia,serif; --fell:"IM Fell English",Georgia,serif; --sans:"Alegreya Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   }
   * { box-sizing:border-box; }
-  html,body { margin:0; height:100%; overflow:hidden; background:linear-gradient(#030914 0 50%,#030e1a 50% 100%); color:var(--ink); font:15px/1.4 var(--sans); -webkit-user-select:none; user-select:none; }
+  html,body { margin:0; height:100%; overflow:hidden; font-variant-numeric:lining-nums; background:linear-gradient(#030914 0 50%,#030e1a 50% 100%); color:var(--ink); font:15px/1.4 var(--sans); -webkit-user-select:none; user-select:none; }
   #stage { position:absolute; left:0; top:0; width:1280px; height:720px; transform-origin:0 0; overflow:hidden; background:#071a2b; }
   #world { position:absolute; inset:0; }
   canvas.layer { position:absolute; left:0; top:0; width:1280px; height:720px; pointer-events:none; }
@@ -26,7 +26,6 @@
   /* ---- top bar ---- */
   .top { position:absolute; left:0; right:0; top:0; height:66px; display:flex; align-items:center; justify-content:space-between; padding:0 22px; background:linear-gradient(rgba(3,9,20,.8),rgba(3,9,20,0)); }
   .brand { font:800 23px var(--serif); letter-spacing:.01em; pointer-events:auto; }
-  .brand small { font:600 11px var(--sans); color:var(--ink2); letter-spacing:.22em; text-transform:uppercase; margin-left:10px; }
   #route { display:flex; align-items:center; pointer-events:auto; }
   #route .n { width:30px; height:30px; border-radius:50%; display:grid; place-items:center; background:rgba(8,28,44,.92); border:1.5px solid rgba(159,188,203,.3); color:var(--ink3); }
   #route .n svg { width:16px; height:16px; }
@@ -40,11 +39,11 @@
 
   /* ---- fight HUD ---- */
   #fightHud > * { pointer-events:auto; }
-  #energy { position:absolute; left:40px; top:522px; width:96px; height:96px; border-radius:50%; display:grid; place-items:center; font:800 36px/1 var(--serif); color:#2a1a02;
+  #energy { position:absolute; left:40px; top:522px; width:96px; height:96px; border-radius:50%; display:grid; place-items:center; font:800 38px/1 var(--sans); color:#2a1a02;
     background:radial-gradient(circle at 36% 30%,#fff6d2,#ffcf6b 38%,#c8851c 76%,#7a4a0c); box-shadow:0 0 0 3px #061019,0 0 30px rgba(255,207,107,.45); transition:filter .3s; }
   #energy small { font:700 15px var(--sans); opacity:.75; }
   #energy.empty { filter:grayscale(.75) brightness(.55); box-shadow:0 0 0 3px #061019; }
-  #energy::after { content:"ENERGY"; position:absolute; bottom:-19px; font:700 10px var(--sans); letter-spacing:.24em; color:var(--ink2); }
+  #energy::after { content:"Energy"; position:absolute; bottom:-22px; font:600 15px var(--sans); color:var(--ink2); }
   .pile { position:absolute; width:62px; height:86px; cursor:pointer; }
   .pile .back { position:absolute; inset:0; border-radius:9px; background:linear-gradient(150deg,#14435a,#08192a); border:2px solid #2d7383; box-shadow:3px 3px 0 #0a2433,6px 6px 0 #061520; }
   .pile .back::after { content:""; position:absolute; inset:9px; border-radius:50%; border:1.5px solid rgba(127,247,234,.35); }
@@ -58,7 +57,7 @@
   #endTurn.ready { animation:ready 1.4s ease-in-out infinite; }
   #endTurn kbd { font:700 11px var(--sans); opacity:.55; margin-left:6px; border:1px solid rgba(42,26,2,.4); border-radius:4px; padding:0 4px; }
   @keyframes ready { 50% { box-shadow:0 6px 0 #8a5a12,0 0 36px rgba(255,207,107,.9); } }
-  #turnInfo { position:absolute; left:1070px; top:614px; width:184px; text-align:center; font:600 12px var(--sans); color:var(--ink2); letter-spacing:.14em; text-transform:uppercase; }
+  #turnInfo { position:absolute; left:1070px; top:612px; width:184px; text-align:center; font:15px var(--serif); color:var(--ink2); }
 
   /* ---- cards ---- */
   #hand { position:absolute; left:0; top:0; width:0; height:0; }
@@ -67,14 +66,14 @@
   .card.surge { background:linear-gradient(170deg,#14495b,#0a2534 58%,#071a26) padding-box,linear-gradient(160deg,#9ffcf2,#159e9a) border-box; }
   .card.ebb { background:linear-gradient(170deg,#2c2866,#151839 58%,#0b0d24) padding-box,linear-gradient(160deg,#d6cfff,#4b3fb8) border-box; }
   .card.either { background:linear-gradient(170deg,#1d3d5f,#121f3b 58%,#0a1428) padding-box,linear-gradient(135deg,#9ffcf2,#8f7dff) border-box; }
-  .card .cost { position:absolute; left:-9px; top:-9px; width:38px; height:38px; border-radius:50%; display:grid; place-items:center; font:800 20px var(--serif); color:#2a1a02;
+  .card .cost { position:absolute; left:-9px; top:-9px; width:38px; height:38px; border-radius:50%; display:grid; place-items:center; font:800 21px var(--sans); color:#2a1a02;
     background:radial-gradient(circle at 36% 30%,#fff6d2,#ffcf6b 45%,#c8851c); border:2.5px solid #061019; }
   .card .nm { position:absolute; top:9px; left:28px; right:8px; text-align:center; font:700 14.5px/1.1 var(--serif); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .card .art { width:130px; height:76px; border-radius:8px; overflow:hidden; border:1px solid rgba(255,255,255,.16); position:relative; flex:none; background:#061019; }
   .card .art svg { display:block; width:100%; height:100%; }
   .card .badge { position:absolute; right:5px; bottom:5px; padding:1px 7px; border-radius:9px; font:800 13px var(--sans); background:rgba(3,10,18,.82); border:1px solid rgba(255,255,255,.22); }
   .card.surge .badge { color:#7ff7ea; } .card.ebb .badge { color:#c3b8ff; } .card.either .badge { color:#fff; }
-  .card .ty { margin:7px 0 2px; font:700 10px var(--sans); letter-spacing:.2em; text-transform:uppercase; }
+  .card .ty { margin:7px 0 2px; font:12px var(--serif); letter-spacing:.08em; }
   .card.surge .ty { color:var(--surge); } .card.ebb .ty { color:#b3a8ff; } .card.either .ty { color:#d5e7ec; }
   .card .tx { flex:1; display:flex; align-items:center; justify-content:center; text-align:center; font:500 13px/1.32 var(--sans); color:#dcebf0; padding:0 1px; }
   .card .tx b { color:#fff; } .card .tx .kd { color:#ffb4a8; } .card .tx .kb { color:#a8dcff; } .card .tx .kw { color:var(--gold); font-weight:700; }
@@ -98,7 +97,7 @@
   .unit.aim .sprite { filter:drop-shadow(0 0 16px rgba(255,207,107,1)); }
   .unit.guard .sprite { filter:drop-shadow(0 0 12px rgba(143,211,255,.85)); }
   .plate { position:absolute; left:0; top:12px; transform:translateX(-50%); width:160px; text-align:center; pointer-events:none; }
-  .plate .nm { font:700 11.5px var(--sans); letter-spacing:.14em; text-transform:uppercase; color:#cfe3ea; margin-bottom:4px; text-shadow:0 1px 3px #000,0 0 8px #000; white-space:nowrap; }
+  .plate .nm { font:15px var(--serif); letter-spacing:.02em; color:#cfe3ea; margin-bottom:4px; text-shadow:0 1px 3px #000,0 0 8px #000; white-space:nowrap; }
   .bar { position:relative; height:17px; border-radius:9px; background:#24101a; border:2px solid #061019; }
   .bar i { position:absolute; left:0; top:0; bottom:0; border-radius:7px; }
   .bar .ghost { background:#ffe0d8; animation:ghost .9s ease-in-out infinite; }
@@ -150,16 +149,16 @@
   .unit.enter .sprite { animation:rise .9s cubic-bezier(.2,.8,.2,1) both; } @keyframes rise { from { transform:translate(-50%,100px); opacity:0; } }
 
   /* ---- floating text, banner, arrow ---- */
-  .float { position:absolute; transform:translate(-50%,-50%); font:800 34px var(--serif); color:#fff; white-space:nowrap; text-shadow:0 3px 0 #061019,0 0 14px rgba(0,0,0,.7); animation:float 1.05s ease-out forwards; }
+  .float { position:absolute; transform:translate(-50%,-50%); font:800 36px var(--sans); color:#fff; white-space:nowrap; text-shadow:0 3px 0 #061019,0 0 14px rgba(0,0,0,.7); animation:float 1.05s ease-out forwards; }
   .float.dmg { color:#ffa391; } .float.blk { color:var(--block); font-size:26px; } .float.small { font:800 14px var(--sans); }
-  .float.info { font:800 15px var(--sans); color:var(--gold); letter-spacing:.06em; text-transform:uppercase; }
+  .float.info { font:19px var(--serif); color:var(--gold); }
   @keyframes float { 0% { opacity:0; transform:translate(-50%,-20%) scale(.55); } 14% { opacity:1; transform:translate(-50%,-62%) scale(1.18); } 24% { transform:translate(-50%,-70%) scale(1); } 100% { opacity:0; transform:translate(-50%,-175%); } }
   #banner { position:absolute; left:0; right:0; top:178px; text-align:center; opacity:0; }
   #banner.show { animation:banner var(--dur,1.4s) ease-out forwards; }
   #banner::before { content:""; position:absolute; left:50%; top:50%; width:820px; height:150px; transform:translate(-50%,-50%); background:radial-gradient(closest-side,rgba(3,10,18,.75),transparent); z-index:-1; }
-  #banner h2 { margin:0; font:800 66px/1 var(--serif); letter-spacing:.03em; background:linear-gradient(#ffffff 30%,#8ff9ee); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 4px 14px rgba(0,0,0,.6)); }
-  #banner.ebb h2 { background-image:linear-gradient(#ffffff 30%,#c9c0ff); } #banner.red h2 { background-image:linear-gradient(#ffffff 20%,#ff9aae); }
-  #banner.small h2 { font-size:40px; } #banner p { margin:10px 0 0; font:600 16px var(--sans); letter-spacing:.08em; text-shadow:0 1px 4px #000; }
+  #banner h2 { margin:0; font:72px/1 var(--serif); color:#e9fffb; text-shadow:0 3px 0 #061019,0 0 22px rgba(63,224,207,.45),0 6px 18px rgba(0,0,0,.7); }
+  #banner.ebb h2 { color:#ece8ff; text-shadow:0 3px 0 #061019,0 0 22px rgba(143,125,255,.5),0 6px 18px rgba(0,0,0,.7); } #banner.red h2 { color:#ffe3e8; text-shadow:0 3px 0 #061019,0 0 22px rgba(255,90,122,.5),0 6px 18px rgba(0,0,0,.7); }
+  #banner.small h2 { font-size:40px; } #banner p { margin:10px 0 0; font:italic 19px var(--fell); text-shadow:0 1px 4px #000; }
   @keyframes banner { 0% { opacity:0; transform:scale(.86); } 12% { opacity:1; transform:scale(1.03); } 20% { transform:scale(1); } 76% { opacity:1; } 100% { opacity:0; } }
   #arrow { position:absolute; left:0; top:0; width:1280px; height:720px; display:none; }
   #arrow path { animation:dash .6s linear infinite; } @keyframes dash { to { stroke-dashoffset:-28; } }
@@ -176,24 +175,32 @@
   #screen.show, #modal.show { display:flex; animation:fade .35s; }
   @keyframes fade { from { opacity:0; } }
   .panel { width:min(1000px,92%); text-align:center; position:relative; }
-  .kicker { font:700 12px var(--sans); letter-spacing:.34em; text-transform:uppercase; color:var(--surge); }
-  .panel h2 { font:800 48px/1.05 var(--serif); margin:12px 0 10px; }
+  .kicker { font:italic 19px var(--fell); color:var(--surge); }
+  .panel h2 { font:54px/1.05 var(--serif); margin:6px 0 10px; }
   .muted { color:var(--ink2); margin:0 auto; max-width:620px; }
   .row { display:flex; gap:14px; justify-content:center; align-items:center; }
   .btn { display:inline-block; text-decoration:none; font:700 17px var(--sans); padding:14px 30px; border-radius:999px; border:2px solid #061019; cursor:pointer; color:#2a1a02;
     background:linear-gradient(#ffe7a8,#ffcf6b 45%,#d99a2b); box-shadow:0 5px 0 #8a5a12,0 12px 26px rgba(0,0,0,.4); }
   .btn:active { transform:translateY(3px); box-shadow:0 2px 0 #8a5a12; }
   .btn.ghost { background:rgba(8,28,44,.88); color:var(--ink); border-color:rgba(159,188,203,.35); box-shadow:none; }
-  .title-wrap { text-align:center; margin-top:-40px; }
-  .title-wrap .kicker { color:#a7f3ea; }
-  .title-wrap h1 { font:800 124px/0.92 var(--serif); margin:14px 0 0; letter-spacing:-.01em; background:linear-gradient(180deg,#ffffff 25%,#a4fbf1 62%,#3fe0cf); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 8px 30px rgba(63,224,207,.28)); }
-  .title-wrap .tag { font:500 21px var(--sans); color:#d8eaef; margin:18px 0 36px; text-shadow:0 2px 8px #000; }
-  .foot { position:absolute; left:0; right:0; bottom:20px; text-align:center; font-size:12.5px; color:var(--ink2); text-shadow:0 1px 4px #000; }
-  .foot a { color:#d8eaef; }
+  /* Title: the name sits on the horizon and the sea reflects it. Menu bottom-left, like a ship's log. */
+  .logo { position:absolute; left:0; right:0; top:318px; text-align:center; pointer-events:none; }
+  .logo h1 { margin:0; font:150px/1 var(--serif); color:#f4ecd8; text-shadow:0 0 28px rgba(244,236,216,.22),0 2px 0 #10202b; }
+  .logo .refl { display:block; margin-top:-10px; font:150px/1 var(--serif); color:#9fe9e0; opacity:.2; transform:scaleY(-.62) translateY(-100%); transform-origin:top; filter:blur(1.5px);
+    -webkit-mask-image:linear-gradient(transparent 20%,#000); mask-image:linear-gradient(transparent 20%,#000); animation:refl 5s ease-in-out infinite; }
+  @keyframes refl { 50% { transform:scaleY(-.58) translateY(-100%) skewX(-4deg); opacity:.13; } }
+  .menu { position:absolute; left:84px; bottom:58px; display:flex; flex-direction:column; align-items:flex-start; gap:4px; }
+  .menu button, .menu a { position:relative; font:26px/1.3 var(--fell); color:#9fbccb; background:none; border:0; padding:2px 0 2px 26px; cursor:pointer; text-decoration:none; text-shadow:0 2px 6px #000; }
+  .menu button::before, .menu a::before { content:""; position:absolute; left:4px; top:50%; width:8px; height:8px; margin-top:-4px; border:2px solid var(--gold); transform:rotate(45deg) scale(0); transition:transform .15s; }
+  .menu button:hover, .menu button:focus-visible, .menu a:hover, .menu a:focus-visible { color:#f4ecd8; outline:none; }
+  .menu button:hover::before, .menu button:focus-visible::before, .menu a:hover::before, .menu a:focus-visible::before { transform:rotate(45deg) scale(1); }
+  .menu .first { color:#f4ecd8; font-size:30px; }
+  .menu.inmodal { position:static; align-items:center; margin:22px 0 0; } .menu.inmodal button { font-size:21px; }
+  .credits { max-width:560px; margin:10px auto 26px; font:italic 19px/1.5 var(--fell); color:#d8eaef; } .credits a { color:#f4ecd8; }
   .mapsvg { width:900px; height:250px; margin:16px auto 22px; display:block; overflow:visible; }
   .mn .disc { fill:#0b2436; stroke:rgba(159,188,203,.35); stroke-width:2; } .mn.done .disc { fill:#0e3b44; stroke:#3fe0cf; } .mn.cur .disc { fill:#2a2108; stroke:#ffcf6b; stroke-width:3; }
   .mn .ico { color:#7d97a6; } .mn.cur .ico { color:#ffcf6b; } .mn.done .ico { color:#3fe0cf; }
-  .mn text { fill:#9fbccb; font:600 14px Outfit,sans-serif; } .mn.cur text { fill:#fff; font-weight:700; }
+  .mn text { fill:#9fbccb; font:16px "IM Fell English",Georgia,serif; } .mn.cur text { fill:#fff; font-weight:700; }
   .mn .pulse { fill:none; stroke:#ffcf6b; stroke-width:2; transform-box:fill-box; transform-origin:center; animation:pulse 1.6s infinite; }
   @keyframes pulse { from { transform:scale(.8); opacity:.9; } to { transform:scale(1.3); opacity:0; } }
   .picks { display:flex; gap:44px; justify-content:center; margin:34px 0 34px; height:270px; align-items:center; }
@@ -207,21 +214,25 @@
   .opt svg { width:64px; height:64px; } .opt b { display:block; font:700 24px var(--serif); margin:10px 0 4px; } .opt span { color:var(--ink2); font-size:14.5px; }
   .relpick { display:flex; gap:30px; justify-content:center; margin-top:22px; height:230px; align-items:center; }
   .relpick .card { position:relative; transform:scale(1.05); } .relpick .card:hover { transform:scale(1.12); box-shadow:0 0 0 3px #ff8fa8; }
-  .stats { display:grid; grid-template-columns:repeat(3,160px); gap:12px; justify-content:center; margin:26px 0 30px; }
-  .stat { padding:14px 10px; border-radius:16px; background:rgba(8,28,44,.85); border:1px solid var(--line); }
-  .stat b { display:block; font:800 32px var(--serif); } .stat span { font:600 11px var(--sans); color:var(--ink2); letter-spacing:.16em; text-transform:uppercase; }
+  /* The run summary reads like a ship's log: label, dotted leader, number. */
+  .stats { display:grid; grid-template-columns:repeat(2,280px); gap:8px 56px; justify-content:center; margin:30px 0 34px; }
+  .stat { display:flex; align-items:baseline; gap:10px; }
+  .stat span { order:1; font:italic 21px var(--fell); color:var(--ink2); }
+  .stat::before { content:""; order:2; flex:1; border-bottom:2px dotted rgba(159,188,203,.35); }
+  .stat b { order:3; font:800 26px var(--sans); }
   .deckgrid { display:flex; flex-wrap:wrap; gap:16px 14px; justify-content:center; max-height:470px; overflow:auto; padding:16px 10px; margin:12px 0 18px; }
   .deckgrid .card { position:relative; cursor:default; }
-  .howto { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; text-align:left; margin:22px auto 26px; max-width:860px; }
-  .howto div { padding:16px 18px; border-radius:16px; background:rgba(8,28,44,.85); border:1px solid var(--line); font-size:15px; color:#d8eaef; }
-  .howto b { display:block; font:700 19px var(--serif); color:#fff; margin-bottom:4px; }
+  /* How to play reads like a page of a sea almanac, not a grid of cards. */
+  .howto { columns:2; column-gap:48px; text-align:left; margin:22px auto 26px; max-width:860px; }
+  .howto div { break-inside:avoid; padding:0 0 12px; margin-bottom:12px; border-bottom:1px solid var(--line); font-size:15.5px; color:#d8eaef; }
+  .howto b { display:block; font:21px var(--serif); color:#fff; margin-bottom:2px; }
   .howto .s { color:var(--surge); } .howto .e { color:#b3a8ff; } .howto .g { color:var(--gold); }
 
   /* ---- coach, tooltip, rotate hint ---- */
   #coach { position:absolute; z-index:7; width:310px; padding:15px 17px; border-radius:16px; background:rgba(5,18,30,.96); border:1.5px solid var(--surge); box-shadow:0 12px 32px rgba(0,0,0,.55); font-size:14.5px; line-height:1.45; display:none; }
   #coach.show { display:block; animation:fade .3s; }
   #coach::before { content:""; position:absolute; left:-9px; top:34px; width:16px; height:16px; background:rgba(5,18,30,.96); border-left:1.5px solid var(--surge); border-bottom:1.5px solid var(--surge); transform:rotate(45deg); }
-  #coach b { color:#7ff7ea; } #coach .step { font:700 10.5px var(--sans); letter-spacing:.22em; color:var(--ink3); margin-bottom:6px; }
+  #coach b { color:#7ff7ea; } #coach .step { font:italic 14px var(--fell); color:var(--ink3); margin-bottom:4px; }
   #coach button { margin-top:10px; font:700 13px var(--sans); background:none; border:1px solid rgba(159,188,203,.45); color:var(--ink); padding:6px 13px; border-radius:999px; cursor:pointer; }
   #tip { position:absolute; z-index:10; max-width:270px; padding:10px 13px; border-radius:12px; background:rgba(3,10,18,.97); border:1px solid rgba(159,188,203,.38); font-size:13.5px; line-height:1.45; pointer-events:none; display:none; box-shadow:0 8px 24px rgba(0,0,0,.5); }
   #tip.show { display:block; } #tip b { color:var(--gold); } #tip .s { color:#7ff7ea; } #tip .e { color:#c3b8ff; }
@@ -262,13 +273,11 @@
   </div>
   <div id="hud" class="hidden">
     <div class="top">
-      <div class="brand">Tidecaller<small>Act I</small></div>
+      <div class="brand"></div>
       <div id="route"></div>
       <div class="icons">
         <button class="ib" id="btnDeck" data-tip="Your deck"><svg viewBox="0 0 16 16"><rect x="2.5" y="2" width="8" height="11" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 4.5V13c0 .9-.7 1.5-1.5 1.5H5.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span id="deckN">10</span></button>
-        <button class="ib" id="btnHelp" data-tip="How to play">?</button>
-        <button class="ib" id="btnSound" data-tip="Sound on/off"></button>
-        <button class="ib" id="btnMotion" data-tip="Reduce motion and screen shake"></button>
+        <button class="ib" id="btnMenu" data-tip="Menu (Esc)" aria-label="Menu"><svg viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg></button>
       </div>
     </div>
     <div id="fightHud">
@@ -794,8 +803,6 @@ function refreshHUD() {
   $("fightHud").style.display = inFight ? "" : "none";
   if (G) setHTML($("route"), routeHTML());
   $("deckN").textContent = G ? G.deck.length : START_DECK.length;
-  setHTML($("btnSound"), SET.sound ? IC.sound : IC.mute); $("btnSound").classList.toggle("mute", !SET.sound);
-  setHTML($("btnMotion"), SET.motion ? IC.wave : IC.still); $("btnMotion").classList.toggle("mute", !SET.motion);
   if (!inFight) return;
   setHTML($("energy"), `${F.energy}<small>/3</small>`); $("energy").classList.toggle("empty", F.energy === 0);
   $("drawCnt").textContent = F.draw.length; $("discCnt").textContent = F.discard.length + F.exhaust.length;
@@ -1115,10 +1122,11 @@ function showModal(html) { const m = $("modal"); m.innerHTML = html; m.classList
 function closeModal() { $("modal").classList.remove("show"); $("modal").innerHTML = ""; }
 function titleScreen() {
   UI.screen = "title"; G = null; SHOWN = null; UI.waterTarget = 5; UI.eatT = 0; UI.eclT = 0; $("units").innerHTML = ""; $("hand").innerHTML = ""; handEls = [];
-  showScreen(`<div class="title-wrap"><div class="kicker">A roguelike deckbuilder</div><h1>Tidecaller</h1>
-    <div class="tag">Every card moves the tide. Raise it to a Crest. Drain it to Slack Water.</div>
-    <div class="row"><button class="btn" id="begin">Begin the run</button><button class="btn ghost" id="how">How to play</button></div></div>
-    <div class="foot">Original game · designed with <a href="https://github.com/bunhine0452/ai-game-designer">ai-game-designer</a> (<a href="../../showcase/02-claude-en-deckbuilder/">showcase session 02</a>) · 24 cards from the final v3 cost-curve pass · <a href="../">← Arcade</a></div>`, "title");
+  showScreen(`<div class="logo"><h1>Tidecaller</h1><span class="refl" aria-hidden="true">Tidecaller</span></div>
+    <nav class="menu" aria-label="Main menu"><button class="first" id="begin">Set sail</button><button id="how">How to play</button><button id="credits">Credits</button><a href="../">Leave for the arcade</a></nav>`, "title");
+  setTimeout(() => $("begin") && $("begin").focus({ preventScroll: true }), 50);
+  $("credits").onclick = () => showModal(`<div class="panel"><div class="kicker">Credits</div><h2>Tidecaller</h2>
+    <p class="credits">An original game, designed with <a href="https://github.com/bunhine0452/ai-game-designer">ai-game-designer</a> in <a href="../../showcase/02-claude-en-deckbuilder/">showcase session 02</a>. The 24 cards come from the final cost-curve pass.</p><button class="btn" data-close>Back</button></div>`);
   $("begin").onclick = () => { audioInit(); sfx.ui(); startRun(); };
   $("how").onclick = () => { audioInit(); howTo(); };
 }
@@ -1133,6 +1141,21 @@ function howTo() {
       <div><b>Controls</b>Click a card (or press 1–9), then click a target. E ends the turn, Esc cancels, D shows your deck.</div>
     </div><button class="btn" data-close>Got it</button></div>`);
 }
+function pauseMenu() {
+  if (UI.screen === "title") return;
+  const lbl = () => `<button class="btn" data-close>Resume</button>
+    <nav class="menu inmodal"><button id="pmHow">How to play</button><button id="pmSound">Sound: ${SET.sound ? "on" : "off"}</button>
+    <button id="pmMotion">Motion and shake: ${SET.motion ? "full" : "reduced"}</button><button id="pmQuit">Abandon the run</button></nav>`;
+  showModal(`<div class="panel"><div class="kicker">Paused</div><h2>The water waits</h2><div id="pm">${lbl()}</div></div>`);
+  const wire = () => {
+    $("modal").querySelector("[data-close]").onclick = closeModal;
+    $("pmHow").onclick = howTo;
+    $("pmSound").onclick = () => { SET.sound = !SET.sound; saveSet(); audioInit(); if (AU.out) AU.out.gain.value = SET.sound ? 0.55 : 0; $("pm").innerHTML = lbl(); wire(); };
+    $("pmMotion").onclick = () => { SET.motion = !SET.motion; saveSet(); $("pm").innerHTML = lbl(); wire(); };
+    $("pmQuit").onclick = () => { closeModal(); titleScreen(); };
+  };
+  wire();
+}
 function startRun() { rng = Math.random; newRun(); UI.mapAdvance = false; UI.eatT = 0; UI.eclT = 0; mapScreen(); }
 function mapSVG(next) {
   const pts = ROUTE.map((n, i) => ({ x: 90 + i * 180, y: i % 2 ? 150 : 92 }));
@@ -1143,8 +1166,8 @@ function mapSVG(next) {
 }
 function mapScreen() {
   UI.screen = "map"; $("units").innerHTML = ""; SHOWN = null; UI.waterTarget = 5; const next = UI.mapAdvance ? G.node + 1 : G.node;
-  showScreen(`<div class="panel"><div class="kicker">The route · HP ${G.hp}/${G.maxHp} · deck ${G.deck.length}</div><h2>${ROUTE[next].label.replace(/^(Boss|Elite): /, "")}</h2>
-    <p class="muted">${NODE_TEXT[next]}</p>${mapSVG(next)}<div class="row"><button class="btn" id="setout">Set out →</button><button class="btn ghost" id="mapDeck">View deck</button></div></div>`);
+  showScreen(`<div class="panel"><div class="kicker">The route, ${G.hp} of ${G.maxHp} HP left, ${G.deck.length} cards in the deck</div><h2>${ROUTE[next].label.replace(/^(Boss|Elite): /, "")}</h2>
+    <p class="muted">${NODE_TEXT[next]}</p>${mapSVG(next)}<div class="row"><button class="btn" id="setout">Set out</button><button class="btn ghost" id="mapDeck">View deck</button></div></div>`);
   $("setout").onclick = () => { sfx.ui(); if (UI.mapAdvance) advanceNode(); UI.mapAdvance = true; enterNode(); };
   $("mapDeck").onclick = () => deckView("deck");
 }
@@ -1172,7 +1195,7 @@ function restScreen() {
   UI.screen = "rest"; $("units").innerHTML = ""; refreshHUD();
   const heal = Math.min(G.maxHp, G.hp + 18);
   showScreen(`<div class="panel"><div class="kicker">Tide pool</div><h2>A quiet pool before the deep water</h2><p class="muted">Choose one.</p>
-    <div class="opts"><button class="opt" id="heal"><svg viewBox="0 0 64 64"><ellipse cx="32" cy="44" rx="26" ry="10" fill="#0f5161" stroke="#7ff7ea" stroke-width="2"/><path d="M32 40C20 30 14 24 14 17C14 11 19 8 23 8C27 8 30 10 32 13C34 10 37 8 41 8C45 8 50 11 50 17C50 24 44 30 32 40Z" fill="#ff8a8a" stroke="#061019" stroke-width="2.5"/></svg><b>Rest</b><span>Heal 18 HP · ${G.hp} → ${heal}</span></button>
+    <div class="opts"><button class="opt" id="heal"><svg viewBox="0 0 64 64"><ellipse cx="32" cy="44" rx="26" ry="10" fill="#0f5161" stroke="#7ff7ea" stroke-width="2"/><path d="M32 40C20 30 14 24 14 17C14 11 19 8 23 8C27 8 30 10 32 13C34 10 37 8 41 8C45 8 50 11 50 17C50 24 44 30 32 40Z" fill="#ff8a8a" stroke="#061019" stroke-width="2.5"/></svg><b>Rest</b><span>Heal 18 HP, ${G.hp} → ${heal}</span></button>
     <button class="opt" id="release"><svg viewBox="0 0 64 64"><rect x="16" y="8" width="30" height="42" rx="5" fill="#14495b" stroke="#7ff7ea" stroke-width="2" transform="rotate(-10 31 29)"/><path d="M10 52C20 46 28 58 38 52S54 46 58 50" fill="none" stroke="#c3b8ff" stroke-width="3" stroke-linecap="round"/></svg><b>Release</b><span>Remove a Splash or a Brace from your deck</span></button></div>
     <div id="relpick"></div></div>`);
   $("heal").onclick = () => { restHeal(); sfx.slack(); mapScreen(); };
@@ -1185,7 +1208,7 @@ function restScreen() {
 }
 function endScreen(win) {
   UI.screen = "end"; const s = G.stats; refreshHUD();
-  showScreen(`<div class="panel"><div class="kicker" style="color:${win ? "#7ff7ea" : "#ff9aae"}">${win ? "Victory" : "Defeat"} · ${ROUTE[G.node].label}</div>
+  showScreen(`<div class="panel"><div class="kicker" style="color:${win ? "#7ff7ea" : "#ff9aae"}">${win ? "Victory at" : "Defeat at"} ${ROUTE[G.node].label.replace(/^(Boss|Elite): /, "the ")}</div>
     <h2>${win ? "The tide turns." : "Swept under."}</h2>
     <p class="muted">${win ? "The eclipse breaks and the moon slips free. The sea goes still." : "The current was too strong this time. The tide always comes back."}</p>
     <div class="stats">${[["Turns", s.turns], ["Crests", s.crests], ["Slack waters", s.slacks], ["Damage dealt", s.dmg], ["Cards played", s.cards], ["Deck size", G.deck.length]].map(([k, v]) => `<div class="stat"><b>${v}</b><span>${k}</span></div>`).join("")}</div>
@@ -1197,7 +1220,7 @@ function deckView(which) {
   const list = which === "draw" && F ? F.draw.slice() : which === "disc" && F ? F.discard.concat(F.exhaust) : G.deck.slice();
   list.sort((a, b) => a.cost - b.cost || a.name.localeCompare(b.name));
   const title = which === "draw" ? "Draw pile" : which === "disc" ? "Discard pile" : "Your deck";
-  showModal(`<div class="panel"><div class="kicker">${title}${which === "draw" ? " · order hidden" : ""}</div><h2>${list.length} cards</h2>
+  showModal(`<div class="panel"><div class="kicker">${title}${which === "draw" ? ", in no particular order" : ""}</div><h2>${list.length} cards</h2>
     <div class="deckgrid">${list.map((c) => cardHTML(c)).join("") || '<p class="muted">Empty.</p>'}</div><button class="btn" data-close>Close</button></div>`);
 }
 
@@ -1270,18 +1293,16 @@ $("endTurn").onclick = (ev) => { ev.stopPropagation(); endTurnUI(); };
 $("drawPile").onclick = () => deckView("draw");
 $("discPile").onclick = () => deckView("disc");
 $("btnDeck").onclick = () => G && deckView("deck");
-$("btnHelp").onclick = howTo;
-$("btnSound").onclick = () => { SET.sound = !SET.sound; saveSet(); audioInit(); if (AU.out) AU.out.gain.value = SET.sound ? 0.55 : 0; refreshHUD(); };
-$("btnMotion").onclick = () => { SET.motion = !SET.motion; saveSet(); refreshHUD(); };
+$("btnMenu").onclick = () => pauseMenu();
 $("rotX").onclick = () => { UI.rotX = true; $("rotate").classList.remove("show"); };
 addEventListener("keydown", (ev) => {
   if ($("modal").classList.contains("show")) { if (ev.key === "Escape" || ev.key === "Enter") closeModal(); return; }
-  if (UI.screen !== "fight" || !G.fight) return;
+  if (UI.screen !== "fight" || !G.fight) { if (ev.key === "Escape" && UI.screen !== "title") pauseMenu(); return; }
   const k = ev.key.toLowerCase();
   if (k >= "1" && k <= "9") { const i = +k - 1; if (i < handEls.length) { setHover(i); onCard(i); } }
   else if (k === "e") endTurnUI();
   else if (k === "d") deckView("deck");
-  else if (k === "escape") cancelSel();
+  else if (k === "escape") { if (UI.sel >= 0) cancelSel(); else pauseMenu(); }
   else if (targeting() && (k === "arrowleft" || k === "arrowright" || k === "tab")) {
     ev.preventDefault(); const live = G.fight.foes.map((e, i) => (e.hp > 0 ? i : -1)).filter((i) => i >= 0);
     const at = live.indexOf(UI.aim), n = live[(at + (k === "arrowleft" ? live.length - 1 : 1)) % live.length];

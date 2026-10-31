@@ -6,10 +6,10 @@
 <title>Hoshiyobi Island</title>
 <meta name="description" content="A transparent star-summoning demo: odds, guarantees and your exact chance always on screen. Original prototype designed with ai-game-designer.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Zen+Maru+Gothic:wght@700;900&family=Shippori+Mincho+B1:wght@700;800&display=swap" rel="stylesheet">
 <style>
   :root { --ink:#f3f0ff; --ink2:#bdb5e6; --ink3:#857cb5; --glass:rgba(24,18,64,.78); --line:rgba(200,190,255,.2);
-    --r:#9fc4ff; --sr:#d59bff; --ssr:#ffd36b; --pick:#7ff7e3; --font:"M PLUS Rounded 1c","Zen Maru Gothic","Hiragino Maru Gothic ProN",system-ui,sans-serif; --disp:"Zen Maru Gothic","M PLUS Rounded 1c",system-ui,sans-serif; }
+    --r:#9fc4ff; --sr:#d59bff; --ssr:#ffd36b; --pick:#7ff7e3; --font:"M PLUS Rounded 1c","Zen Maru Gothic","Hiragino Maru Gothic ProN",system-ui,sans-serif; --disp:"Zen Maru Gothic","M PLUS Rounded 1c",system-ui,sans-serif; --mincho:"Shippori Mincho B1","Hiragino Mincho ProN",serif; --lacquer:#1b0f22; --gold:#e6c278; }
   * { box-sizing:border-box; }
   html,body { margin:0; height:100%; overflow:hidden; background:#080626; color:var(--ink); font:15px/1.45 var(--font); -webkit-user-select:none; user-select:none; }
   #stage { position:absolute; left:0; top:0; width:1280px; height:720px; transform-origin:0 0; overflow:hidden; background:#0b0a2e; }
@@ -22,36 +22,37 @@
   .sp { margin-left:auto; }
 
   #hero { left:34px; top:78px; width:440px; height:560px; }
-  #hero .tag { display:inline-flex; align-items:center; gap:8px; padding:6px 14px; border-radius:16px; background:linear-gradient(90deg,#7ff7e3,#b49bff); color:#1a1040; font:800 13px var(--font); letter-spacing:.14em; }
-  #hero h2 { margin:10px 0 0; font:900 46px/1.05 var(--disp); text-shadow:0 4px 24px rgba(127,247,227,.35); }
-  #hero h2 small { display:block; font:700 18px var(--font); color:var(--ink2); margin-top:4px; }
+  #hero .tag { display:inline-block; padding:5px 18px 5px 14px; background:#b8452f; color:#fff3dc; font:700 15px var(--mincho); clip-path:polygon(0 0,100% 0,calc(100% - 10px) 50%,100% 100%,0 100%); }
+  #hero h2 { margin:12px 0 0; font:800 50px/1.05 var(--mincho); color:#f6f1ff; text-shadow:0 2px 0 #1b0f22,0 0 26px rgba(127,247,227,.35); }
   #heroArt { position:absolute; left:10px; top:118px; width:400px; height:400px; filter:drop-shadow(0 20px 40px rgba(0,0,0,.45)); animation:float 5s ease-in-out infinite; }
   @keyframes float { 50% { transform:translateY(-10px); } }
   #hero .rate { position:absolute; left:0; bottom:0; display:flex; gap:8px; }
-  .chip { padding:7px 12px; border-radius:12px; background:var(--glass); border:1px solid var(--line); font:700 13px var(--font); } .chip b { color:var(--pick); }
+  .chip { padding:8px 14px; border-radius:4px; background:#e9d7b0; color:#3a2410; border:2px solid #6b4a2a; font:700 14px var(--mincho); cursor:pointer; box-shadow:0 3px 0 #3a2410; } .chip b { color:#8a2a18; } .chip:hover { background:#f4e6c6; }
 
-  #panel { left:872px; top:78px; width:384px; height:622px; padding:18px 20px; border-radius:24px; background:var(--glass); border:1px solid var(--line); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); display:flex; flex-direction:column; gap:11px; box-shadow:0 20px 60px rgba(0,0,0,.4); }
-  .lab { font:800 11px var(--font); color:var(--ink3); letter-spacing:.16em; text-transform:uppercase; }
-  .stars { display:flex; align-items:baseline; gap:10px; } .stars b { font:900 38px/1 var(--disp); color:#ffe9a8; } .stars span { font:700 14px var(--font); color:var(--ink2); }
+  #panel { left:880px; top:96px; width:370px; padding:20px 22px 18px; border-radius:6px; background:linear-gradient(#2a1630,var(--lacquer) 60%); border:2px solid #6b4a2a; outline:1px solid rgba(230,194,120,.35); outline-offset:-7px;
+    display:flex; flex-direction:column; gap:12px; box-shadow:0 18px 50px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,220,160,.12); }
+  #panel::before { content:""; position:absolute; left:-12px; right:-12px; top:-14px; height:16px; border-radius:3px; background:linear-gradient(#b8452f,#7a2418); box-shadow:0 3px 0 #3a0f0a; }
+  .lab { font:700 16px var(--mincho); color:var(--gold); }
+  .stars { display:flex; align-items:baseline; gap:10px; } .stars b { font:800 40px/1 var(--mincho); color:#ffe9a8; } .stars span { font:700 14px var(--font); color:var(--ink2); }
   .pulls { display:grid; grid-template-columns:1fr 1.3fr; gap:9px; }
   .pull { height:66px; border-radius:16px; border:0; cursor:pointer; font:900 18px/1.15 var(--disp); color:#1a1040; background:linear-gradient(#fff2c4,#ffd36b); box-shadow:0 5px 0 #b8892a,0 10px 24px rgba(0,0,0,.3); }
   .pull small { display:block; font:700 12px var(--font); opacity:.8; } .pull.ten { background:linear-gradient(#d9fff8,#7ff7e3); box-shadow:0 5px 0 #2f9d8f,0 10px 24px rgba(0,0,0,.3); }
   .pull:active { transform:translateY(3px); } .pull:disabled { filter:grayscale(.8) brightness(.6); cursor:default; transform:none; }
-  .state { display:flex; flex-direction:column; gap:8px; padding:12px 14px; border-radius:16px; background:rgba(255,255,255,.05); border:1px solid var(--line); }
+  .state { display:flex; flex-direction:column; gap:8px; padding:12px 0; border-top:1px solid rgba(230,194,120,.22); border-bottom:1px solid rgba(230,194,120,.22); }
   .guar { display:flex; align-items:center; gap:8px; font:800 14px var(--font); } .guar i { width:10px; height:10px; border-radius:50%; background:var(--ink3); flex:none; } .guar.hot i { background:var(--pick); box-shadow:0 0 10px var(--pick); } .guar.hot { color:var(--pick); }
   .spark { display:flex; justify-content:space-between; font:800 13px var(--font); } .spark span { color:var(--ink2); font-weight:700; }
   .bar { height:9px; border-radius:5px; background:rgba(255,255,255,.1); overflow:hidden; } .bar i { display:block; height:100%; background:linear-gradient(90deg,#b49bff,#7ff7e3); }
   #exchange { height:40px; border-radius:12px; border:1px solid var(--line); background:rgba(255,255,255,.06); color:var(--ink2); font:800 13.5px var(--font); cursor:pointer; }
   #exchange:not(:disabled) { color:#1a1040; background:linear-gradient(90deg,#7ff7e3,#b49bff); border-color:transparent; animation:ready 1.4s infinite; } #exchange:disabled { cursor:default; }
   @keyframes ready { 50% { box-shadow:0 0 24px rgba(127,247,227,.7); } }
-  .chance { padding:12px 14px; border-radius:16px; background:rgba(127,247,227,.07); border:1px solid rgba(127,247,227,.25); font:700 13.5px/1.5 var(--font); color:var(--ink); }
-  .chance b { color:var(--pick); font-size:15px; } #mini { display:block; width:100%; height:74px; margin-top:6px; }
+  .chance { padding:2px 2px 0; font:700 13.5px/1.55 var(--font); color:var(--ink2); }
+  .chance b { color:var(--pick); font-size:15px; }
+  .well { align-self:flex-start; padding:6px 0; border:0; background:none; color:var(--ink3); font:700 13px var(--font); cursor:pointer; text-decoration:underline dotted; text-underline-offset:4px; } .well:hover { color:var(--ink); }
   .links { display:grid; grid-template-columns:repeat(3,1fr); gap:7px; } .links .ib { height:40px; }
-  .free { display:flex; align-items:center; gap:10px; margin-top:auto; } .free button { flex:none; } .free span { font:600 11.5px/1.35 var(--font); color:var(--ink3); }
 
   #results { position:absolute; inset:0; z-index:7; display:none; flex-direction:column; align-items:center; justify-content:center; background:radial-gradient(ellipse at 50% 55%,rgba(30,20,80,.55),rgba(6,4,24,.9)); }
   #results.show { display:flex; animation:fade .3s; } @keyframes fade { from { opacity:0; } }
-  #results h3 { margin:0 0 6px; font:900 30px var(--disp); } #results .sum { font:800 15px var(--font); color:var(--ink2); margin-bottom:18px; } #results .sum b.ssr { color:var(--ssr); } #results .sum b.sr { color:var(--sr); } #results .sum b.r { color:var(--r); }
+  #results h3 { margin:0 0 6px; font:800 34px var(--mincho); } #results .sum { font:800 15px var(--font); color:var(--ink2); margin-bottom:18px; } #results .sum i { display:inline-block; width:22px; } #results .sum b.ssr { color:var(--ssr); } #results .sum b.sr { color:var(--sr); } #results .sum b.r { color:var(--r); }
   .grid { display:grid; grid-template-columns:repeat(5,128px); gap:14px; perspective:900px; } .grid.one { grid-template-columns:180px; }
   .rc { position:relative; height:176px; transform-style:preserve-3d; transition:transform .45s cubic-bezier(.2,.8,.2,1); }
   .grid.one .rc { height:240px; }
@@ -61,7 +62,7 @@
   .rc .bk svg { width:56px; height:56px; opacity:.8; }
   .rc .fr { transform:rotateY(180deg); padding:8px 6px; display:flex; flex-direction:column; align-items:center; background:linear-gradient(170deg,#2b2370,#151140); border:3px solid var(--rc); box-shadow:0 0 0 1px rgba(0,0,0,.4),0 10px 24px rgba(0,0,0,.4); overflow:hidden; }
   .rc .fr svg { width:96px; height:96px; flex:none; } .grid.one .rc .fr svg { width:150px; height:150px; }
-  .rc .nm { font:800 13px/1.15 var(--font); text-align:center; } .rc .jp { font:700 10.5px var(--font); color:var(--ink2); }
+  .rc .nm { font:800 13.5px/1.15 var(--font); text-align:center; margin-top:2px; }
   .rc .rr { position:absolute; left:7px; top:6px; font:900 13px var(--disp); color:var(--rc); text-shadow:0 1px 4px #000; }
   .rc .new { position:absolute; right:6px; top:6px; padding:1px 6px; border-radius:7px; background:#ff6b8a; color:#fff; font:900 10px var(--font); }
   .rc .how { font:700 10px var(--font); color:var(--ink3); margin-top:2px; }
@@ -76,24 +77,32 @@
   #screen, #modal { position:absolute; inset:0; display:none; align-items:center; justify-content:center; z-index:8; }
   #screen { background:linear-gradient(90deg,rgba(8,6,38,.15),rgba(8,6,38,.75)); } #modal { z-index:9; background:rgba(6,4,24,.78); }
   #screen.show, #modal.show { display:flex; animation:fade .3s; }
-  .card { width:min(880px,92%); max-height:640px; overflow:auto; padding:26px 30px; border-radius:24px; background:rgba(24,18,64,.96); border:1px solid var(--line); box-shadow:0 30px 80px rgba(0,0,0,.55); text-align:center; }
-  .kicker { font:800 12px var(--font); letter-spacing:.28em; text-transform:uppercase; color:var(--pick); }
-  .card h2 { margin:8px 0 10px; font:900 36px/1.1 var(--disp); }
+  .card { width:min(880px,92%); max-height:640px; overflow:auto; padding:26px 30px; border-radius:6px; background:linear-gradient(#24152c,#170c1d); border:2px solid #6b4a2a; outline:1px solid rgba(230,194,120,.3); outline-offset:-8px; box-shadow:0 30px 80px rgba(0,0,0,.55); text-align:center; }
+  .kicker { font:700 16px var(--mincho); color:var(--gold); }
+  .card h2 { margin:6px 0 10px; font:800 38px/1.1 var(--mincho); }
   .muted { color:var(--ink2); }
   table { width:100%; border-collapse:collapse; margin:14px 0; font:700 14px var(--font); text-align:left; }
-  td, th { padding:9px 10px; border-bottom:1px solid var(--line); } th { color:var(--ink3); font-size:12px; letter-spacing:.1em; text-transform:uppercase; } td.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  td, th { padding:9px 10px; border-bottom:1px solid var(--line); } th { color:var(--ink3); font-size:13px; } td.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
   #big { width:100%; height:200px; display:block; }
   .book { display:grid; grid-template-columns:repeat(8,1fr); gap:10px; margin-top:16px; }
   .bk1 { padding:6px 4px; border-radius:14px; background:rgba(255,255,255,.05); border:2px solid var(--rc); font:700 11px var(--font); } .bk1 svg { width:72px; height:72px; } .bk1.no svg { filter:brightness(0) opacity(.35); } .bk1.no { border-color:rgba(255,255,255,.1); color:var(--ink3); }
   .bk1.R { --rc:var(--r); } .bk1.SR { --rc:var(--sr); } .bk1.SSR { --rc:var(--ssr); } .bk1.PU { --rc:var(--pick); }
   .hist { list-style:none; margin:14px 0 0; padding:0; text-align:left; columns:2; font:700 13.5px var(--font); } .hist li { padding:4px 0; break-inside:avoid; } .hist b.SSR { color:var(--ssr); } .hist b.SR { color:var(--sr); } .hist b.R { color:var(--r); } .hist span { color:var(--ink3); margin-right:6px; font-variant-numeric:tabular-nums; }
-  .how { display:grid; grid-template-columns:1fr 1fr; gap:12px; text-align:left; margin-top:14px; } .how div { padding:13px 15px; border-radius:16px; background:rgba(255,255,255,.05); border:1px solid var(--line); color:var(--ink2); font:600 14px/1.5 var(--font); } .how b { display:block; color:var(--ink); font:800 16px var(--font); margin-bottom:2px; }
-  .title-wrap { position:absolute; right:90px; top:170px; width:560px; text-align:right; }
-  .title-wrap h1 { margin:0; font:900 92px/1 var(--disp); background:linear-gradient(180deg,#ffffff 30%,#b8fff2 70%,#c6b4ff); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 6px 30px rgba(127,247,227,.35)); }
-  .title-wrap .en { font:800 24px var(--font); letter-spacing:.18em; color:#ffe9a8; margin-top:6px; }
-  .title-wrap p { font:700 18px/1.55 var(--font); color:var(--ink2); margin:18px 0 26px; }
-  .title-wrap .row { display:flex; gap:12px; justify-content:flex-end; }
-  .foot { position:absolute; left:0; right:0; bottom:18px; text-align:center; font:600 12.5px var(--font); color:var(--ink3); } .foot a { color:var(--ink2); }
+  /* How to play reads like a printed manual page, not a grid of cards. */
+  .how { columns:2; column-gap:44px; text-align:left; margin-top:18px; }
+  .how div { break-inside:avoid; padding:0 0 12px; margin-bottom:12px; border-bottom:1px solid rgba(230,194,120,.22); font:600 14.5px/1.6 var(--font); color:var(--ink2); }
+  .how b { display:block; font:700 18px var(--mincho); color:var(--gold); margin-bottom:2px; }
+  /* Title: the name hangs like a shrine scroll; the menu is written on the night beside it. */
+  .scroll { position:absolute; right:150px; top:60px; padding:34px 22px 40px; background:linear-gradient(#f3e6c8,#e4d0a4); border-top:12px solid #3a2410; border-bottom:14px solid #3a2410; box-shadow:0 20px 50px rgba(0,0,0,.55); }
+  .scroll h1 { margin:0; writing-mode:vertical-rl; font:800 74px/1 var(--mincho); letter-spacing:.08em; color:#1b0f22; }
+  .scroll .seal { position:absolute; left:12px; bottom:20px; width:30px; height:30px; border:3px solid #b8452f; color:#b8452f; font:800 15px/24px var(--mincho); text-align:center; transform:rotate(-6deg); }
+  .menu { position:absolute; left:96px; bottom:96px; display:flex; flex-direction:column; align-items:flex-start; gap:6px; }
+  .menu button, .menu a { position:relative; font:700 25px/1.35 var(--mincho); color:var(--ink2); background:none; border:0; padding:2px 0 2px 30px; cursor:pointer; text-decoration:none; text-shadow:0 2px 8px #000; }
+  .menu button::before, .menu a::before { content:"★"; position:absolute; left:0; top:50%; transform:translateY(-50%) scale(0); color:var(--ssr); font-size:18px; transition:transform .15s; }
+  .menu button:hover, .menu a:hover, .menu button:focus-visible, .menu a:focus-visible { color:#fff; outline:none; }
+  .menu button:hover::before, .menu a:hover::before, .menu button:focus-visible::before, .menu a:focus-visible::before { transform:translateY(-50%) scale(1); }
+  .menu .first { color:#fff3dc; font-size:29px; }
+  .menu.inmodal { position:static; align-items:center; margin-top:10px; } .menu.inmodal button { font-size:21px; padding-left:28px; }
   #tip { position:absolute; z-index:10; max-width:260px; padding:9px 12px; border-radius:12px; background:rgba(16,12,48,.97); border:1px solid var(--line); font:600 13px/1.45 var(--font); pointer-events:none; display:none; } #tip.show { display:block; }
   #rotate { position:fixed; left:12px; right:12px; top:12px; z-index:20; padding:12px 14px; border-radius:12px; background:#1e1650; font:700 14px var(--font); display:none; } #rotate.show { display:block; } #rotate button { float:right; background:none; border:0; color:var(--ink2); font-size:18px; cursor:pointer; }
   .shot #results.show, .shot #screen.show, .shot #modal.show, .shot #heroArt { animation:none; } .shot .rc { transition:none; }
@@ -107,17 +116,15 @@
 <div id="stage">
   <canvas id="cv"></canvas>
   <div class="hud" id="top">
-    <div class="brand" id="brand"></div>
-    <button class="ib sp" id="bOdds"></button><button class="ib" id="bBook"></button><button class="ib" id="bHist"></button>
-    <button class="ib" id="bLang"></button><button class="ib" id="bSound"></button><button class="ib" id="bHelp">?</button>
+    <button class="ib sp" id="bMenu" aria-label="Menu"><svg viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg></button>
   </div>
-  <div class="hud" id="hero"><span class="tag" id="heroTag"></span><h2 id="heroName"></h2><div id="heroArt"></div><div class="rate" id="heroRate"></div></div>
+  <div class="hud" id="hero"><span class="tag" id="heroTag"></span><h2 id="heroName"></h2><div id="heroArt"></div><button class="rate chip" id="heroRate"></button></div>
   <div class="hud" id="panel">
     <div><div class="lab" id="lStars"></div><div class="stars"><b id="stars"></b><span id="starsN"></span></div></div>
     <div class="pulls"><button class="pull" id="p1"></button><button class="pull ten" id="p10"></button></div>
     <div class="state"><div class="guar" id="guar"><i></i><span></span></div><div class="spark" id="spark"></div><div class="bar"><i id="sparkBar"></i></div><button id="exchange"></button></div>
-    <div class="chance" id="chance"><span id="chanceTxt"></span><canvas id="mini" width="680" height="148"></canvas></div>
-    <div class="free"><button class="ib" id="free"></button><span id="freeTxt"></span></div>
+    <div class="chance" id="chance"><span id="chanceTxt"></span></div>
+    <button class="well" id="free"></button>
   </div>
   <div id="results"></div>
   <div id="screen"></div>
@@ -196,40 +203,39 @@ function saveSet() { try { localStorage.setItem(KEY, JSON.stringify(SET)); } cat
 const UI = { screen: "title", falling: [], parts: [], lanterns: [], flash: 0, busy: false, reveal: null };
 
 const STR = {
-  en: { brand: "Hoshiyobi Island<small>星喚びの島 · STAR SUMMON</small>", odds: "Rates", book: "Collection", hist: "History", lang: "日本語",
-    pickupTag: "★ PICKUP SSR", stars: "Your stars", starsN: "= {n} summons", p1: "Summon ×1<small>150 ★</small>", p10: "Summon ×10<small>1,500 ★</small>",
-    g50: "Next SSR: 50/50 for the pickup", gOn: "Next SSR: the pickup, guaranteed", spark: "Exchange points", sparkLeft: "{n} to go · carries over",
+  en: { menu: "Menu", resume: "Back to the shrine", sound: "Sound: {v}", on: "on", off: "off", credits: "Credits", arcade: "Leave for the arcade", odds: "Rates", book: "Collection", hist: "History", lang: "日本語",
+    pickupTag: "Tonight's star", stars: "Stars in your pouch", starsN: "= {n} summons", p1: "Summon ×1<small>150 ★</small>", p10: "Summon ×10<small>1,500 ★</small>",
+    g50: "Next SSR: 50/50 for the pickup", gOn: "Next SSR: the pickup, guaranteed", spark: "Exchange points", sparkLeft: "{n} to go",
     sparkReady: "ready to exchange", exch: "Exchange 120 points for Aurora Kirin", chance: "With your <b>{n}</b> summons: <b>{p}%</b> chance of Aurora Kirin. Guaranteed by summon <b>#{w}</b> at the latest.",
-    chanceNone: "No summons left. Guaranteed by summon <b>#{w}</b> from now.", free: "+1,500 ★", freeTxt: "Free demo stars. Nothing here can be bought.",
-    rateChip: "Pickup <b>1.50%</b>", rateChip2: "SSR <b>3%</b> · SR 12% · R 85%", results: "Results", sum: "{ssr} SSR · {sr} SR · {r} R", ok: "OK", again: "Summon ×10 again", skip: "Show all",
+    chanceNone: "No summons left. Guaranteed by summon <b>#{w}</b> from now.", free: "Draw stars from the well (+1,500)",
+    rateChip: "Rates: Aurora Kirin <b>1.5%</b>", results: "The stars answered", sum: "SSR {ssr}<i></i>SR {sr}<i></i>R {r}", ok: "OK", again: "Summon ×10 again", skip: "Show all",
     lost: "lost 50/50", pickupHow: "pickup", exchHow: "exchange", "new": "NEW",
     oddsTitle: "Rates and guarantees", oddsNote: "Displayed rates are the actual rates. There is no hidden rate increase.", rarity: "Rarity", units: "Units", rate: "Rate",
     consolidated: "Consolidated pickup rate from a fresh start: <b>{r}%</b> (1 in {m} summons on average). Guaranteed within <b>120</b> summons.",
     chartCap: "Chance to have Aurora Kirin after N more summons, from your current state", bookTitle: "Collection", owned: "{n} of {t} found", histTitle: "Summon history", histEmpty: "No summons yet.",
-    tagline: "A star-summoning demo that shows all of its math: rates, guarantees, and your exact chance.", start: "Enter the shrine", how: "How it works",
-    howTitle: "How the star summon works", h1: "Rates", h1t: "SSR 3% (pickup 1.5%), SR 12%, R 85%. They're always on screen, and they're the real rates.",
+    start: "Enter the shrine", how: "How it works",
+    howTitle: "How the star summon works", h1: "Rates", h1t: "SSR 3% (Aurora Kirin 1.5%), SR 12%, R 85%. The Rates plaque by the altar shows the full table, and these are the real rates.",
     h2: "The 50/50", h2t: "Each SSR is 50% the pickup. If it isn't, your next SSR is the pickup, guaranteed.", h3: "Exchange", h3t: "Every summon adds a point. At 120, exchange for the pickup. Points carry over.",
     h4: "Your chance", h4t: "The panel computes your exact chance from the stars you have, and the latest summon by which it's guaranteed.",
-    foot: "Original game · designed with <a href=\"https://github.com/bunhine0452/ai-game-designer\">ai-game-designer</a> (<a href=\"../../showcase/03-claude-ja-gacha-review/\">showcase session 03</a>) · v2 banner after the monetization review · <a href=\"../\">← Arcade</a>" },
-  ja: { brand: "星喚びの島<small>HOSHIYOBI ISLAND · 星喚び</small>", odds: "提供割合", book: "図鑑", hist: "履歴", lang: "English",
-    pickupTag: "★ ピックアップ SSR", stars: "所持している星", starsN: "= {n}回分", p1: "1回召喚<small>150 ★</small>", p10: "10回召喚<small>1,500 ★</small>",
-    g50: "次のSSR：ピックアップ確率50%", gOn: "次のSSR：ピックアップ確定", spark: "交換ポイント", sparkLeft: "あと{n} · 引き継ぎあり",
+    foot: "An original game, designed with <a href=\"https://github.com/bunhine0452/ai-game-designer\">ai-game-designer</a> in <a href=\"../../showcase/03-claude-ja-gacha-review/\">showcase session 03</a>. The banner is the v2 version from the monetization review." },
+  ja: { menu: "メニュー", resume: "社に戻る", sound: "音：{v}", on: "オン", off: "オフ", credits: "クレジット", arcade: "アーケードへ", odds: "提供割合", book: "図鑑", hist: "履歴", lang: "English",
+    pickupTag: "今宵の星", stars: "手持ちの星", starsN: "= {n}回分", p1: "1回召喚<small>150 ★</small>", p10: "10回召喚<small>1,500 ★</small>",
+    g50: "次のSSR：ピックアップ確率50%", gOn: "次のSSR：ピックアップ確定", spark: "交換ポイント", sparkLeft: "あと{n}",
     sparkReady: "交換できます", exch: "120ポイントでオーロラ麒麟と交換", chance: "所持の<b>{n}</b>回でオーロラ麒麟を入手できる確率は<b>{p}%</b>。遅くとも<b>{w}</b>回目で確定します。",
-    chanceNone: "召喚できる星がありません。今から<b>{w}</b>回目までに確定します。", free: "+1,500 ★", freeTxt: "デモ用の無料の星です。購入はできません。",
-    rateChip: "ピックアップ <b>1.50%</b>", rateChip2: "SSR <b>3%</b> · SR 12% · R 85%", results: "召喚結果", sum: "SSR {ssr} · SR {sr} · R {r}", ok: "OK", again: "もう一度10回召喚", skip: "すべて表示",
+    chanceNone: "召喚できる星がありません。今から<b>{w}</b>回目までに確定します。", free: "星の井戸から汲む（+1,500）",
+    rateChip: "提供割合　オーロラ麒麟 <b>1.5%</b>", results: "星が応えた", sum: "SSR {ssr}<i></i>SR {sr}<i></i>R {r}", ok: "OK", again: "もう一度10回召喚", skip: "すべて表示",
     lost: "すり抜け", pickupHow: "ピックアップ", exchHow: "交換", "new": "NEW",
     oddsTitle: "提供割合と天井", oddsNote: "表示している確率が実際の確率です。隠れた確率変動はありません。", rarity: "レアリティ", units: "対象", rate: "確率",
     consolidated: "初期状態からのピックアップ実質確率：<b>{r}%</b>（平均{m}回に1体）。<b>120</b>回以内に確定。",
     chartCap: "現在の状態から、あとN回でオーロラ麒麟を持っている確率", bookTitle: "図鑑", owned: "{t}体中{n}体を発見", histTitle: "召喚履歴", histEmpty: "まだ召喚していません。",
-    tagline: "確率も天井も、あなたの入手確率も。数字をすべて見せる星喚びのデモ。", start: "社へ入る", how: "しくみ",
-    howTitle: "星喚びのしくみ", h1: "提供割合", h1t: "SSR 3%（ピックアップ1.5%）、SR 12%、R 85%。常に画面に表示され、実際の確率です。",
+    start: "社へ入る", how: "しくみ",
+    howTitle: "星喚びのしくみ", h1: "提供割合", h1t: "SSR 3%（オーロラ麒麟1.5%）、SR 12%、R 85%。祭壇横の札でいつでも全表を確認でき、これが実際の確率です。",
     h2: "50/50", h2t: "SSRの半分はピックアップ。すり抜けたら、次のSSRはピックアップ確定です。", h3: "交換", h3t: "召喚ごとに1ポイント。120でピックアップと交換できます。ポイントは引き継がれます。",
     h4: "入手確率", h4t: "所持している星から正確な入手確率と、確定する最遅の回数を計算して表示します。",
-    foot: "オリジナルゲーム · <a href=\"https://github.com/bunhine0452/ai-game-designer\">ai-game-designer</a> で設計（<a href=\"../../showcase/03-claude-ja-gacha-review/\">ショーケース 03</a>）· 課金設計レビュー後の v2 バナー · <a href=\"../\">← アーケード</a>" },
+    foot: "<a href=\"https://github.com/bunhine0452/ai-game-designer\">ai-game-designer</a> で設計したオリジナルゲームです（<a href=\"../../showcase/03-claude-ja-gacha-review/\">ショーケース 03</a>）。バナーは課金設計レビュー後の v2 です。" },
 };
 const T = (k, v = {}) => (STR[SET.lang][k] ?? STR.en[k] ?? k).replace(/\{(\w+)\}/g, (_, n) => v[n]);
 const uname = (u) => SET.lang === "ja" ? u.jp : u.name;
-const usub = (u) => SET.lang === "ja" ? u.name : u.jp;
 
 // ---- creature art: one hand-built SVG per creature ---------------------------------------------
 const ALL = [{ ...PICKUP, r: "SSR", pu: 1 }, ...POOL.SSR.map((u) => ({ ...u, r: "SSR" })), ...POOL.SR.map((u) => ({ ...u, r: "SR" })), ...POOL.R.map((u) => ({ ...u, r: "R" }))];
@@ -239,9 +245,25 @@ const ALL = [{ ...PICKUP, r: "SSR", pu: 1 }, ...POOL.SSR.map((u) => ({ ...u, r: 
   $("defs").insertAdjacentHTML("beforeend", h);
 })();
 const O = (h) => `stroke="hsl(${h} 50% 18%)" stroke-width="3" stroke-linejoin="round"`;
-const eyes = (x1, x2, y, r = 6.5, h = 260) => [x1, x2].map((x) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 1.15}" fill="hsl(${h} 45% 14%)"/><circle cx="${x + r * .35}" cy="${y - r * .45}" r="${r * .38}" fill="#fff"/><circle cx="${x - r * .35}" cy="${y + r * .35}" r="${r * .18}" fill="#fff" opacity=".8"/>`).join("");
-const blush = (x1, x2, y, h) => `<ellipse cx="${x1}" cy="${y}" rx="6" ry="3.6" fill="hsl(${(h + 340) % 360} 90% 72% / .6)"/><ellipse cx="${x2}" cy="${y}" rx="6" ry="3.6" fill="hsl(${(h + 340) % 360} 90% 72% / .6)"/>`;
-const smile = (x, y, w = 8, h = 260) => `<path d="M${x - w / 2} ${y} Q${x} ${y + w * .7} ${x + w / 2} ${y}" stroke="hsl(${h} 45% 14%)" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+// Faces differ by temperament so the roster doesn't share one sticker face.
+let FACE = "round";
+const FACES = { fox: "fierce", golem: "fierce", bat: "fierce", owl: "wide", drop: "wide", puff: "line", moth: "line", ray: "dot", slime: "dot", pebble: "sleepy", mote: "sleepy", crab: "uneven", frog: "uneven" };
+const eyesRound = (x1, x2, y, r = 6.5, h = 260) => [x1, x2].filter((x) => x != null).map((x) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 1.15}" fill="hsl(${h} 45% 14%)"/><circle cx="${x + r * .35}" cy="${y - r * .45}" r="${r * .38}" fill="#fff"/><circle cx="${x - r * .35}" cy="${y + r * .35}" r="${r * .18}" fill="#fff" opacity=".8"/>`).join("");
+function eyes(x1, x2, y, r = 6.5, h = 260) {
+  const c = `hsl(${h} 45% 14%)`;
+  if (FACE === "sleepy") return [x1, x2].map((x) => `<path d="M${x - r} ${y - 1} Q${x} ${y + r * .9} ${x + r} ${y - 1}" stroke="${c}" stroke-width="2.8" fill="none" stroke-linecap="round"/>`).join("");
+  if (FACE === "line") return [x1, x2].map((x) => `<path d="M${x - r * .8} ${y} h${r * 1.6}" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`).join("");
+  if (FACE === "dot") return [x1, x2].map((x) => `<circle cx="${x}" cy="${y}" r="${r * .48}" fill="${c}"/>`).join("");
+  if (FACE === "wide") return eyesRound(x1, x2, y, r * 1.28, h);
+  if (FACE === "uneven") return eyesRound(x1, null, y, r * 1.15, h) + eyesRound(x2, null, y + 1, r * .72, h);
+  if (FACE === "fierce") return eyesRound(x1, x2, y, r * .85, h) + [x1, x2].map((x, i) => { const s = i ? -1 : 1;
+    return `<path d="M${x - s * r * 1.3} ${y - r * 1.75} L${x + s * r * 1.1} ${y - r * .95}" stroke="${c}" stroke-width="3.2" stroke-linecap="round"/>`; }).join("");
+  return eyesRound(x1, x2, y, r, h);
+}
+const blushOn = () => FACE === "round" || FACE === "wide" || FACE === "sleepy";
+const blush = (x1, x2, y, h) => !blushOn() ? "" : `<ellipse cx="${x1}" cy="${y}" rx="6" ry="3.6" fill="hsl(${(h + 340) % 360} 90% 72% / .6)"/><ellipse cx="${x2}" cy="${y}" rx="6" ry="3.6" fill="hsl(${(h + 340) % 360} 90% 72% / .6)"/>`;
+const smile = (x, y, w = 8, h = 260) => FACE === "fierce" ? `<path d="M${x - w / 2} ${y + 2} L${x + w / 2} ${y}" stroke="hsl(${h} 45% 14%)" stroke-width="2.6" stroke-linecap="round"/>`
+  : FACE === "dot" ? `<ellipse cx="${x}" cy="${y + 2}" rx="${w * .22}" ry="${w * .3}" fill="hsl(${h} 45% 14%)"/>` : `<path d="M${x - w / 2} ${y} Q${x} ${y + w * .7} ${x + w / 2} ${y}" stroke="hsl(${h} 45% 14%)" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
 const shadow = `<ellipse cx="60" cy="110" rx="34" ry="6" fill="rgba(0,0,0,.28)"/>`;
 const ART = {
   kirin: (u) => `<ellipse cx="62" cy="112" rx="40" ry="5" fill="rgba(0,0,0,.25)"/>
@@ -333,7 +355,7 @@ const ART = {
     <path d="M32 84 Q60 100 88 84" stroke="hsl(120 50% 18%)" stroke-width="3" fill="none" stroke-linecap="round"/>${blush(30, 90, 78, u.hue)}
     <ellipse cx="60" cy="96" rx="20" ry="7" fill="hsl(120 70% 85%)" opacity=".6"/>`,
 };
-const artSVG = (u) => `<svg viewBox="${u.id === "kirin" ? "-2 -20 132 136" : "-4 -16 128 132"}" role="img" aria-label="${u.name}">${ART[u.id](u)}</svg>`;
+const artSVG = (u) => (FACE = FACES[u.id] || "round", `<svg viewBox="${u.id === "kirin" ? "-2 -20 132 136" : "-4 -16 128 132"}" role="img" aria-label="${u.name}">${ART[u.id](u)}</svg>`);
 const STAR_SVG = `<svg viewBox="0 0 40 40"><path d="M20 3l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="none" stroke="#c9bfff" stroke-width="2.4" stroke-linejoin="round"/><circle cx="20" cy="21" r="3" fill="#c9bfff"/></svg>`;
 
 // ---- sound ------------------------------------------------------------------------------------
@@ -427,10 +449,8 @@ function draw(dt) {
 const IC = { sound: `<svg viewBox="0 0 20 20"><path fill="currentColor" d="M3 7h3l5-4v14l-5-4H3z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M14 7c1.3 1.6 1.3 4.4 0 6"/></svg>`,
   mute: `<svg viewBox="0 0 20 20"><path fill="currentColor" d="M3 7h3l5-4v14l-5-4H3z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M14 8l4 4M18 8l-4 4"/></svg>` };
 function render() {
-  setHTML($("brand"), T("brand")); $("bOdds").textContent = T("odds"); $("bBook").textContent = T("book"); $("bHist").textContent = T("hist"); $("bLang").textContent = T("lang");
-  setHTML($("bSound"), SET.sound ? IC.sound : IC.mute); $("bSound").classList.toggle("off", !SET.sound);
-  setHTML($("heroTag"), T("pickupTag")); setHTML($("heroName"), `${uname(PICKUP)}<small>${usub(PICKUP)}</small>`);
-  setHTML($("heroRate"), `<span class="chip">${T("rateChip")}</span><span class="chip">${T("rateChip2")}</span>`);
+  setHTML($("heroTag"), T("pickupTag")); setHTML($("heroName"), uname(PICKUP));
+  setHTML($("heroRate"), T("rateChip"));
   $("lStars").textContent = T("stars"); $("stars").textContent = `★ ${S.stars.toLocaleString()}`; $("starsN").textContent = T("starsN", { n: Math.floor(S.stars / COST) });
   setHTML($("p1"), T("p1")); setHTML($("p10"), T("p10")); $("p1").disabled = S.stars < COST || UI.busy; $("p10").disabled = S.stars < COST * 10 || UI.busy;
   const gu = $("guar"); gu.classList.toggle("hot", S.guaranteed); gu.querySelector("span").textContent = S.guaranteed ? T("gOn") : T("g50");
@@ -438,8 +458,7 @@ function render() {
   $("sparkBar").style.width = `${S.spark / SPARK * 100}%`; $("exchange").textContent = T("exch"); $("exchange").disabled = S.spark < SPARK || UI.busy;
   const cdf = pickupCdf(S), have = Math.floor(S.stars / COST), within = have ? cdf[Math.min(have, cdf.length) - 1] : 0, worst = cdf.findIndex((c) => c > 1 - 1e-9) + 1;
   setHTML($("chanceTxt"), have ? T("chance", { n: have, p: (within * 100).toFixed(1), w: worst }) : T("chanceNone", { w: worst }));
-  chart($("mini"), cdf, have, false);
-  $("free").textContent = T("free"); $("freeTxt").textContent = T("freeTxt");
+  $("free").textContent = T("free");
 }
 function chart(c, cdf, have, big) {
   const x = c.getContext("2d"), W = c.width, H = c.height, pad = big ? 34 : 6, bot = big ? 30 : 6;
@@ -469,7 +488,7 @@ function doExchange() { if (UI.busy || !exchange()) return; audioInit(); sfx.coi
 const wait = (ms) => new Promise((r) => setTimeout(r, document.body.classList.contains("shot") ? 0 : ms));
 function cardHTML(x) {
   const u = x.unit, cls = u === PICKUP ? "PU" : x.r, how = x.how === "lost" ? T("lost") : x.how === "pickup" ? T("pickupHow") : x.how === "exchange" ? T("exchHow") : "";
-  return `<div class="rc ${cls}"><div class="bk">${STAR_SVG}</div><div class="fr"><span class="rr">${x.r}</span>${x.isNew ? `<span class="new">${T("new")}</span>` : ""}${artSVG(u)}<div class="nm">${uname(u)}</div><div class="jp">${usub(u)}</div>${how ? `<div class="how">${how}</div>` : ""}</div></div>`;
+  return `<div class="rc ${cls}"><div class="bk">${STAR_SVG}</div><div class="fr"><span class="rr">${x.r}</span>${x.isNew ? `<span class="new">${T("new")}</span>` : ""}${artSVG(u)}<div class="nm">${uname(u)}</div>${how ? `<div class="how">${how}</div>` : ""}</div></div>`;
 }
 async function showResults(res, n) {
   const box = $("results"), c = { SSR: 0, SR: 0, R: 0 }; res.forEach((x) => c[x.r]++);
@@ -508,7 +527,7 @@ function bookModal() {
 }
 function histModal() {
   const h = S.history.slice(-60).reverse();
-  showModal(`<div class="card"><div class="kicker">${T("hist")}</div><h2>${T("histTitle")}</h2>${h.length ? `<ul class="hist">${h.map((x) => `<li><span>#${x.n}</span><b class="${x.r}">${x.r}</b> ${uname(x.unit)}${x.how === "lost" ? ` · ${T("lost")}` : x.how === "exchange" ? ` · ${T("exchHow")}` : ""}</li>`).join("")}</ul>` : `<p class="muted">${T("histEmpty")}</p>`}
+  showModal(`<div class="card"><div class="kicker">${T("hist")}</div><h2>${T("histTitle")}</h2>${h.length ? `<ul class="hist">${h.map((x) => `<li><span>#${x.n}</span><b class="${x.r}">${x.r}</b> ${uname(x.unit)}${x.how === "lost" ? ` <span>(${T("lost")})</span>` : x.how === "exchange" ? ` <span>(${T("exchHow")})</span>` : ""}</li>`).join("")}</ul>` : `<p class="muted">${T("histEmpty")}</p>`}
     <div style="margin-top:16px"><button class="btn" data-close>${T("ok")}</button></div></div>`);
 }
 function howModal() {
@@ -516,21 +535,32 @@ function howModal() {
     <div style="margin-top:16px"><button class="btn" data-close>${T("ok")}</button></div></div>`);
 }
 function titleScreen() {
-  UI.screen = "title"; for (const id of ["hero", "panel"]) $(id).style.visibility = "hidden";
-  const s = $("screen"); s.innerHTML = `<div class="title-wrap"><h1>星喚びの島</h1><div class="en">HOSHIYOBI ISLAND</div><p>${T("tagline")}</p>
-    <div class="row"><button class="btn" id="go">${T("start")}</button><button class="btn alt" id="how">${T("how")}</button></div></div><div class="foot">${T("foot")}</div>`; s.classList.add("show");
-  $("go").onclick = () => { audioInit(); sfx.ui(); s.classList.remove("show"); s.innerHTML = ""; UI.screen = "play"; for (const id of ["hero", "panel"]) $(id).style.visibility = ""; render(); };
+  UI.screen = "title"; for (const id of ["hero", "panel", "top"]) $(id).style.visibility = "hidden";
+  const s = $("screen"); s.innerHTML = `<div class="scroll"><h1>星喚びの島</h1><span class="seal">星</span></div>
+    <nav class="menu"><button class="first" id="go">${T("start")}</button><button id="how">${T("how")}</button><button id="tLang">${T("lang")}</button><button id="tCred">${T("credits")}</button><a href="../">${T("arcade")}</a></nav>`; s.classList.add("show");
+  $("tLang").onclick = () => { SET.lang = SET.lang === "ja" ? "en" : "ja"; saveSet(); render(); titleScreen(); };
+  $("tCred").onclick = () => showModal(`<div class="card"><div class="kicker">${T("credits")}</div><h2>${SET.lang === "ja" ? "星喚びの島" : "Hoshiyobi Island"}</h2><p class="muted">${T("foot")}</p><div style="margin-top:16px"><button class="btn" data-close>${T("ok")}</button></div></div>`);
+  setTimeout(() => $("go") && $("go").focus({ preventScroll: true }), 50);
+  $("go").onclick = () => { audioInit(); sfx.ui(); s.classList.remove("show"); s.innerHTML = ""; UI.screen = "play"; for (const id of ["hero", "panel", "top"]) $(id).style.visibility = ""; render(); };
   $("how").onclick = () => { audioInit(); howModal(); };
 }
 
 // ---- input -------------------------------------------------------------------------------------------------
 $("p1").onclick = () => doSummon(1); $("p10").onclick = () => doSummon(10); $("exchange").onclick = doExchange;
 $("free").onclick = () => { S.stars += 1500; sfx.coin(); render(); };
-$("bOdds").onclick = oddsModal; $("bBook").onclick = bookModal; $("bHist").onclick = histModal; $("bHelp").onclick = howModal;
-$("bLang").onclick = () => { SET.lang = SET.lang === "ja" ? "en" : "ja"; saveSet(); render(); if (UI.screen === "title") titleScreen(); };
-$("bSound").onclick = () => { SET.sound = !SET.sound; saveSet(); audioInit(); if (AU.out) AU.out.gain.value = SET.sound ? 0.5 : 0; render(); };
+$("heroRate").onclick = oddsModal;
+function menuModal() {
+  showModal(`<div class="card"><div class="kicker">${T("menu")}</div><h2>${SET.lang === "ja" ? "星喚びの島" : "Hoshiyobi Island"}</h2><nav class="menu inmodal">
+    <button id="mOdds">${T("odds")}</button><button id="mBook">${T("book")}</button><button id="mHist">${T("hist")}</button><button id="mHow">${T("how")}</button>
+    <button id="mSound">${T("sound", { v: SET.sound ? T("on") : T("off") })}</button><button id="mLang">${T("lang")}</button></nav>
+    <div style="margin-top:16px"><button class="btn" data-close>${T("resume")}</button></div></div>`);
+  $("mOdds").onclick = oddsModal; $("mBook").onclick = bookModal; $("mHist").onclick = histModal; $("mHow").onclick = howModal;
+  $("mSound").onclick = () => { SET.sound = !SET.sound; saveSet(); audioInit(); if (AU.out) AU.out.gain.value = SET.sound ? 0.5 : 0; menuModal(); };
+  $("mLang").onclick = () => { SET.lang = SET.lang === "ja" ? "en" : "ja"; saveSet(); render(); menuModal(); };
+}
+$("bMenu").onclick = menuModal;
 $("rotX").onclick = () => { UI.rotX = true; $("rotate").classList.remove("show"); };
-addEventListener("keydown", (ev) => { if ($("modal").classList.contains("show") && (ev.key === "Escape" || ev.key === "Enter")) closeModal(); else if ($("results").classList.contains("show") && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); const s = $("rSkip"); if ([...document.querySelectorAll(".rc:not(.flip)")].length) s.click(); else $("rOk").click(); } });
+addEventListener("keydown", (ev) => { if ($("modal").classList.contains("show") && (ev.key === "Escape" || ev.key === "Enter")) closeModal(); else if (ev.key === "Escape" && UI.screen === "play" && !$("results").classList.contains("show")) menuModal(); else if ($("results").classList.contains("show") && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); const s = $("rSkip"); if ([...document.querySelectorAll(".rc:not(.flip)")].length) s.click(); else $("rOk").click(); } });
 addEventListener("resize", fit);
 $("heroArt").innerHTML = artSVG(PICKUP);
 
