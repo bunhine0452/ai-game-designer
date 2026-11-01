@@ -29,6 +29,7 @@
   .sheet { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:560px; padding:30px 36px; text-align:center; background:#f3e3c3; color:#2a1d12; border:3px solid var(--wood); }
   .sheet h2 { margin:0 0 10px; font:40px var(--disp); } .sheet p { margin:0 0 6px; } .sheet .menu button { color:#6b5440; } .sheet .menu button:hover { color:#2a1d12; }
 </style>
+<script>addEventListener("error", (e) => { document.documentElement.dataset.error = String(e.message || e.error); });   // check.py reports this</script>
 </head>
 <body>
 <div id="stage">
@@ -142,7 +143,7 @@ else if (params.get("shot") === "1") { rng = seeded(7); $("go").click(); for (le
 
 // 8. Frame loop. Draw once now as well: some headless browsers never fire requestAnimationFrame.
 let last = performance.now();
-function frame(now) { const dt = Math.min(0.1, (now - last) / 1000); last = now; draw(dt); ui(); requestAnimationFrame(frame); }
+function frame(now) { const dt = Math.max(0, Math.min(0.1, (now - last) / 1000)); last = now; draw(dt); ui(); requestAnimationFrame(frame); }   // rAF time can precede performance.now()
 draw(0); requestAnimationFrame(frame);
 </script>
 </body>

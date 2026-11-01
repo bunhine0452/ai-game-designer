@@ -8,13 +8,24 @@
   html, body { margin:0; height:100%; overflow:hidden; background:#9cc9e8; font:14px/1.4 system-ui,sans-serif; }
   #hud { position:absolute; left:12px; top:10px; color:#102030; font-weight:700; }
   #nogl { position:absolute; inset:0; display:none; place-items:center; background:#102030; color:#fff; text-align:center; padding:20px; }
+  /* Title and pause sit over the live 3D world (the camera orbits behind the title). Pick the logo
+     face from the setting and colour it with the world's light: no gradient text, no tagline. */
+  #screen { position:absolute; inset:0; display:none; } #screen.show { display:block; }
+  .logo { position:absolute; left:7vw; top:12vh; margin:0; font:700 clamp(48px,9vw,110px)/.95 Georgia,serif; color:#fff8e8; text-shadow:0 3px 0 #2a3a4a,0 0 30px rgba(255,240,200,.35); }
+  .menu { position:absolute; left:7vw; bottom:12vh; display:flex; flex-direction:column; align-items:flex-start; gap:4px; }
+  .menu button { font:600 24px/1.35 Georgia,serif; color:#e8f0f6; background:none; border:0; padding:0 0 0 24px; cursor:pointer; position:relative; text-shadow:0 2px 6px rgba(0,0,0,.5); }
+  .menu button::before { content:"◆"; position:absolute; left:0; font-size:13px; top:50%; transform:translateY(-50%) scale(0); color:#ffd36b; transition:transform .12s; }
+  .menu button:is(:hover,:focus-visible) { color:#fff; outline:none; } .menu button:is(:hover,:focus-visible)::before { transform:translateY(-50%) scale(1); }
+  .pause { position:absolute; inset:0; background:rgba(16,32,48,.55); } .pause .menu { left:50%; top:50%; bottom:auto; transform:translate(-50%,-50%); align-items:center; }
 </style>
 <!-- Pinned three.js build (never an unpinned "latest" URL). This is the prototype's one network dependency. -->
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }</script>
+<script>addEventListener("error", (e) => { document.documentElement.dataset.error = String(e.message || e.error); });   // check.py reports this</script>
 </head>
 <body>
 <div id="hud"></div>
 <div id="nogl">WebGL isn't available here. The logic still runs its self-tests with ?test=1.</div>
+<div id="screen"></div>
 <pre id="selftest" hidden></pre>
 <script type="module">
 import * as THREE from "three";
@@ -45,11 +56,14 @@ ground.position.y = -0.5; scene.add(ground);
 const player = new THREE.Mesh(new THREE.IcosahedronGeometry(0.6, 1), new THREE.MeshToonMaterial({ color: 0xf2a541 }));
 scene.add(player);
 const gemMeshes = S.gems.map((g) => { const m = new THREE.Mesh(new THREE.OctahedronGeometry(0.45), new THREE.MeshToonMaterial({ color: 0x41a6f6 })); scene.add(m); return m; });
+const UI = { scene: "title", orbit: 0 };
 function sync() {
   player.position.set(S.x, 0.6, S.z);
+  document.getElementById("hud").style.visibility = UI.scene === "title" ? "hidden" : "";
   S.gems.forEach((g, i) => { gemMeshes[i].visible = !g.got; gemMeshes[i].position.set(g.x, 1 + Math.sin(S.t * 3 + i) * 0.2, g.z); gemMeshes[i].rotation.y = S.t * 2; });
   const want = new THREE.Vector3(S.x + S.vx * 0.25, 7, S.z + 9 + S.vz * 0.25);      // damped follow with look-ahead
-  camera.position.lerp(want, 0.08); camera.lookAt(S.x, 0.5, S.z);
+  if (UI.scene === "title") { UI.orbit += 0.002; camera.position.set(Math.sin(UI.orbit) * 18, 9, Math.cos(UI.orbit) * 18); camera.lookAt(0, 0, 0); }
+  else { camera.position.lerp(want, 0.08); camera.lookAt(S.x, 0.5, S.z); }
   document.getElementById("hud").textContent = "Gems " + S.got + " / " + S.gems.length;
 }
 function fit() { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); if (renderer) renderer.setSize(innerWidth, innerHeight); }
@@ -57,7 +71,22 @@ if (renderer) { renderer.setPixelRatio(Math.min(2, devicePixelRatio)); document.
 fit(); addEventListener("resize", fit);
 const keys = {};
 addEventListener("keydown", (e) => (keys[e.key] = true)); addEventListener("keyup", (e) => (keys[e.key] = false));
-const input = () => ({ up: keys.w || keys.ArrowUp, down: keys.s || keys.ArrowDown, left: keys.a || keys.ArrowLeft, right: keys.d || keys.ArrowRight });
+const screenEl = document.getElementById("screen");
+function show(html) { screenEl.innerHTML = html; screenEl.classList.add("show"); const f = screenEl.querySelector("button"); if (f) f.focus({ preventScroll: true }); }
+function titleScreen() {
+  UI.scene = "title"; S = fresh();
+  show(`<h1 class="logo">3D prototype</h1><nav class="menu"><button id="go">Begin</button><button id="how">How to play</button></nav>`);
+  document.getElementById("go").onclick = () => { UI.scene = "play"; screenEl.classList.remove("show"); };
+  document.getElementById("how").onclick = () => { show(`<div class="pause"><nav class="menu"><button id="back">WASD or arrows to roll. Collect every gem.</button></nav></div>`); document.getElementById("back").onclick = titleScreen; };
+}
+function pause(on) {
+  UI.scene = on ? "pause" : "play";
+  if (!on) { screenEl.classList.remove("show"); return; }
+  show(`<div class="pause"><nav class="menu"><button id="res">Resume</button><button id="quit">Quit to title</button></nav></div>`);
+  document.getElementById("res").onclick = () => pause(false); document.getElementById("quit").onclick = titleScreen;
+}
+addEventListener("keydown", (e) => { if (e.key === "Escape" && UI.scene !== "title") pause(UI.scene === "play"); });
+const input = () => UI.scene !== "play" ? {} : ({ up: keys.w || keys.ArrowUp, down: keys.s || keys.ArrowDown, left: keys.a || keys.ArrowLeft, right: keys.d || keys.ArrowRight });
 
 function selftest() {
   const out = [], ok = (name, cond, info) => out.push({ name, pass: !!cond, info: info || "" });
@@ -66,18 +95,21 @@ function selftest() {
   S = fresh(); let n = 0;
   while (S.got < S.gems.length && n++ < 20000) { const g = S.gems.find((q) => !q.got); step({ right: g.x > S.x + 0.1, left: g.x < S.x - 0.1, down: g.z > S.z + 0.1, up: g.z < S.z - 0.1 }); }
   ok("bot collects every gem", S.got === S.gems.length, S.got + " gems in " + (n * STEP).toFixed(1) + " s");
+  titleScreen(); ok("title screen is a menu, focused on its first item", document.activeElement === document.getElementById("go"));
+  UI.scene = "play"; S = fresh();
   if (renderer) { sync(); renderer.render(scene, camera); ok("draw calls stay under budget (50)", renderer.info.render.calls <= 50, renderer.info.render.calls + " calls"); }
   else ok("WebGL unavailable: logic tests only", true, "no renderer");
   const pass = out.every((o) => o.pass), el = document.getElementById("selftest");
   el.textContent = JSON.stringify({ game: "3d-template", pass, results: out }, null, 1); el.hidden = false;
   document.title = "SELFTEST " + (pass ? "PASS" : "FAIL"); S = fresh();
 }
+titleScreen();
 const params = new URLSearchParams(location.search);
 if (params.has("test")) selftest();
-if (params.has("shot")) { for (let i = 0; i < 240; i++) step({ right: true, up: true }); camera.position.set(S.x, 7, S.z + 9); }
+if (params.get("shot") === "1") { document.getElementById("go").click(); for (let i = 0; i < 240; i++) step({ right: true, up: true }); camera.position.set(S.x, 7, S.z + 9); }
 let acc = 0, last = performance.now();
 (function frame(now) {
-  acc += Math.min(0.1, (now - last) / 1000); last = now;
+  acc += Math.max(0, Math.min(0.1, (now - last) / 1000)); last = now;   // rAF time can precede performance.now()
   while (acc >= STEP) { step(input()); acc -= STEP; }
   sync(); if (renderer) renderer.render(scene, camera); requestAnimationFrame(frame);
 })(last);

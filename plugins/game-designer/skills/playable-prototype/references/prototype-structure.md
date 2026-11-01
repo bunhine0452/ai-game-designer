@@ -55,6 +55,12 @@
     for the duration of the playback.
 12. **Previews run the real rules on a copy.** `structuredClone(state)`, stub the RNG, play,
     read the outcome, and restore. Then test that every preview equals the real result.
+13. **Clamp the frame delta at both ends.** `requestAnimationFrame` hands you the frame's start
+    time, which can be earlier than the `performance.now()` you stored when the script ran, so the
+    first `dt` can be negative. Garden Guardians stepped its towers backwards by two seconds in
+    headless Chrome; a recoil value left its 0–0.2 range, a negative radius threw inside `render()`
+    every frame and the screenshot came out blank. Use
+    `const dt = Math.max(0, Math.min(0.05, (now - last) / 1000));`.
 
 ## Input and layout
 

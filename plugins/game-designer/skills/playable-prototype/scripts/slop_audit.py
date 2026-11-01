@@ -27,7 +27,7 @@ OVERUSED_FONTS = {
 }
 DESIGNER_COPY = [
     (r"\bno ads\b|\bno paid\b|nothing here can be bought|pay[- ]to[- ]win|no daily chores", "a virtue statement about the design"),
-    (r"\bdemo speed\b|\bdebug\b|\bplaceholder\b", "a developer control or note"),
+    (r"\bdemo speed\b|\bdebug\b|\bplaceholder\b|^v\d+\.\d+(?:\.\d+)?$|\bbuild \d{2,}", "a developer control or note (or a version stamp)"),
     (r"showcase session|designed with|from the (?:design|one-page|economy|beat)|cost[- ]curve|greybox|\bv\d\b", "provenance meant for the designer"),
     (r"\d+(?:\.\d+)?\s*[×x*]\s*\d+(?:\.\d+)?\s*\^|\^\(", "a formula"),
     (r"\b(?:takes|lasts) \d+(?:\.\d+)? ?min of\b|at 1×", "a pacing number from the spreadsheet"),
@@ -144,7 +144,8 @@ def audit(src):
     if slogans:
         flag("WARN", "tricolon-slogan", "Three-beat slogan ('Five planets. Exponential rigs. One signal.'). It reads "
              "as ad copy. Say one concrete thing the player will do, or show it.", slogans)
-    emoji = [t for t in copy if EMOJI.search(t)]
+    body_text = TAG.sub(" ", re.sub(r"<(script|style)\b.*?</\1>", " ", src, flags=re.S | re.I))
+    emoji = [t for t in copy if EMOJI.search(t)] + [m for m in EMOJI.findall(body_text)]
     if len(emoji) > 2:
         flag("WARN", "emoji-icons", f"{len(emoji)} strings use emoji as icons. Draw the icon in the game's style.", emoji)
     bilingual = [t for t in copy if CJK.search(t) and len(LATIN_WORD.findall(t)) >= 2 and re.search(r"[·/|]", t)]
@@ -152,6 +153,13 @@ def audit(src):
         flag("WARN", "bilingual-labels", "Labels that carry two languages at once. Show the active language only; "
              "the language switch is in the menu.", bilingual)
     static = re.sub(r"<script\b.*?</script>", " ", src, flags=re.S | re.I)
+    # a row of 4+ icon-only buttons (empty, a glyph or an inline svg) is an app toolbar
+    icon_btn = r"<button\b[^>]*>\s*(?:<svg\b.*?</svg>|[^<\w]{0,3}|\?)\s*</button>"
+    rows = [len(re.findall(icon_btn, m.group(0), re.S)) for m in re.finditer(rf"(?:{icon_btn}\s*){{4,}}", static, re.S)
+            if not re.search("[▲▼◀▶←↑→↓]", m.group(0))]   # a touch d-pad is a control, not a toolbar
+    if rows:
+        flag("WARN", "icon-row", f"A row of {max(rows)} icon-only buttons: an app toolbar. Put sound, language, speed and help "
+             "in a pause menu behind one menu button plus Esc; keep only the control players use every minute.")
     kbd = max([len(re.findall(r"<kbd\b", static, re.I))]
               + [len(re.findall(r"<kbd\b", t, re.I)) for t in js_strings("\n".join(blocks(src, "script")))])
     if kbd >= 6:
@@ -203,12 +211,12 @@ def collect(paths):
         if os.path.isfile(p):
             found.append(p)
             continue
-        if os.path.isfile(os.path.join(p, "index.html")):
-            found.append(os.path.join(p, "index.html"))
         for d in sorted(os.listdir(p)):
-            f = os.path.join(p, d, "index.html")
-            if os.path.isfile(f):
-                found.append(f)
+            f = os.path.join(p, d)
+            if d.endswith(".html") and os.path.isfile(f):
+                found.append(f)   # pages directly in the folder (index.html, templates)
+            elif os.path.isfile(os.path.join(f, "index.html")):
+                found.append(os.path.join(f, "index.html"))
     return found
 
 
@@ -216,6 +224,7 @@ def selftest():
     bad = """<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700&family=Outfit">
 <style>.k{text-transform:uppercase;letter-spacing:.2em}.t{background-clip:text}.e{text-transform:uppercase;letter-spacing:.3em}
 .p{backdrop-filter:blur(8px)}</style><h1>Tidewalk</h1><p>Every card moves. Raise the tide. Drain it.</p>
+<p>v0.1</p><div><button>⏸</button><button>⚙</button><button>🔊</button><button>?</button></div>
 <style>.how{display:grid;grid-template-columns:1fr 1fr}.how div{border-radius:16px;background:#222}</style>
 <script>const a = "Chapter 2 · Glass Dunes · 1 core · Output ×2 · 49 min · demo"; const b = `No ads, no paid speed-ups.`;
 const d = "This island is a testament to wind and patience."; const e = "<button>Set out →</button>";
@@ -234,8 +243,10 @@ const c = "cost 200 × 1.18^(L-1) · from the economy design · v3 · x · y";</
         ("finds designer copy", "designer-copy" in codes),
         ("finds tricolon slogan", "tricolon-slogan" in codes),
         ("finds stock AI phrasing", "ai-phrasing" in codes),
+        ("finds a version stamp on screen", any("v0.1" in e for f in rb["flags"] for e in f["examples"])),
         ("finds call-to-action arrows", "cta-arrow" in codes),
         ("finds card grids", "card-grid" in codes),
+        ("finds icon-button rows", "icon-row" in codes),
         ("good page passes", not rg["fail"] and not rg["flags"]),
         ("self-test lines are ignored", rg["middots"] == 0),
     ]
