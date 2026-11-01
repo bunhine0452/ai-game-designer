@@ -26,6 +26,9 @@ team will actually read, and reviews that catch dark patterns before players or 
   outlier finder. They need only Python 3; matplotlib is optional.
 - **Covers every genre.** 26 playbooks, from platformers to MMOs and from idle games to serious
   games, plus a method for designing hybrids.
+- **Doesn't look generated.** Prototypes and documents are checked against the tells that make
+  AI-made work read as "AI slop": landing-page title screens, app chrome, designer notes on screen
+  and brochure prose (`slop_audit.py`, `doc_lint.py`, and a cited guide to why it happens).
 - **Answers in your language.** It detects the language you write in, answers in it, and
   shows each technical term with the English term on first use, e.g. `관심 곡선 (Interest Curve)`.
   A 5-language glossary ships with it.
@@ -45,8 +48,8 @@ team will actually read, and reviews that catch dark patterns before players or 
 | **`fun-curve`** | Designs and critiques interest curves, flow and pacing for an encounter, level, run or whole game. Flags missing hooks, flat zones, peaks without relief, early climaxes and peaks that don't escalate. | `fun_curve.py`, pacing models, game-feel and playtest guides, evidence on what players enjoy |
 | **`genre-design`** | Genre playbooks: core loop, signature mechanics, pacing shape, progression, balancing levers, failure modes, reference games and *why* they work, and the talks behind them. | 26 playbooks plus a hybrid-genre method |
 | **`balance-economy`** | XP tables, combat math (TTK, DPS, armor), cost curves, faucets and sinks, inflation, drop rates, pity, and the 2026 loot-box legal landscape. | `progression_curve.py`, `economy_sim.py`, `cost_curve.py` |
-| **`gdd-art-direction`** | One-page designs, living GDDs, feature specs, asset lists with scope estimates, art and audio style guides, readability and silhouette rules, accessibility checklists, and pixel-art craft: critique, hue-shifted palette ramps, and audits and repairs of AI-made pixel art. | 5 templates, pixel-art craft and 3D direction guides, accessibility (GAG/XAG/APX) guide, `pixel_audit.py`, `palette_ramp.py` |
-| **`playable-prototype`** | Turns design documents into a single-file browser prototype whose numbers come straight from the docs, with procedural art and sound, self-tests (`?test=1`), bots that play it start to finish, and screenshots. | 2D, pixel-art and three.js templates, `check.py` runner, 8 live examples |
+| **`gdd-art-direction`** | One-page designs, living GDDs, feature specs, asset lists with scope estimates, art and audio style guides, readability and silhouette rules, accessibility checklists, and pixel-art craft: critique, hue-shifted palette ramps, and audits and repairs of AI-made pixel art. | 5 templates, pixel-art craft and 3D direction guides, accessibility (GAG/XAG/APX) guide, `pixel_audit.py`, `palette_ramp.py`, `doc_lint.py` |
+| **`playable-prototype`** | Turns design documents into a single-file browser prototype whose numbers come straight from the docs, with procedural art and sound, self-tests (`?test=1`), bots that play it start to finish, and screenshots. | 2D, pixel-art and three.js templates, `check.py` runner, `slop_audit.py` and the anti-slop guide, 8 live examples |
 | **`design-review`** | Structured critique of concepts, specs, builds or playtest notes, with prioritized issues, evidence and specific fixes, plus a **mandatory ethics pass** for dark patterns. | 12 review lenses, fun diagnosis (8 drivers), P0–P3 rubric, dark-pattern taxonomy |
 
 ## See it work
@@ -78,6 +81,39 @@ and flags undercosted and overcosted cards.
 
 <p align="center"><img src="docs/images/cost-curve.png" width="60%" alt="Card cost curve with outliers"></p>
 
+**Make a prototype stop looking AI-made.** `/game-designer:polish` took a deliberately generic
+first draft (left: a landing-page title with a gradient headline, a tagline, "Start playing →",
+an emoji toolbar and "No ads · 12 min at 1x" on screen) and rebuilt only its presentation: a
+quarterboard sign by the lighthouse with a menu of verbs, and a bay of caged lamps with a paper
+tally. `slop_audit.py`: 4 FAIL and 6 WARN before, none after; the rules did not change.
+([before](plugins/game-designer/skills/playable-prototype/examples/polish/before.html) ·
+[after](plugins/game-designer/skills/playable-prototype/examples/polish/after.html) ·
+[why it looks generated](plugins/game-designer/skills/playable-prototype/references/anti-slop.md))
+
+<p align="center"><img src="docs/images/examples/polish-before-after.png" width="100%" alt="Before: a generic landing-page title. After: a wooden sign by a lighthouse with a game menu, and the play screen with lit lamps in a bay"></p>
+
+**From a one-page design to a game, unattended.** Given only a 20-line one-pager it had never seen,
+`/game-designer:prototype` built *Moth & Lantern*: a night-market title with lanterns on strings and
+a festival banner, three nights of play with every number copied from the doc, 33 self-tests and a
+clean `slop_audit.py`. One test still fails on purpose: the anti-fun screen found that the oil
+economy can strand a player for up to 175 s, a flaw in the design itself, and the report says so
+instead of hiding it. ([one-pager](plugins/game-designer/skills/playable-prototype/examples/from-one-pager/one-pager.md) ·
+[game](plugins/game-designer/skills/playable-prototype/examples/from-one-pager/moth-lantern.html) ·
+[report](plugins/game-designer/skills/playable-prototype/examples/from-one-pager/report.md))
+
+<p align="center"><img src="docs/images/examples/moth-lantern.png" width="100%" alt="Moth & Lantern: a red festival banner title over a night market, and the play screen with lanterns, moths and stalls"></p>
+
+**Same request, with and without the plugin.** Two fresh sessions of the same model got the same
+prompt: "Make the title screen and pause menu for my browser puzzle game *Tidewatch*, where you keep
+a storm lighthouse burning through the night." Without the plugin (left) the result is competent but
+carries the generated tells: a spaced-caps kicker, a tagline, a key cheat sheet joined by middle dots,
+and "v0.1" in the corner (`slop_audit.py`: 1 fail, 3 warnings). With it (right) the lighthouse beam
+lights the title, the menu speaks in the keeper's voice ("Light the lamp", "Notice to keepers"), and
+none of those tells remain (0 fails, 1 warning). One run each, so treat it as an illustration rather
+than a benchmark.
+
+<p align="center"><img src="docs/images/examples/with-without-plugin.png" width="100%" alt="Left, without the plugin: a serif title with a small-caps kicker, a tagline and a key cheat sheet. Right, with the plugin: the lighthouse beam lights the title and the menu reads Light the lamp, Notice to keepers"></p>
+
 ## Play the games
 
 Eight original browser games built from the showcase design documents, with one game per session,
@@ -85,11 +121,13 @@ agent and language: six 2D games, a **three.js 3D glider** and a **pixel-art puz
 single HTML file with no install (the 3D one loads a pinned three.js build). Every number comes
 from the design docs, and each game ships self-tests (open it with `?test=1`): the 3D game's
 autopilot flies all eight deliveries inside their target times, and the pixel game's solver proves
-every room.
+every room. They are also held to a presentation bar: each title is a logo set in its world with a
+game menu, the HUD is one menu button plus Esc, and `slop_audit.py` finds none of the tells that
+make generated games look generated ([why and how](plugins/game-designer/skills/playable-prototype/references/anti-slop.md)).
 
 **▶ [Open the arcade](https://bunhine0452.github.io/ai-game-designer/games/)** · watch the bots play: [Kite Post autopilot](https://bunhine0452.github.io/ai-game-designer/games/kite-post/?autopilot=1&speed=2) · [Dot Gardener solver](https://bunhine0452.github.io/ai-game-designer/games/dot-gardener/?autoplay=1)
 
-<p align="center"><img src="docs/images/play/kite-post.gif" width="49%" alt="Kite Post: the autopilot circles an updraft and drops a letter on the lighthouse isle"> <img src="docs/images/play/dot-gardener.gif" width="49%" alt="Dot Gardener: the solver grows vine bridges and the room blooms"></p>
+<p align="center"><img src="docs/images/play/kite-post.gif" width="49%" alt="Kite Post: the autopilot delivers to the lighthouse, the bakery and the bell tower, riding updrafts between sky islands"> <img src="docs/images/play/dot-gardener.gif" width="49%" alt="Dot Gardener: the solver grows vine bridges and the room blooms"></p>
 
 <table>
 <tr><td align="center" width="25%"><a href="https://bunhine0452.github.io/ai-game-designer/games/kite-post/"><img src="games/screenshots/kite-post.png" width="200" alt="Kite Post"></a><br><sub><b>Kite Post</b> · 3D</sub></td><td align="center" width="25%"><a href="https://bunhine0452.github.io/ai-game-designer/games/dot-gardener/"><img src="games/screenshots/dot-gardener.png" width="200" alt="Dot Gardener"></a><br><sub><b>Dot Gardener</b> · pixel art</sub></td><td align="center" width="25%"><a href="https://bunhine0452.github.io/ai-game-designer/games/tidecaller/"><img src="games/screenshots/tidecaller.png" width="200" alt="Tidecaller"></a><br><sub><b>Tidecaller</b></sub></td><td align="center" width="25%"><a href="https://bunhine0452.github.io/ai-game-designer/games/monster-farm/"><img src="games/screenshots/monster-farm.png" width="200" alt="Monster Farm"></a><br><sub><b>Monster Farm</b></sub></td></tr>
@@ -165,6 +203,7 @@ and two specialist subagents:
 | `/game-designer:balance-check <file>` | Picks and runs the right simulator (economy, cost curve, pacing, XP), then proposes and re-tests the smallest fixes |
 | `/game-designer:ship-check <doc>` | A pre-release review: pacing, onboarding, accessibility, monetization ethics and scope, ending in a go or no-go verdict |
 | `/game-designer:prototype <doc>` | A tested, playable browser prototype built from a design document |
+| `/game-designer:polish <prototype>` | Takes a prototype that "looks AI-made" and fixes its title, HUD, copy and type from the game's own world, with audit counts and screenshots before and after |
 
 | Agent | Use it for |
 |---|---|
@@ -225,8 +264,10 @@ It also understands Japanese, Chinese and Spanish (e.g. 「ホラーの緩急を
 | `plugins/game-designer/skills/balance-economy/scripts/export_engine.py` | a final design table (CSV/JSON) | Godot Resource + loader, Unity row + ScriptableObject, Unreal USTRUCT + DataTable CSV, typed JSON |
 | `plugins/game-designer/skills/design-review/scripts/playtest_report.py` | playtest event log CSV | funnel, deaths per level, drop-off, quit clusters, close vs. one-sided contests, exploration, free-choice play, A/B comparisons with a sign test, questionnaire means, flags |
 | `plugins/game-designer/skills/gdd-art-direction/scripts/pixel_audit.py` | sprite, screenshot or AI image (PNG; JPEG with Pillow) | grid and scale, mixels, off-palette and near-duplicate colours, stray pixels, value range, flags with fixes; `fix` writes a clean native-size PNG snapped to the grid and palette |
+| `plugins/game-designer/skills/gdd-art-direction/scripts/doc_lint.py` | design documents (Markdown or text; English, Korean, Japanese, Chinese, Spanish) | brochure language ("immersive", "unique blend", "endless replayability"), feelings with no playtest measure, vague quantities, em-dash and bold overuse, each with the question that turns it into a decision |
 | `plugins/game-designer/skills/gdd-art-direction/scripts/palette_ramp.py` | a base colour, or a palette (hex list, .hex/.gpl, PNG) | hue-shifted ramps with even OKLab steps (hex, .gpl, swatch PNG); palette check for straight ramps, uneven steps, near-duplicates and eye-burning colours |
-| `plugins/game-designer/skills/playable-prototype/scripts/check.py` | prototype folders or HTML files | self-test results per game, screenshots (headless Chrome) |
+| `plugins/game-designer/skills/playable-prototype/scripts/check.py` | prototype folders or HTML files | self-test results per game, runtime errors raised while the screenshot state runs, game and title screenshots (headless Chrome) and a contact sheet of all of them (`--sheet`), a one-line AI-look summary |
+| `plugins/game-designer/skills/playable-prototype/scripts/play.py` | a prototype and a list of steps (`click`, `key`, `wait`, `shot`, `frames`, `expect`) | a real-input play-through in headless Chrome (DevTools protocol, standard library only): screenshots, GIF frames, assertions, and any page errors |
 | `plugins/game-designer/skills/playable-prototype/scripts/slop_audit.py` | prototype folders or HTML files | the tells that make a prototype look AI-generated (landing-page title, designer notes on screen, middle-dot chains, model phrasing, stock fonts, gradient text, glass panels, card grids, arrow CTAs, glow and bounce everywhere, system emoji), each with a fix |
 
 All scripts use only the Python 3 standard library. When matplotlib isn't installed they
@@ -264,8 +305,8 @@ with engine or production plugins. See the competitive scan in
 - Codex and Antigravity both discovered all six skills from a project's `.agents/skills` folder.
 - Every script runs against the bundled examples (with and without matplotlib).
 - All eight games pass their self-tests locally and on GitHub Pages (`plugins/game-designer/skills/playable-prototype/scripts/check.py games/`).
-- `plugins/game-designer/evals/`: 21 trigger-and-language cases (3 per skill: English, Korean, and Japanese, Chinese or
-  Spanish), run with `claude plugin eval plugins/game-designer`. In the v1.0.0 run (Sonnet, 1 run per case), the right
+- `plugins/game-designer/evals/`: 29 cases: 21 trigger-and-language cases (3 per skill: English, Korean, and Japanese,
+  Chinese or Spanish) plus 8 behaviour and natural-phrasing cases, run with `claude plugin eval plugins/game-designer`. In the v1.0.0 run (Sonnet, 1 run per case), the right
   skill fired 18/18, the answer was in the user's language 18/18, answers were judged useful 18/18,
   and terms were localized with the English in parentheses 12/12.
 - **With vs. without the plugin** (v1.5.0, all 21 cases, Sonnet, 1 run per arm, Haiku judge):
@@ -274,6 +315,15 @@ with engine or production plugins. See the competitive scan in
   concrete answers: 21/21 in both arms, so this grader doesn't separate them; the difference shows
   in language handling and in the exact numbers the scripts compute. The three `playable-prototype`
   cases added in v1.3.0 passed every grader, and the router cases still pass after adding its new route.
+- **v1.11.0** (29 cases, 1 run each, re-run 3 times where a case had failed once): all 29 pass. The
+  new cases test behaviour, not only triggers: "it looks AI-made" (English and Korean), a brochure
+  pitch to tighten, and five natural-phrasing prompts. Three of them first failed because the skill
+  never fired (0.00–0.50); description fixes brought each to 1.00, and `design-review-en` went from
+  2/3 to 3/3 after "review first, questions last". With vs. without the plugin on the new behaviour
+  cases: the brochure pitch scores 1.00 vs. 0.50; the two "looks AI-made" cases score the same in
+  both arms (Δ 0), because their prompts name the tells themselves. The plugin's anti-slop value
+  shows when it builds or polishes a game, where nobody lists the tells for it (see the `/polish`
+  before and after above).
 
 ## What it runs, sends, and fetches
 

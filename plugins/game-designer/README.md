@@ -12,12 +12,13 @@ English and more), with the English term in parentheses the first time a concept
 | `balance-economy` | XP and progression curves, combat math, cost curves, faucets and sinks, drop rates, and exact gacha and pity math, with simulators. |
 | `gdd-art-direction` | One-page designs, GDDs, feature specs, asset lists, art and audio direction, accessibility checklists. |
 | `design-review` | Structured critiques of concepts, specs, builds and playtest notes, a fun diagnosis across eight drivers, and an ethics pass for dark patterns. |
-| `playable-prototype` | Turns design documents into single-file browser prototypes with self-tests, bots and screenshots. |
+| `playable-prototype` | Turns design documents into single-file browser prototypes with self-tests, bots and screenshots, and checks they don't look AI-generated. |
 
 ## Commands (Claude Code)
 
 `/game-designer:new-game <idea>`, `/game-designer:balance-check <file>`,
-`/game-designer:ship-check <doc>` and `/game-designer:prototype <doc>` chain the skills into
+`/game-designer:ship-check <doc>`, `/game-designer:prototype <doc>` and
+`/game-designer:polish <prototype>` chain the skills into
 common workflows. The `design-critic` and `economy-auditor` subagents give an independent review
 and exact simulator numbers.
 

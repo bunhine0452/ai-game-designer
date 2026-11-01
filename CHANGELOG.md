@@ -4,7 +4,7 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.11.0] - 2026-11-01
 
 ### Added
 - **Not looking AI-generated** (playable-prototype): `references/anti-slop.md` diagnoses why all
@@ -17,6 +17,44 @@ All notable changes to this project are documented here. The format follows
 - **`slop_audit.py`** (playable-prototype): a static check for those tells, with a fix per
   flag and a `selftest`. Standard library only.
 - Source D37 (diegetic and non-diegetic UI).
+- **CI** (`.github/workflows/checks.yml`): every push runs the script self-tests, every script on
+  its bundled examples, `slop_audit.py` on the games and templates, `doc_lint.py` on the skill
+  docs, and `check.py --title` on all games and templates in headless Chrome (screenshots kept as
+  an artifact).
+- **`/game-designer:polish`** command: takes an existing prototype that looks AI-made, measures it
+  (`slop_audit.py`, `check.py --title --sheet`), fixes the title, HUD, copy and type one screen at a
+  time from the game's world, plays it through, and reports before and after. Tested end to end on a
+  deliberately generic fixture: 4 FAIL and 6 WARN before, none after, self-tests unchanged; the
+  pair is kept as `playable-prototype/examples/polish/` with an image in the README. The command sets
+  `disable-model-invocation: true`: while the model could see it, it competed with the
+  `playable-prototype` skill and "it looks AI-made" questions fired nothing (0/3; 3/3 after).
+- End-to-end example `playable-prototype/examples/from-one-pager/`: `/game-designer:prototype` built
+  *Moth & Lantern* unattended from a new 20-line one-pager, with a clean `slop_audit.py` and 32 of 33
+  self-tests; the anti-fun screen's failure is a genuine flaw in the design's oil economy, reported
+  rather than hidden.
+- A with/without comparison in the README: the same title-screen request to two fresh sessions of
+  the same model. Without the plugin: a spaced-caps kicker, a tagline, a key cheat sheet with middle
+  dots and "v0.1" (1 fail, 3 warnings); with it: the lighthouse beam lights the title and the menu
+  speaks in the keeper's voice (0 fails, 1 warning). One run each.
+- **`play.py`** (playable-prototype): a real-input play-through in headless Chrome over the DevTools
+  protocol with a minimal standard-library WebSocket client. Steps: `click`, `move`, `key`, `down`,
+  `up`, `type`, `wait`, `shot`, `frames` (for GIFs), `expect` (a JavaScript assertion); fails on any
+  page error. Both end-to-end runs had asked for it. The Kite Post GIF in the README is re-recorded
+  with it (the old one showed retired copy).
+- `design-critic` agent: flags untestable brochure claims and builds that read as generated.
+- **`doc_lint.py`** (gdd-art-direction): flags brochure language in design documents ("immersive",
+  "unique blend", "endless replayability", 몰입감·독특한 조합·무궁무진), feelings with no playtest
+  measure, vague quantities, and em-dash and bold overuse (patterns in all five answer languages:
+  English, Korean, Japanese, Chinese, Spanish), each with the question that turns it
+  into a decision. Writing rule 8 in `design-docs.md` ("write claims a playtest can falsify") and
+  workflow step 8 in `gdd-art-direction`. The showcase documents have no brochure or feeling flags. `gdd-art-direction` now
+  also triggers when a pitch or doc "reads like marketing copy"; new eval case
+  `gdd-art-direction-docslop-en` went from 0.00 (skill not fired) to 1.00. One unfalsifiable line
+  in `fun-curve/references/game-feel.md` now carries its playtest question.
+- Five natural-phrasing eval cases (no jargon, as people actually ask): `fun-curve-natural-en`,
+  `balance-economy-natural-ko`, `design-review-natural-en`, `game-design-natural-en`,
+  `genre-design-natural-ja`. "Be brutally honest: is this idea any good?" did not fire
+  `design-review` (0.50); its description now covers honest opinions on an idea (1.00).
 
 ### Changed
 - `playable-prototype`: the output contract asks for a title screen with the logo in the world
@@ -37,9 +75,40 @@ All notable changes to this project are documented here. The format follows
   first Garden Guardians fix made one), web motion and arrow calls to action, the HUD behind
   the title, and model phrasing in flavour text. `slop_audit.py` gained `ai-phrasing`,
   `cta-arrow`, `card-grid`, `side-stripe`, `one-radius`, `glow-everywhere` and `bouncy-easing`.
+  Later: `icon-row` (four or more icon-only buttons in a row, excluding touch d-pads) and emoji
+  found anywhere in the page text, not only in prose; on-screen version stamps ("v0.1") count as
+  developer notes. `anti-slop.md` records which four tells a strong model still produces unaided
+  (kicker, tagline, key cheat sheet with middle dots, version stamp).
 - Games: manuals as two-column pages, summaries as ledgers, Stardust Mine's migration dialog as a
   cargo manifest, Kite Post's results as an album page, Garden Guardians' menu as plant markers
   with the HUD hidden on the title, no arrow buttons, no side-stripe callout in Low Tide.
+- `check.py` fails a prototype whose screenshot state throws (pages record uncaught errors as
+  `<html data-error>`; every game and template now has the one-line hook), saves title screenshots
+  with `--title`, and prints a one-line `slop_audit.py` summary. The hook caught a real bug:
+  the first `requestAnimationFrame` time can precede `performance.now()`, so Garden Guardians'
+  first `dt` was -2 s, a recoil value left its range and `render()` threw on every frame (the
+  blank screenshot). All games and templates clamp `dt` to `[0, max]`; lesson 13 in
+  `prototype-structure.md`.
+- `check.py --sheet` writes one contact sheet of every game and title screenshot (standard library
+  PNG reader and writer), and `--title` fails a page whose title screenshot is identical to its game
+  screenshot. The sheet's first use found Kite Post ignoring `?shot=title`; fixed.
+- The pixel and 3D templates gained title screens and pause menus (a bitmap-font logo with a
+  palette-only test; a 3D orbit camera behind the title).
+- Hoshiyobi Island: creatures get a hand-inked outline (heavier on the shadow side) and a faint
+  print grain; summon and dialog buttons are talisman slips; the Thorn Golem SSR is redrawn as a
+  boulder giant with a moss cap, bramble and shoulder flower. Monster Farm's three monsters get
+  their own expressions (calm, grin, dot eyes) and inked fills.
+- Low Tide: the player is a keeper's apprentice in a yellow oilskin and sou'wester with a lantern
+  in hand (it was a grey circle); floor slabs vary in tone instead of a strict checkerboard.
+- Fixed in a real-browser playtest: Monster Farm's pause letter was wiped by the per-frame modal
+  check (two self-tests added); Garden Guardians' pause signs overlapped Resume. Monster Farm's title-screen
+  "How to play" and "Credits" letters opened underneath the title layer (pre-existing; a self-test
+  now checks the layering). Stardust Mine's dialog buttons are stamped metal keys. A real-input smoke
+  play of all eight games with `play.py` found Garden Guardians' title menu without keyboard focus
+  (Enter did nothing); fixed, with a self-test.
+- `playable-prototype` now also triggers when a prototype "looks AI-made" or generic; new eval
+  cases `playable-prototype-antislop-en` and `-ko` (the English case went from 0.25, skill not
+  fired, to 1.00). The style-guide template asks for UI material, typefaces and the title screen.
 - The arcade page is a shelf of game boxes: each cover sets the title in its own game's face and
   colour, with no eyebrow labels, monospace meta, numbered columns or emoji ticks.
 
