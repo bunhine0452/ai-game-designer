@@ -36,7 +36,7 @@ Precise games feel fair when they quietly forgive near-misses:
 - **Halved gravity at the apex** while jump is held, for finer air control.
 - **Corner correction**: nudge the player around a corner they barely clip.
 
-Make them invisible and consistent. Players should feel skilled, not helped.
+Make them invisible and consistent. The test: after a close jump, ask "did the game help you?"; players should credit their own skill and not notice the assist.
 
 ## Juice: feedback layering
 

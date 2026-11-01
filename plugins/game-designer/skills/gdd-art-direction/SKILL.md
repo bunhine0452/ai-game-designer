@@ -1,12 +1,12 @@
 ---
 name: gdd-art-direction
-description: Writes game design documents and art and audio direction for any genre: one-page designs, living GDDs, feature specs, asset lists with scope estimates, and art or audio style guides with visual pillars, shape language, color scripts, silhouette and readability tests, UI/HUD clarity and accessibility checklists (Game Accessibility Guidelines, Xbox Accessibility Guidelines). Use when the user asks for a GDD, design doc, one-pager, feature spec, asset list, scope estimate, art bible, style guide, art or audio direction or accessibility review. Covers 3D (low poly, toon, PBR) and pixel art, including pixel-art critique, palette ramps and auditing or cleaning up AI-generated pixel art. Also triggers on 기획서, 원페이지, 기능 명세서, 에셋 리스트, 아트 디렉션, 스타일 가이드, 접근성, 픽셀아트, 도트; 企画書, 仕様書, アセットリスト, アートディレクション, アクセシビリティ, ドット絵; 策划案, 设计文档, 美术风格, 资源清单, 无障碍, 像素画; documento de diseño, guía de estilo, accesibilidad, pixel art.
+description: Writes game design documents and art and audio direction for any genre: one-page designs, living GDDs, feature specs, asset lists with scope estimates, and art or audio style guides with visual pillars, shape language, color scripts, silhouette and readability tests, UI/HUD clarity and accessibility checklists (Game Accessibility Guidelines, Xbox Accessibility Guidelines). Use when the user asks for a GDD, design doc, one-pager, pitch, feature spec, asset list, scope estimate, art bible, style guide, art or audio direction or accessibility review, or wants a pitch or doc tightened or rewritten because it reads like marketing copy. Covers 3D (low poly, toon, PBR) and pixel art, including pixel-art critique, palette ramps and auditing or cleaning up AI-generated pixel art. Also triggers on 기획서, 원페이지, 피치 다듬기, 기능 명세서, 에셋 리스트, 아트 디렉션, 스타일 가이드, 접근성, 픽셀아트, 도트; 企画書, 仕様書, アセットリスト, アートディレクション, アクセシビリティ, ドット絵; 策划案, 设计文档, 美术风格, 资源清单, 无障碍, 像素画; documento de diseño, guía de estilo, accesibilidad, pixel art.
 argument-hint: "[one-pager | gdd | spec | style guide | accessibility] [topic]"
 license: MIT
 compatibility: Any agent that reads SKILL.md folders (Claude Code, Claude apps, Codex, Antigravity, Cursor, Copilot). Scripts need Python 3; matplotlib and Pillow optional.
 metadata:
   author: bunhine0452
-  version: "1.10.0"
+  version: "1.11.0"
   repository: https://github.com/bunhine0452/ai-game-designer
 ---
 
@@ -60,6 +60,9 @@ in production, and the **style guide** once a visual target exists.
    checks from `references/accessibility.md`.
 7. **Make it maintainable:** add an owner, last-updated date, status per section
    (draft/agreed/built), and a change log.
+8. **Strip the brochure.** Run `scripts/doc_lint.py` on the draft. Replace every "immersive",
+   "engaging", "unique blend", "endless replayability" or "players will feel…" with the decision
+   or the playtest measure behind it (`references/design-docs.md`, rule 8).
 
 ## Art direction essentials (detail in `references/art-direction.md`)
 
@@ -104,6 +107,8 @@ critical audio cue with a visual one (accessibility).
 - Headings and tables over prose; no section longer than a screen without a visual.
 - Every number has a unit and a source (target, measured, or placeholder).
 - Mark assumptions clearly. Never invent market data or sales figures.
+- Plain, testable prose: no praise adjectives, no feelings without a measure, bold only for the
+  decision readers must not miss.
 - Originality: reference games are for *what to learn*. Don't copy another game's assets,
   names or distinctive designs into the user's documents.
 
@@ -121,6 +126,7 @@ critical audio cue with a visual one (accessibility).
 - `references/pixel-art-direction.md`: integer-scaled canvas, projection, outline/AA/dither policy, palette ramps, animation frames and timing, tiles and bitmap fonts, scope math, checks.
 - `references/pixel-art-craft.md`: the craft theory (clusters, lines, banding, light and form, anti-aliasing and sel-out, hue-shifted ramps, dithering, texture, tiles, animation, AI-generated art) and the defect checklist.
 - `scripts/pixel_audit.py` (audit, fix, selftest) and `scripts/palette_ramp.py` (ramp, check, selftest): Python 3 standard library; Pillow speeds up reading.
+- `scripts/doc_lint.py` (files, selftest): brochure language, unfalsifiable feeling claims, vague quantities, em-dash and bold overuse, in English, Korean, Japanese, Chinese and Spanish.
 - `references/3d-art-direction.md`: choosing a finishable 3D style, polygon/texel/draw-call budgets, player metrics, camera rules, landmarks and wayfinding, color scripts.
 - `references/templates/`: one-page design, full GDD, feature spec, asset list (CSV), style guide.
 - `examples/one-page-gdd-example.md`: a complete one-pager for an original concept.

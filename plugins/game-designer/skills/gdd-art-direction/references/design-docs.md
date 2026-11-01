@@ -32,6 +32,22 @@ He later applied the format to SimCity's simulation systems.
    playtest, with documents recording what the prototypes taught.
 7. **Short shelf life is fine.** Delete or archive pages for cut features. Stale docs are
    worse than no docs.
+<!-- doc-lint: off -->
+8. **Write claims a playtest can falsify.** Generated design docs drift into brochure copy:
+   "an immersive, captivating world with endless replayability", "players will feel a sense of
+   wonder". Nobody can build or test that. Turn each into a decision and a measure:
+
+   | Brochure | Decision a team can build and test |
+   |---|---|
+   | immersive, engaging | "Each turn asks one tide decision; median decision time 3–6 s" |
+   | unique blend of X and Y | "Unlike X, placing a helper changes the soil for three days" |
+   | rich lore, vibrant world | "Every island has one landmark visible from the last one" |
+   | endless replayability | "A full run sees 40% of the 24 cards; 6 runs to see all bosses" |
+   | players will feel tense | "7 of 10 testers hold their breath at the drop (observer note)" |
+
+   Model-written text also over-uses em dashes, bold and "not just X but Y" [F1][F2].
+   `scripts/doc_lint.py` flags all of these.
+<!-- doc-lint: on -->
 
 ## Feature spec essentials
 
@@ -53,4 +69,6 @@ acceptance criteria (testable), dependencies, and open questions. See
 - [D3] Fullerton (2018), *Game Design Workshop* (4th ed.).
 - [B16] Cleveland (2019): pillars in Subnautica. · [B27] Johanas (2024): core pillars in Hi-Fi Rush.
 - [B21] Dallas (2018): many small prototypes in Edith Finch.
+- [F1] Pangram Labs, *9 Signs of AI Writing* (measured rates of model phrasing); [F2] Wikipedia,
+  *Signs of AI writing* (puffery, negative parallelism).
 - Full bibliography: `research/SOURCES.md` in the repository.

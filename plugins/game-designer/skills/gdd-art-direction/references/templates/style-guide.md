@@ -36,7 +36,11 @@ Modularity, landmark rules (one landmark per area visible from entrances), light
 Size and brightness scale with consequence; telegraph colors; screen-shake/flash limits + accessibility toggle
 
 ## 9. UI / HUD
-Grid, type scale (min sizes per platform), icon style, states (hover/pressed/disabled/selected/error), contrast ≥ 4.5:1 for text
+- Material: what the UI is made of in this world (paper, wood, lacquer, riveted metal, chalk), and which HUD elements are diegetic
+- Type: display face and UI face, each with the reason it belongs to the setting (era, craft, culture); numerals checked; no default web picks
+- Title screen: how the logo sits in the world (painted, carved, stencilled, reflected) and the menu's verbs and cursor
+- Grid, type scale (min sizes per platform), icon style (one stroke weight, drawn not emoji), states (hover/pressed/disabled/selected/error), contrast ≥ 4.5:1 for text
+- Don't: landing-page title, icon-button rows, glass panels, gradient text, designer notes on screen (`playable-prototype/references/anti-slop.md`)
 
 ## 10. Animation principles
 Anticipation / impact / follow-through timings for core actions; hitstop frames; cancel windows
