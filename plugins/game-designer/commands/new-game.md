@@ -22,5 +22,7 @@ follow each skill's language rules.
    each, and a pass criterion.
 
 Write everything to `design/<game-slug>/` (one Markdown file per step, plus the CSV and chart)
-unless the user asked for chat-only output. End with a short summary and the single most
+unless the user asked for chat-only output. Write decisions, not praise: before presenting, run
+`gdd-art-direction/scripts/doc_lint.py` on the files (when scripts are available) and replace any
+"immersive", "unique blend" or "players will feel…" with the decision or the playtest measure. End with a short summary and the single most
 valuable next step, for example `/game-designer:prototype design/<game-slug>/01-brief.md`.

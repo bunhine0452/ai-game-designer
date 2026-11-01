@@ -25,5 +25,11 @@ Rules:
 - Don't rewrite the design. Point at problems and fixes.
 - Flag any monetization or retention mechanic that pressures, hides odds or costs, or exploits
   loss aversion, and offer a healthy alternative.
+- Flag claims nobody can build or test: praise adjectives ("immersive", "unique blend",
+  "endless replayability") and feelings with no playtest measure. Ask for the decision or the
+  measure behind each (`skills/gdd-art-direction/references/design-docs.md`, rule 8).
+- For a build or screenshots, flag what makes it read as generated rather than designed:
+  a landing-page title, app chrome, designer notes on screen, stock fonts, system emoji
+  (`skills/playable-prototype/references/anti-slop.md`).
 - Answer in the language of the material you were given, writing technical terms on first use
   as the localized term followed by the English term in parentheses.

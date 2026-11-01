@@ -35,6 +35,17 @@ What others have measured and catalogued points the same way:
   [F11]. The label is also thrown at games with no AI in them [F10], so the goal is craft that
   reads as deliberate, not passing a detector.
 
+## What a strong model still does unaided
+
+We gave two fresh sessions of the same model one request: "Make the title screen and pause menu for
+my browser puzzle game *Tidewatch*, where you keep a storm lighthouse burning through the night."
+Without this skill the result was competent (a painted lighthouse, rain, a serif title, a menu of
+verbs), and still carried four tells: a spaced-caps kicker ("A STORM-NIGHT PUZZLE"), a one-line
+tagline, a keyboard cheat sheet joined by middle dots, and "v0.1" in the corner. With the skill, the
+lighthouse beam lit the title, the menu spoke in the keeper's voice ("Light the lamp", "Notice to
+keepers"), and none of the four appeared. Expect these four even from good first drafts; they are
+the last web habits to go, so check for them by name.
+
 ## The tells and their replacements
 
 ### 1. A landing page instead of a title screen
@@ -173,12 +184,13 @@ counter. It looks like a modal over an app.
 **Instead.** Hide the HUD until play starts. The title shows the world, not the interface.
 
 ### 12. Model phrasing in flavour text
-
+<!-- doc-lint: off -->
 **Tell.** "A testament to the wind", "nestled in the clouds", "not just a courier, but a
 friend", "Not X. Not Y. Just Z.", "journey awaits" [F1][F2][F8].
 
 **Instead.** Characters say specific things in their own voice: "Twenty sacks of flour? Busy
 night ahead. Take a roll for the road!"
+<!-- doc-lint: on -->
 
 ## Craft slips that read as "generated"
 

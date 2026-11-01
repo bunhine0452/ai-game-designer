@@ -15,6 +15,10 @@ Use the `design-review` skill as the frame, and pull in the others where they ap
    that pressures, obscures odds or costs, or exploits loss aversion, and offer a healthy
    alternative.
 4. **Scope**: what to cut or defer so that what ships is finished.
+5. **Presentation and copy**: does it look and read like a game rather than a generated page?
+   For a browser build, run `playable-prototype/scripts/slop_audit.py` and `check.py --title` and
+   look at the title screenshot; for documents and store text, run
+   `gdd-art-direction/scripts/doc_lint.py`. List each finding with its fix.
 
 Output a prioritized table (severity, finding, evidence, fix, effort) followed by a
 go / go-with-fixes / not-yet verdict and its reasons. If an independent read would help, hand

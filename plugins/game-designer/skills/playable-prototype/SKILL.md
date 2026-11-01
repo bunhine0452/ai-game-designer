@@ -1,12 +1,12 @@
 ---
 name: playable-prototype
-description: Turns game design documents into playable, testable browser prototypes. Produces a single-file HTML5 game whose numbers come straight from the design (cards, stats, curves, economy), with procedural placeholder art and sound, built-in self-tests (?test=1) including bots that play it start to finish, and automatic screenshots. Use when the user wants to prototype, greybox or make a design playable, build a vertical slice, turn a paper prototype into a digital one, test a core loop, share a playable demo, or build a quick game from a GDD, one-pager, beat list, card list or economy model. Includes pixel-art and 3D (three.js) templates. Hands production art and engine work to asset or engine tools. Also triggers on 프로토타입, 플레이 가능하게, 그레이박스, 데모 게임 만들기, 빠르게 만들어 보기; プロトタイプ, 遊べる試作, グレーボックス, デモ版; 原型, 可玩原型, 灰盒, 做个试玩版; prototipo jugable, demo jugable.
+description: Turns game design documents into playable, testable browser prototypes, and fixes prototypes that look generic or "AI-made" (AI slop: landing-page title, app-like HUD, web fonts) so they look like real games. Produces a single-file HTML5 game whose numbers come straight from the design (cards, stats, curves, economy), with procedural placeholder art and sound, built-in self-tests (?test=1) including bots that play it start to finish, and automatic screenshots. Use when the user wants to prototype, greybox or make a design playable, build a vertical slice, test a core loop, share a playable demo, or build a quick game from a GDD, one-pager, beat list, card list or economy model. Includes pixel-art and 3D (three.js) templates. Hands production art and engine work to asset or engine tools. Also triggers on 프로토타입, 플레이 가능하게, 그레이박스, 데모 게임 만들기, AI가 만든 것 같다, AI 슬롭; プロトタイプ, 遊べる試作, グレーボックス, デモ版; 原型, 可玩原型, 灰盒, 做个试玩版; prototipo jugable, demo jugable.
 argument-hint: "[design document path or one-pager]"
 license: MIT
 compatibility: Any agent that reads SKILL.md folders. Scripts need Python 3; check.py also needs a local Chrome, Chromium or Edge.
 metadata:
   author: bunhine0452
-  version: "1.10.0"
+  version: "1.11.0"
   repository: https://github.com/bunhine0452/ai-game-designer
 ---
 
@@ -63,17 +63,37 @@ riskiest assumption**, built so the numbers can be trusted and the result can be
    art, hand off to asset tools (e.g. an image or canvas-design skill, an engine plugin).
 8. **Verify, screenshot, share.**
    ```bash
-   python3 scripts/check.py path/to/games/        # every game: self-tests + screenshot
+   python3 scripts/check.py path/to/games/ --title --sheet   # self-tests, runtime errors, game + title shots, one contact sheet
    python3 scripts/check.py my-game/index.html --no-shot
    python3 scripts/slop_audit.py path/to/games/   # AI-look tells: no FAIL allowed
    ```
-   It runs headless Chrome with a throwaway profile, reads `<pre id="selftest">`, and saves
-   `screenshots/<name>.png` from the `?shot=1` state. Look at every screenshot before
+   It runs headless Chrome with a throwaway profile, reads `<pre id="selftest">`, saves
+   `screenshots/<name>.png` from the `?shot=1` state (and `<name>-title.png` with `--title`),
+   and fails if the page recorded an uncaught error while the screenshot state ran.
+   With no interactive browser tool, play it through with real input instead:
+   `python3 scripts/play.py game/index.html "wait 1; shot title; key Enter; click 640 400; key Escape; shot pause"`. Look at every screenshot before
    reporting, and screenshot the title screen too (`?shot=title`): that is where the
    generated look shows first. If the user wants a link, GitHub Pages serves the files as-is (add `.nojekyll`).
 9. **Report:** what was built and the assumption it tests, the source of each number,
    placeholders, test results (with the bot outcomes), the screenshot, how to play, and the
    next playtest question with a pass criterion.
+
+## If it looks AI-made: the swaps
+
+When a build "looks generated", replace each web default with the game-native version
+(details and examples in `references/anti-slop.md`):
+
+| Web default (the tell) | Game-native replacement |
+|---|---|
+| Landing-page title: kicker, gradient headline, tagline, Start + Learn more, credit footer | The logo drawn into the world (painted, carved, stencilled, reflected) and a menu of verbs with a cursor; credits move to a Credits screen |
+| Top bar with the game name and a row of icon buttons | No name in the HUD; one menu button plus Esc opens a pause menu (sound, language, speed, help, quit) |
+| Designer notes on screen ("No ads", "12 min at 1x", formulas, "Demo speed") | Show the virtue in play; numbers stay in the doc and tests; dev controls go in the pause menu |
+| Middle-dot chains, tricolon slogans, bilingual labels | Layout or a real sentence; the active language only |
+| Stock web fonts, gradient text, glass panels, card grids | Type and materials from the setting; ledgers, manuals and objects from the world |
+| System emoji, one face for every creature | Icons drawn in the game's line style; faces with a temperament |
+
+Then verify: `scripts/slop_audit.py` (no FAIL) and `scripts/check.py --title`, and look at both
+screenshots.
 
 ## Output contract (every prototype)
 
@@ -86,7 +106,10 @@ riskiest assumption**, built so the numbers can be trusted and the result can be
   and sets `document.title` to `SELFTEST PASS|FAIL`.
 - `?test=1` includes the **anti-fun screen** that applies (`references/testing-and-bots.md`):
   beatable, not trivial, no dominant option, outcome in doubt, decisions and questions keep coming.
-- `?shot=1` builds a deterministic, representative mid-game state for the screenshot.
+- `?shot=1` builds a deterministic, representative mid-game state for the screenshot, and
+  `?shot=title` shows the title screen.
+- A one-line error hook in `<head>` records uncaught errors as `<html data-error>` (the templates
+  have it), and the frame loop clamps `dt` to `[0, max]`.
 - Pixel-art prototypes keep the **pixel contract**: sprites drawn at native size, whole-pixel
   positions, integer upscaling and bitmap text. `?test=1` asserts that a drawn frame holds
   palette colours only. Audit the screenshot with
@@ -133,4 +156,5 @@ riskiest assumption**, built so the numbers can be trusted and the result can be
 - `references/3d-and-pixel-prototypes.md`: pixel rendering pipeline and feel; three.js setup, physics, camera and headless WebGL tests.
 - `scripts/check.py`: headless self-test runner and screenshotter.
 - `scripts/slop_audit.py`: static check for AI-look tells (copy, chrome, fonts, emoji).
+- `scripts/play.py`: real-input play-through in headless Chrome (clicks, keys, screenshots, GIF frames, assertions).
 - `examples/README.md`: eight live prototypes built with this workflow (including a three.js game and a pixel-art puzzle), and what each demonstrates.

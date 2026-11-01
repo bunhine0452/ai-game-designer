@@ -1,12 +1,12 @@
 ---
 name: design-review
-description: Structured, research-backed critique of a game concept, pitch, GDD, prototype description, build notes or playtest notes, in any genre. Produces prioritized issues with evidence, severity and specific fixes, plus a mandatory ethics pass for dark patterns, manipulative monetization, loot-box and odds-disclosure risks and protections for minors. Use when the user asks for feedback, a critique, a review, "what's wrong with my game", "is it fun" or "why isn't it fun" (a fun diagnosis across challenge, outcome uncertainty, curiosity, feedback and player needs), a sanity check before pitching or launch, playtest analysis, or a monetization or ethics review. Also triggers on 피드백, 기획 리뷰, 기획서 검토, 문제점, 재미없다, 왜 재미없지, 재미 진단, 플레이테스트 분석, 다크 패턴, 과금 구조 검토; フィードバック, 企画レビュー, 問題点, 面白くない, なぜ面白くない, プレイテスト分析, ダークパターン, 課金設計; 反馈, 策划评审, 问题, 不好玩, 为什么不好玩, 试玩分析, 暗黑模式, 付费设计; revisión de diseño, crítica, no es divertido, patrones oscuros.
+description: Structured, research-backed critique of a game concept, pitch, GDD, prototype description, build notes or playtest notes, in any genre. Produces prioritized issues with evidence, severity and specific fixes, plus a mandatory ethics pass for dark patterns, manipulative monetization, loot-box and odds-disclosure risks and protections for minors. Use when the user asks for feedback, a critique, a review, an honest opinion on an idea ("is this idea any good?"), "what's wrong with my game", "is it fun" or "why isn't it fun" (a fun diagnosis across challenge, outcome uncertainty, curiosity, feedback and player needs), a sanity check before pitching or launch, playtest analysis, or a monetization or ethics review. Also triggers on 피드백, 솔직하게 평가, 이 아이디어 어때, 기획 리뷰, 기획서 검토, 문제점, 재미없다, 왜 재미없지, 재미 진단, 플레이테스트 분석, 다크 패턴, 과금 구조 검토; フィードバック, 企画レビュー, 問題点, 面白くない, なぜ面白くない, プレイテスト分析, ダークパターン, 課金設計; 反馈, 策划评审, 问题, 不好玩, 为什么不好玩, 试玩分析, 暗黑模式, 付费设计; revisión de diseño, crítica, no es divertido, patrones oscuros.
 argument-hint: "[document, build notes, or playtest notes to review]"
 license: MIT
 compatibility: Any agent that reads SKILL.md folders (Claude Code, Claude apps, Codex, Antigravity, Cursor, Copilot). Scripts need Python 3; matplotlib optional.
 metadata:
   author: bunhine0452
-  version: "1.10.0"
+  version: "1.11.0"
   repository: https://github.com/bunhine0452/ai-game-designer
 ---
 
@@ -28,9 +28,10 @@ includes an ethics pass.
 
 ## Workflow
 
-1. **Understand the intent before judging.** Pull out (or ask briefly for) the target
-   aesthetics, pillars, audience, platform, session length and stage. Review against *their*
-   goals, not your taste. If the goals are missing, state the goals you assumed.
+1. **Understand the intent before judging.** Pull out the target aesthetics, pillars,
+   audience, platform, session length and stage. Review against *their* goals, not your taste.
+   If the goals are missing, state the goals you assumed and review anyway: give the findings
+   and fixes first, and put any questions at the end, never instead of the review.
 2. **Classify the material:** concept/pitch, GDD/spec, prototype or build description,
    playtest notes, telemetry, or a monetization plan. Each needs a different depth (see below).
 3. **Apply the lenses** in `references/review-lenses.md` that fit the material. At concept
@@ -53,7 +54,7 @@ includes an ethics pass.
 | Material | Focus | Typical output |
 |---|---|---|
 | Concept / pitch | Fantasy clarity, aesthetics ↔ pillars ↔ loops, differentiation, scope, ethics | 5–8 issues, 3 strengths, the riskiest assumption plus the cheapest test |
-| GDD / feature spec | Internal consistency, edge cases, pillar alignment, missing systems (save, accessibility, localization) | Issue table plus a missing-section list |
+| GDD / feature spec | Internal consistency, edge cases, pillar alignment, missing systems (save, accessibility, localization), brochure claims nobody can test (`../gdd-art-direction/scripts/doc_lint.py`) | Issue table plus a missing-section list |
 | Prototype / build notes | Core verb feel, readability, onboarding, pacing, balance hot spots, and whether it looks generated (web-page title, app chrome, designer notes on screen: `../playable-prototype/references/anti-slop.md`) | Issues ranked by player impact |
 | Playtest notes | Observed vs. intended experience, frequency, severity | Clustered findings (n of N), fixes, next test plan (`references/playtest-analysis.md`); with an event log, run `scripts/playtest_report.py` first |
 | Planning a playtest | The question, players, tasks, what to collect | A one-page plan and kit (`references/playtest-kit.md`) |
