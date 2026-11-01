@@ -50,6 +50,7 @@
 
   #modal, #screen { position:absolute; inset:0; display:none; align-items:center; justify-content:center; z-index:8; background:rgba(40,30,20,.45); }
   #screen { background:linear-gradient(rgba(255,250,235,.0),rgba(60,40,20,.35)); }
+  #modal { z-index:9; }   /* letters (how to play, credits, pause) open above the title screen */
   #modal.show, #screen.show { display:flex; animation:fade .3s; } @keyframes fade { from { opacity:0; } }
   .letter { position:relative; width:min(640px,90%); padding:30px 34px 26px; border-radius:22px; background:var(--paper); box-shadow:0 8px 0 rgba(61,44,30,.25),0 30px 60px rgba(0,0,0,.25); border:3px solid #ecd4a8; text-align:center; animation:pop .35s cubic-bezier(.2,.9,.3,1.3); }
   @keyframes pop { from { transform:scale(.85); } }
@@ -90,6 +91,7 @@
   #rotate { position:fixed; left:12px; right:12px; top:12px; z-index:20; padding:12px 14px; border-radius:12px; background:var(--cream); font:700 14px var(--sans); display:none; } #rotate.show { display:block; } #rotate button { float:right; background:none; border:0; font-size:18px; cursor:pointer; }
   .shot #modal.show, .shot #screen.show, .shot .letter { animation:none; }
 </style>
+<script>addEventListener("error", (e) => { document.documentElement.dataset.error = String(e.message || e.error); });   // check.py reports this</script>
 </head>
 <body>
 <div id="stage">
@@ -242,9 +244,20 @@ function seeded(a) { return () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Ma
 // ---- monster art (canvas), shared by the field and the DOM portraits -------------------------
 const OUT = "#3d2c1e";
 function ell(g, x, y, rx, ry, r = 0) { g.beginPath(); g.ellipse(x, y, rx, ry, r, 0, Math.PI * 2); }
-function fo(g, fill, lw = 2.6) { g.fillStyle = fill; g.fill(); g.lineWidth = lw; g.strokeStyle = OUT; g.stroke(); }
+// Fills cast a hard offset of the outline colour, so lines read heavier on the shadow side (hand-inked, not vector-even).
+function fo(g, fill, lw = 2.6) { g.save(); g.shadowColor = OUT; g.shadowOffsetX = 1.4; g.shadowOffsetY = 2; g.fillStyle = fill; g.fill(); g.restore(); g.lineWidth = lw; g.strokeStyle = OUT; g.stroke(); }
 function grad(g, x, y, r, c1, c2) { const gr = g.createRadialGradient(x - r * .35, y - r * .4, r * .1, x, y, r * 1.1); gr.addColorStop(0, c1); gr.addColorStop(1, c2); return gr; }
-function face(g, x, y, s, blink) {
+// Each monster has its own temperament: calm round eyes, a happy squint with an open grin, or tiny dot eyes.
+function face(g, x, y, s, blink, mood = "calm") {
+  if (mood === "grin" && !blink) {
+    g.strokeStyle = OUT; g.lineWidth = 2.6; for (const dx of [-9, 9]) { g.beginPath(); g.moveTo(x + dx * s - 4.5, y + 1); g.quadraticCurveTo(x + dx * s, y - 5, x + dx * s + 4.5, y + 1); g.stroke(); }
+    g.globalAlpha = .55; ell(g, x - 16 * s, y + 7, 5, 3); g.fillStyle = "#ff8fa3"; g.fill(); ell(g, x + 16 * s, y + 7, 5, 3); g.fill(); g.globalAlpha = 1;
+    g.beginPath(); g.moveTo(x - 6, y + 6); g.quadraticCurveTo(x, y + 15, x + 6, y + 6); g.closePath(); g.fillStyle = "#8a3a2a"; g.fill(); g.stroke(); return;
+  }
+  if (mood === "dot" && !blink) {
+    for (const dx of [-8, 8]) { ell(g, x + dx * s, y, 2.6 * s, 2.8 * s); g.fillStyle = OUT; g.fill(); }
+    ell(g, x, y + 9, 2.2, 2.6); g.fillStyle = OUT; g.fill(); return;
+  }
   for (const dx of [-9, 9]) { if (blink) { g.strokeStyle = OUT; g.lineWidth = 2.4; g.beginPath(); g.moveTo(x + dx * s - 4, y); g.quadraticCurveTo(x + dx * s, y + 3, x + dx * s + 4, y); g.stroke(); }
     else { ell(g, x + dx * s, y, 4.4 * s, 5.2 * s); g.fillStyle = OUT; g.fill(); ell(g, x + dx * s + 1.4, y - 1.8, 1.6 * s, 1.6 * s); g.fillStyle = "#fff"; g.fill(); } }
   g.globalAlpha = .55; ell(g, x - 15 * s, y + 7, 5, 3); g.fillStyle = "#ff8fa3"; g.fill(); ell(g, x + 15 * s, y + 7, 5, 3); g.fill(); g.globalAlpha = 1;
@@ -256,17 +269,17 @@ const MART = {
     g.fillStyle = "rgba(47,110,70,.45)"; for (const [x, y, r] of [[-14, 10, 4], [10, 16, 3.4], [16, -4, 2.6], [-6, -10, 2.4]]) { ell(g, x, y, r, r * .8); g.fill(); }
     g.strokeStyle = "#3f8a52"; g.lineWidth = 3; g.beginPath(); g.moveTo(0, -17); g.quadraticCurveTo(-2, -26, 2, -32); g.stroke();
     g.beginPath(); g.moveTo(1, -28); g.quadraticCurveTo(14, -38, 18, -26); g.quadraticCurveTo(8, -24, 1, -28); fo(g, "#6cc48a", 2);
-    g.beginPath(); g.moveTo(-14, -26); g.quadraticCurveTo(-10, -18, -14, -14); g.quadraticCurveTo(-18, -18, -14, -26); fo(g, "#bff0ff", 1.6); face(g, 0, 2, 1, b); },
+    g.beginPath(); g.moveTo(-14, -26); g.quadraticCurveTo(-10, -18, -14, -14); g.quadraticCurveTo(-18, -18, -14, -26); fo(g, "#bff0ff", 1.6); face(g, 0, 2, 1, b, "calm"); },
   paw(g, t, b) { for (const s of [-1, 1]) { ell(g, s * 14, -18, 7, 10, s * .4); fo(g, "#d98a2b"); ell(g, s * 14, -17, 3.6, 6, s * .4); g.fillStyle = "#ffd3a8"; g.fill(); }
     ell(g, 0, 4, 25, 22); fo(g, grad(g, 0, 4, 25, "#ffd9a0", "#d9862b"));
     ell(g, 0, 10, 14, 10); g.fillStyle = "#fff0d8"; g.fill();
     for (const s of [-1, 1]) { ell(g, s * 22, 20, 11, 8); fo(g, "#c97a23"); g.strokeStyle = OUT; g.lineWidth = 1.6; for (const k of [-4, 0, 4]) { g.beginPath(); g.moveTo(s * 22 + k, 26); g.lineTo(s * 22 + k, 30); g.stroke(); } }
-    face(g, 0, 0, 1, b); },
+    face(g, 0, 0, 1, b, "grin"); },
   glow(g, t, b) { const p = .55 + .45 * Math.sin(t * 3); g.globalAlpha = .35 * p; ell(g, 0, 2, 40, 36); g.fillStyle = "#fff3a0"; g.fill(); g.globalAlpha = 1;
     for (const s of [-1, 1]) { g.globalAlpha = .65; ell(g, s * 22, -6, 14, 8, s * -.6 + Math.sin(t * 18) * .15 * s); fo(g, "#fffbe6", 1.6); g.globalAlpha = 1; }
     ell(g, 0, 6, 22, 20); fo(g, grad(g, 0, 6, 22, "#fff4b0", "#f2b134"));
     g.strokeStyle = OUT; g.lineWidth = 2.4; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(s * 6, -12); g.quadraticCurveTo(s * 10, -26, s * 18, -28); g.stroke(); ell(g, s * 18, -29, 5, 5); g.fillStyle = `rgba(255,250,200,${.6 + .4 * p})`; g.shadowColor = "#fff36b"; g.shadowBlur = 12; g.fill(); g.shadowBlur = 0; }
-    g.strokeStyle = "rgba(61,44,30,.35)"; g.lineWidth = 2; for (const y of [14, 20]) { g.beginPath(); g.moveTo(-14, y); g.quadraticCurveTo(0, y + 4, 14, y); g.stroke(); } face(g, 0, 2, .9, b); },
+    g.strokeStyle = "rgba(61,44,30,.35)"; g.lineWidth = 2; for (const y of [14, 20]) { g.beginPath(); g.moveTo(-14, y); g.quadraticCurveTo(0, y + 4, 14, y); g.stroke(); } face(g, 0, 2, .9, b, "dot"); },
   mole(g, t, b) { ell(g, 0, 6, 26, 22); fo(g, grad(g, 0, 6, 26, "#d8b892", "#8a6440"));
     ell(g, 0, 12, 14, 10); g.fillStyle = "#f1dcc0"; g.fill();
     for (const s of [-1, 1]) { g.beginPath(); g.moveTo(s * 18, 16); g.lineTo(s * 32, 24); g.lineTo(s * 30, 30); g.lineTo(s * 16, 26); fo(g, "#f0c9a8", 2); g.strokeStyle = OUT; g.lineWidth = 1.8; for (const k of [0, 4]) { g.beginPath(); g.moveTo(s * (28 + k * .3), 24 + k); g.lineTo(s * (35 + k * .3), 26 + k); g.stroke(); } }
@@ -377,7 +390,7 @@ function lightOf(h) {    // day light tint by hour
 }
 let clock = 0, lastT = performance.now();
 function frame(now) {
-  const dt = Math.min(0.1, (now - lastT) / 1000); lastT = now; clock += dt;
+  const dt = Math.max(0, Math.min(0.1, (now - lastT) / 1000)); lastT = now; clock += dt;   // rAF time can precede performance.now(): never step backwards
   if (UI.screen === "play" && !UI.fading) advance(dt);
   drain(); draw(dt); hud(); requestAnimationFrame(frame);
 }
@@ -507,7 +520,10 @@ const ICON_MOON = `<svg viewBox="0 0 24 24" width="20" height="20" style="margin
 const FOOD = { carrot: EM.carrot, berry: EM.berry, turnip: TURNIP() };
 function modal() {
   const t = T(), m = $("modal");
-  if (!S.modal) { if (m.classList.contains("show")) { m.classList.remove("show"); m.innerHTML = ""; } UI.shownModal = null; return; }
+  if (!S.modal) {
+    if (UI.shownModal === "menu" || UI.shownModal === "how" || UI.shownModal === "letter") return;   // player-opened letters close themselves
+    if (m.classList.contains("show")) { m.classList.remove("show"); m.innerHTML = ""; } UI.shownModal = null; return;
+  }
   const key = S.modal + S.day + lang; if (UI.shownModal === key) return; UI.shownModal = key;
   let h = "";
   if (S.modal === "report") { h = `<div class="letter"><div class="k">${lang === "ko" ? `${S.day}일차 아침` : `Day ${S.day}, morning`}</div><h2>${EM.sunrise} ${t.report}</h2><ul class="lines">${S.report.map(([i, l]) => `<li><i>${i}</i>${l}</li>`).join("")}</ul><button class="btn" id="mOk">${t.ok}</button></div>`; sfx.morning(); }
@@ -644,6 +660,12 @@ function selftest() {
   const missing = Object.keys(TXT.ko).filter((k) => !(k in TXT.en)); ok("Korean and English texts cover the same keys", !missing.length, missing.join(", "));
   try { fxOn = true; S = fresh(); UI.screen = "play"; draw(0.016); hud(); ok("farm scene and HUD render", $("bar").querySelectorAll(".tool").length === 5 && $("roster").querySelectorAll(".mon").length === 4); }
   catch (e) { ok("farm scene and HUD render", false, String(e).slice(0, 200)); }
+  try { S = fresh(); UI.screen = "play"; UI.shownModal = null; pauseMenu(); hud(); hud();
+    ok("pause menu stays open across frames and holds time", $("modal").classList.contains("show") && !!$("pResume") && S.paused);
+    $("pResume").click(); hud(); ok("resume closes the menu and time runs again", !$("modal").classList.contains("show") && !S.paused); }
+  catch (e) { ok("pause menu stays open across frames and holds time", false, String(e).slice(0, 200)); }
+  ok("letters open above the title screen (how to play, credits)", +getComputedStyle($("modal")).zIndex > +getComputedStyle($("screen")).zIndex);
+  UI.screen = "title";
   const pass = out.every((o) => o.pass);
   $("selftest").textContent = JSON.stringify({ game: "monster-farm", pass, results: out }, null, 1);
   $("selftest").hidden = false; document.title = `SELFTEST ${pass ? "PASS" : "FAIL"}`;

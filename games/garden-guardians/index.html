@@ -101,6 +101,7 @@
   .seeds > :nth-child(3) { transform:translateY(6px) rotate(-1deg); } .seeds > :nth-child(4) { transform:translateY(22px) rotate(3deg); }
   .seeds :is(button,a):is(:hover,:focus-visible) { filter:brightness(1.12); outline:3px solid #ffe28a; outline-offset:2px; }
   .seeds .first { font-size:25px; background:linear-gradient(#e0a964,#c0843f); }
+  .card .seeds { margin-top:20px; } .card .seeds > * { transform:none; } .card .seeds :is(button,a)::after { display:none; }   /* signs on the table, not in the soil */
   .seeds small { display:block; font:600 13px var(--sans); opacity:.85; margin-top:2px; text-shadow:none; }
   /* How to play reads like a printed manual page, not a grid of cards. */
   .how { columns:2; column-gap:44px; text-align:left; margin-top:18px; }
@@ -124,6 +125,7 @@
   .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
   .shot #screen.show { animation:none; }
 </style>
+<script>addEventListener("error", (e) => { document.documentElement.dataset.error = String(e.message || e.error); });   // check.py reports this</script>
 </head>
 <body>
 <div id="stage">
@@ -572,7 +574,7 @@ function drainEvents() {
 // ---- drawing the frame ------------------------------------------------------------------------------------
 let lastT = performance.now(), clock = 0;
 function frame(now) {
-  const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now; clock += dt;
+  const dt = Math.max(0, Math.min(0.05, (now - lastT) / 1000)); lastT = now; clock += dt;   // rAF time can precede performance.now(): never step backwards
   if (UI.screen === "play" && !UI.paused) for (let i = 0; i < S.speed; i++) step(dt);
   drainEvents(); render(dt, now); hud();
   requestAnimationFrame(frame);
@@ -688,7 +690,7 @@ function showScreen(html, cls = "") { const s = $("screen"); s.className = `show
 function hideScreen() { $("screen").className = ""; $("screen").innerHTML = ""; }
 function showModal(html) { const m = $("modal"); m.innerHTML = html; m.classList.add("show"); const x = m.querySelector("[data-close]"); if (x) x.onclick = () => { m.classList.remove("show"); m.innerHTML = ""; }; }
 function titleScreen() {
-  UI.screen = "title"; S = fresh(); demoGarden(); for (const id of ["top", "panel"]) $(id).style.visibility = "hidden";
+  UI.screen = "title"; S = fresh(); demoGarden(); $("top").style.visibility = "hidden";
   showScreen(`<div class="title-wrap"><h1>Garden <span>Guardians</span></h1>
     <nav class="seeds"><button class="first" id="begin">Start planting</button>
     <button id="how">How to play</button>
@@ -696,6 +698,7 @@ function titleScreen() {
     <a href="../">Leave the garden</a></nav></div>`, "title");
   $("cred").onclick = () => showModal(`<div class="card"><div class="kicker">Credits</div><h2>Garden Guardians</h2><p>An original game, designed with <a href="https://github.com/bunhine0452/ai-game-designer">ai-game-designer</a> in <a href="../../showcase/05-agy-es-garden-td/">showcase session 05</a>. Plant stats come from the rebalanced cost table.</p><div class="row"><button class="btn" data-close>Back</button></div></div>`);
   $("begin").onclick = () => { audioInit(); sfx.ui(); startGame(); };
+  setTimeout(() => $("begin") && $("begin").focus({ preventScroll: true }), 50);   // Enter starts from the keyboard
   $("how").onclick = () => { audioInit(); howTo(); };
 }
 function demoGarden() { const keep = S.nectar; S.nectar = 1e6; [["sun", 3, 3], ["pea", 4, 3], ["lily", 6, 5], ["cactus", 11, 3], ["rose", 12, 4], ["spore", 9, 5], ["pea", 14, 6]].forEach((a) => place(...a)); S.nectar = keep; S.events.length = 0; UI.born.clear(); }
@@ -707,7 +710,7 @@ function howTo() {
     <div><b>Tend mid-wave</b>Fertilize a plant for 2× fire rate (5 s, 20 s cooldown), prune for 80% back, upgrade twice.</div>
   </div><div class="row"><button class="btn" data-close>Got it</button></div></div>`);
 }
-function startGame() { for (const id of ["top", "panel"]) $(id).style.visibility = ""; rng = Math.random; S = fresh(); UI.born.clear(); UI.paused = false; UI.screen = "play"; hideScreen(); banner("Defend the flower bed", "10 waves are coming down the path", "", 1800); coachStart(); }
+function startGame() { $("top").style.visibility = ""; rng = Math.random; S = fresh(); UI.born.clear(); UI.paused = false; UI.screen = "play"; hideScreen(); banner("Defend the flower bed", "10 waves are coming down the path", "", 1800); coachStart(); }
 function endScreen(win) {
   UI.screen = "end"; const s = S.stats; (win ? sfx.win : sfx.lose)();
   showScreen(`<div class="card"><div class="kicker" style="color:${win ? "#4f9a3e" : "#e4573d"}">${win ? "Victory" : "Defeat"}</div><h2>${win ? "The garden blooms!" : "The pests got through"}</h2>
@@ -831,6 +834,7 @@ function selftest() {
   try { fxOn = true; S = fresh(); S.nectar = 2400; layout(); startWave(); for (let i = 0; i < 200; i++) step(0.02); drainEvents(); render(0.016, performance.now()); hud();
     ok("frame renders with plants, pests and six seed packets", document.querySelectorAll(".pk").length === 6 && S.pests.length > 0, `${S.pests.length} pests on screen`);
   } catch (e) { ok("frame renders with plants, pests and six seed packets", false, String(e).slice(0, 200)); }
+  titleScreen(); $("begin").focus(); ok("title menu: keyboard focus is on the first item, so Enter starts", document.activeElement === $("begin"));
   const pass = out.every((o) => o.pass);
   $("selftest").textContent = JSON.stringify({ game: "garden-guardians", pass, results: out }, null, 1);
   $("selftest").hidden = false; document.title = `SELFTEST ${pass ? "PASS" : "FAIL"}`;

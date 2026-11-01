@@ -12,6 +12,7 @@
   canvas#screen { position:absolute; image-rendering:pixelated; image-rendering:crisp-edges; cursor:pointer; touch-action:none; }
   #fontprobe { position:absolute; left:-999px; font:16px "DotGothic16"; }
 </style>
+<script>addEventListener("error", (e) => { document.documentElement.dataset.error = String(e.message || e.error); });   // check.py reports this</script>
 </head>
 <body>
 <canvas id="screen" aria-label="Dot Gardener: a top-down pixel-art garden puzzle"></canvas>

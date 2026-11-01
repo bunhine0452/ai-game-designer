@@ -241,6 +241,7 @@
   .shot .pickwrap, .shot #screen.show, .shot .unit.enter .sprite { animation:none !important; }
   .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
 </style>
+<script>addEventListener("error", (e) => { document.documentElement.dataset.error = String(e.message || e.error); });   // check.py reports this</script>
 </head>
 <body>
 <!-- Shared gradients and filters (one copy, so every card and sprite can reference them). -->
@@ -991,7 +992,7 @@ function drawFront(now, dt) {
 }
 let lastT = performance.now(), shook = false;
 function frame(now) {
-  const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
+  const dt = Math.max(0, Math.min(0.05, (now - lastT) / 1000)); lastT = now;   // rAF time can precede performance.now(): never step backwards
   UI.water += (UI.waterTarget - UI.water) * Math.min(1, dt * (SET.motion ? 5.5 : 14));
   UI.eat += (UI.eatT - UI.eat) * Math.min(1, dt * 1.4); UI.ecl += (UI.eclT - UI.ecl) * Math.min(1, dt * 2);
   drawBack(now); drawFront(now, dt);

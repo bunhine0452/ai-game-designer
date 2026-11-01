@@ -125,6 +125,7 @@
   .shot #toast div, .shot #result.show, .shot #screen.show { animation:none; }
 </style>
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+<script>addEventListener("error", (e) => { document.documentElement.dataset.error = String(e.message || e.error); });   // check.py reports this</script>
 </head>
 <body>
 <div id="stage">
@@ -1046,7 +1047,7 @@ BOLT.frustumCulled = false; scene.add(BOLT);
 // ==GAME== state, camera, HUD, events, input and the loop
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
-const SHOT = params.has("shot"), TEST = params.has("test");
+const SHOT = params.has("shot") && params.get("shot") !== "title", TEST = params.has("test");   // ?shot=title boots to the title screen
 const AUTO = params.has("autopilot"), SPEED = clamp(+params.get("speed") || 1, 1, 8);   // playtest helpers: the autopilot flies the real game, optionally fast
 if (params.get("lang") === "en" || params.get("lang") === "ko") LANG = params.get("lang");
 const UI = { mouse: true, invert: false, roll: true, motion: false, nav: false, relax: false, vol: 0.7 };
