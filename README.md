@@ -18,6 +18,16 @@
 from first concept to soft launch: pacing you can plot, numbers you can simulate, documents your
 team will actually read, and reviews that catch dark patterns before players or regulators do.
 
+<p align="center"><a href="https://bunhine0452.github.io/ai-game-designer/games/kite-post/?autopilot=1&speed=2"><img src="docs/images/play/kite-post.gif" width="49%" alt="Kite Post: the autopilot delivers to the lighthouse, the bakery and the bell tower, riding updrafts between sky islands"></a> <a href="https://bunhine0452.github.io/ai-game-designer/games/dot-gardener/?autoplay=1"><img src="docs/images/play/dot-gardener.gif" width="49%" alt="Dot Gardener: the solver grows vine bridges and the room blooms"></a></p>
+
+<p align="center"><sub>Two of eight browser games that agents designed and built with this plugin, played here by their own bots.</sub><br>
+<b>▶ <a href="https://bunhine0452.github.io/ai-game-designer/games/">Play all eight in your browser</a></b> · no install · <a href="#install">Install the plugin</a></p>
+
+```
+/plugin marketplace add bunhine0452/ai-game-designer
+/plugin install game-designer@ai-game-designer
+```
+
 - **Research-backed.** Every reference file cites its sources: GDC talks, designer postmortems,
   books and peer-reviewed games research. A 120+ entry bibliography with trust levels is in
   [`plugins/game-designer/research/`](plugins/game-designer/research/).
@@ -126,8 +136,6 @@ game menu, the HUD is one menu button plus Esc, and `slop_audit.py` finds none o
 make generated games look generated ([why and how](plugins/game-designer/skills/playable-prototype/references/anti-slop.md)).
 
 **▶ [Open the arcade](https://bunhine0452.github.io/ai-game-designer/games/)** · watch the bots play: [Kite Post autopilot](https://bunhine0452.github.io/ai-game-designer/games/kite-post/?autopilot=1&speed=2) · [Dot Gardener solver](https://bunhine0452.github.io/ai-game-designer/games/dot-gardener/?autoplay=1)
-
-<p align="center"><img src="docs/images/play/kite-post.gif" width="49%" alt="Kite Post: the autopilot delivers to the lighthouse, the bakery and the bell tower, riding updrafts between sky islands"> <img src="docs/images/play/dot-gardener.gif" width="49%" alt="Dot Gardener: the solver grows vine bridges and the room blooms"></p>
 
 <table>
 <tr><td align="center" width="25%"><a href="https://bunhine0452.github.io/ai-game-designer/games/kite-post/"><img src="games/screenshots/kite-post.png" width="200" alt="Kite Post"></a><br><sub><b>Kite Post</b> · 3D</sub></td><td align="center" width="25%"><a href="https://bunhine0452.github.io/ai-game-designer/games/dot-gardener/"><img src="games/screenshots/dot-gardener.png" width="200" alt="Dot Gardener"></a><br><sub><b>Dot Gardener</b> · pixel art</sub></td><td align="center" width="25%"><a href="https://bunhine0452.github.io/ai-game-designer/games/tidecaller/"><img src="games/screenshots/tidecaller.png" width="200" alt="Tidecaller"></a><br><sub><b>Tidecaller</b></sub></td><td align="center" width="25%"><a href="https://bunhine0452.github.io/ai-game-designer/games/monster-farm/"><img src="games/screenshots/monster-farm.png" width="200" alt="Monster Farm"></a><br><sub><b>Monster Farm</b></sub></td></tr>

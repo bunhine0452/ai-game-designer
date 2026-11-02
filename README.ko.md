@@ -18,6 +18,16 @@
 장르를 다루는 스킬 7개입니다. 그래프로 그려 보는 페이싱, 시뮬레이션으로 확인하는 수치, 팀이 실제로
 읽는 문서, 그리고 플레이어나 규제 기관보다 먼저 다크 패턴을 잡아내는 리뷰를 제공합니다.
 
+<p align="center"><a href="https://bunhine0452.github.io/ai-game-designer/games/kite-post/?autopilot=1&speed=2&lang=ko"><img src="docs/images/play/kite-post.gif" width="49%" alt="종이연 우편부: 자동 조종이 상승기류를 타고 등대, 빵집, 종탑 섬에 차례로 편지를 배달"></a> <a href="https://bunhine0452.github.io/ai-game-designer/games/dot-gardener/?autoplay=1&lang=ja"><img src="docs/images/play/dot-gardener.gif" width="49%" alt="도트 정원사: 풀이기가 덩굴 다리를 키우고 방이 개화함"></a></p>
+
+<p align="center"><sub>에이전트가 이 플러그인으로 기획하고 만든 브라우저 게임 8개 중 2개입니다. 화면 속 플레이는 게임에 내장된 봇이 합니다.</sub><br>
+<b>▶ <a href="https://bunhine0452.github.io/ai-game-designer/games/?lang=ko">브라우저에서 8개 모두 플레이</a></b> · 설치 불필요 · <a href="#설치">플러그인 설치</a></p>
+
+```
+/plugin marketplace add bunhine0452/ai-game-designer
+/plugin install game-designer@ai-game-designer
+```
+
 - **연구 기반.** 모든 레퍼런스 파일에 출처가 달려 있습니다. GDC 강연, 개발자 포스트모템, 서적,
   동료 심사를 거친 게임 연구를 근거로 했고, 신뢰도 등급을 매긴 120개 이상의 참고문헌을
   [`plugins/game-designer/research/`](plugins/game-designer/research/)에서 볼 수 있습니다.
@@ -117,8 +127,6 @@ lamp", "Notice to keepers")이며, 그런 흔적이 없습니다(FAIL 0, WARN 1)
 생성물처럼 보이게 하는 흔적을 하나도 찾지 못합니다([이유와 방법](plugins/game-designer/skills/playable-prototype/references/anti-slop.md)).
 
 **▶ [아케이드 열기](https://bunhine0452.github.io/ai-game-designer/games/?lang=ko)** · 봇 플레이 관전: [종이연 우편부 자동 조종](https://bunhine0452.github.io/ai-game-designer/games/kite-post/?autopilot=1&speed=2&lang=ko) · [도트 정원사 풀이기](https://bunhine0452.github.io/ai-game-designer/games/dot-gardener/?autoplay=1&lang=ja)
-
-<p align="center"><img src="docs/images/play/kite-post.gif" width="49%" alt="종이연 우편부: 자동 조종이 상승기류를 타고 등대, 빵집, 종탑 섬에 차례로 편지를 배달"> <img src="docs/images/play/dot-gardener.gif" width="49%" alt="도트 정원사: 풀이기가 덩굴 다리를 키우고 방이 개화함"></p>
 
 <table>
 <tr><td align="center" width="25%"><a href="https://bunhine0452.github.io/ai-game-designer/games/kite-post/"><img src="games/screenshots/kite-post.png" width="200" alt="Kite Post"></a><br><sub><b>종이연 우편부</b> · 3D</sub></td><td align="center" width="25%"><a href="https://bunhine0452.github.io/ai-game-designer/games/dot-gardener/"><img src="games/screenshots/dot-gardener.png" width="200" alt="Dot Gardener"></a><br><sub><b>도트 정원사</b> · 픽셀 아트</sub></td><td align="center" width="25%"><a href="https://bunhine0452.github.io/ai-game-designer/games/tidecaller/"><img src="games/screenshots/tidecaller.png" width="200" alt="Tidecaller"></a><br><sub><b>Tidecaller</b></sub></td><td align="center" width="25%"><a href="https://bunhine0452.github.io/ai-game-designer/games/monster-farm/"><img src="games/screenshots/monster-farm.png" width="200" alt="Monster Farm"></a><br><sub><b>몬스터 팜</b></sub></td></tr>
